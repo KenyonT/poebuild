@@ -302,7 +302,7 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
 /* Leveling e árvore passiva */
 .build-layout > div { min-width: 0; }
 
-.guide-controls, .level-navigation, .tree-tools, .tree-legend {
+.guide-controls, .level-navigation {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -373,73 +373,155 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
 .level-navigation { margin-top: 20px; }
 .stage-anchor { scroll-margin-top: 88px; }
 
-.tree-filters, .tree-inspector {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
-  align-items: end;
-  gap: 12px;
-}
-
-.tree-filters label, .tree-inspector label { display: grid; gap: 4px; font-size: .85rem; color: var(--text-muted); }
-.tree-filters [hidden] { display: none; }
-.tree-filters select, .tree-inspector select, .tree-inspector input {
-  width: 100%;
-  min-width: 0;
-  padding: 9px;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font: inherit;
-}
-
-.tree-legend { margin-bottom: 10px; gap: 6px 12px; font-size: .8rem; }
-.tree-legend span::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 5px;
-  background: var(--node-color);
-}
-[data-allocation="main"] { --node-color: #e8c472; }
-[data-allocation="set1"] { --node-color: #f28c81; }
-[data-allocation="set2"] { --node-color: #7dd2c1; }
-[data-allocation="both"] { --node-color: #ba9cf0; }
-[data-allocation="context"] { --node-color: #625a51; }
-
-.tree-viewport {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: radial-gradient(ellipse at center, #201b15, #0e0d0c 72%);
-}
-
-.tree-tools { position: absolute; z-index: 1; right: 8px; top: 8px; }
-.tree-tools .btn { background: var(--bg-elev); padding: 4px 9px; font-size: .82rem; }
-.tree-tools .btn:hover { background: #302515; color: var(--accent-strong); }
-.passive-graph { display: block; width: 100%; height: clamp(330px, 56vh, 590px); touch-action: none; user-select: none; cursor: grab; }
-.passive-graph:active { cursor: grabbing; }
-.tree-links line { stroke: var(--node-color); stroke-width: 1; opacity: .83; }
-.tree-links line[data-allocation="context"] { opacity: .38; }
-.tree-point { cursor: pointer; }
-.tree-dot { fill: var(--node-color); stroke: #19140f; stroke-width: .75; }
-.tree-hit { fill: transparent; }
-.tree-point[data-allocation="context"] .tree-dot { fill: #332e29; stroke: #8c8073; }
-.tree-point-start .tree-dot { stroke: #fff0be; stroke-width: 1.4; }
-.tree-point:hover .tree-dot, .tree-point.tree-search-match .tree-dot,
-.tree-point.tree-node-selected .tree-dot { stroke: #fff4d2; stroke-width: 1.8; }
-.tree-point.tree-node-selected .tree-dot { filter: drop-shadow(0 0 2px #fff0be); }
-
-.tree-inspector { margin-top: 12px; }
-.tree-node-description { grid-column: 1 / -1; padding: 10px 12px; background: var(--bg-elev); border-radius: var(--radius); }
-.tree-node-description ul { margin: 5px 0; padding-left: 18px; color: var(--text-muted); }
-.tree-node-allocation { display: inline-block; margin-left: 9px; font-size: .84rem; color: var(--accent); }
-.tree-attribution { font-size: .83rem; }
-
 @media (max-width: 580px) {
   #leveling, #arvore { padding: 14px; }
   .level-gems { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Mapa passivo compartilhado pelas builds */
+.passive-workspace {
+  --tree-bg: #151725;
+  --tree-line: #37394e;
+  --tree-muted: #aab0c7;
+  --tree-text: #eae9f3;
+  overflow: auto;
+  color: var(--tree-text);
+  background: var(--tree-bg);
+  border: 1px solid var(--tree-line);
+  border-radius: 12px;
+}
+
+.passive-workspace:fullscreen, .passive-expanded {
+  padding: clamp(8px, 2vw, 22px);
+  border: 0;
+}
+.passive-expanded { position: fixed; inset: 0; z-index: 20; }
+.passive-workspace:fullscreen .passive-map, .passive-expanded .passive-map { height: max(360px, 64dvh); }
+
+.passive-toolbar, .passive-actions, .passive-totals, .passive-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: end;
+  padding: 14px 16px;
+}
+.passive-toolbar { justify-content: space-between; }
+.passive-kicker {
+  margin: 0 0 8px;
+  color: #f5d697;
+  font-size: .81rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.passive-toolbar label, .passive-actions label, .passive-inspector label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--tree-muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+.passive-search { flex: 0 1 250px; }
+.passive-workspace select, .passive-workspace input {
+  width: 100%;
+  min-width: 0;
+  margin-top: 3px;
+  padding: 8px 10px;
+  background: #1e2133;
+  color: var(--tree-text);
+  border: 1px solid #515471;
+  border-radius: 7px;
+  font: inherit;
+  font-size: .89rem;
+}
+.passive-workspace input::placeholder { color: #a8aec5; }
+
+.passive-totals { padding-top: 0; gap: 7px; }
+.passive-total {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 3px 9px;
+  border: 1px solid var(--tree-line);
+  border-radius: 5px;
+  color: var(--tree-muted);
+  background: #191c2e;
+  font-size: .78rem;
+}
+.passive-total strong { color: #f5d697; font-variant-numeric: tabular-nums; }
+.passive-total.first strong { color: #ee8f78; }
+.passive-total.second strong { color: #83d5b4; }
+.passive-total.asc strong { color: #c7a1eb; }
+
+.passive-actions {
+  border-top: 1px solid var(--tree-line);
+  padding-top: 9px;
+  padding-bottom: 9px;
+  align-items: center;
+}
+.passive-actions label[hidden], .passive-actions button[hidden],
+.passive-loading[hidden], .passive-tooltip[hidden] { display: none; }
+.passive-actions label { margin: 0 0 0 auto; display: flex; gap: 7px; align-items: center; }
+.passive-actions label select { width: auto; margin: 0; font-size: .78rem; }
+.passive-switch { display: inline-flex; gap: 2px; background: #111320; border: 1px solid var(--tree-line); padding: 2px; border-radius: 7px; }
+.passive-switch button, .passive-map-buttons button {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--tree-text);
+  background: transparent;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.passive-switch button[aria-pressed="true"] { background: #30324a; color: #ffdf9e; border-color: #4e4f68; }
+.passive-switch button:hover, .passive-map-buttons button:hover { border-color: #a68f65; }
+
+.passive-board {
+  position: relative;
+  border-block: 1px solid var(--tree-line);
+  background:
+    radial-gradient(ellipse at 54% 38%, #202541 0%, #15182b 39%, #0d0e19 84%);
+}
+.passive-map {
+  display: block;
+  width: 100%;
+  height: clamp(410px, 65vh, 680px);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.passive-map:active { cursor: grabbing; }
+.passive-map:focus-visible { outline: 2px solid #f5d697; outline-offset: -3px; }
+.passive-map-buttons { position: absolute; top: 10px; right: 10px; display: grid; gap: 4px; }
+.passive-map-buttons button { border-color: #565a76; background: #15182a; width: 35px; height: 35px; font-size: 1.1rem; }
+.passive-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: #101221eb;
+}
+.passive-tooltip, .passive-node-info {
+  padding: 10px 12px;
+  border: 1px solid #4b4c63;
+  border-radius: 8px;
+  background: #1b1e31;
+  font-size: .85rem;
+}
+.passive-tooltip { position: absolute; z-index: 2; max-width: min(300px, 90%); pointer-events: none; box-shadow: 0 8px 22px #070813a0; }
+.passive-node-info { flex: 1; min-width: min(220px, 100%); }
+.passive-tooltip strong, .passive-node-info strong { color: #f5d697; }
+.passive-tooltip span, .passive-node-info span { margin-left: 8px; color: var(--tree-muted); font-size: .75rem; }
+.passive-tooltip ul, .passive-node-info ul { margin: 4px 0 0; padding-left: 16px; }
+.passive-inspector { align-items: stretch; }
+.passive-inspector > div:first-child { flex: 0 1 250px; }
+.passive-credit { margin: 0; padding: 0 16px 14px; color: var(--tree-muted); font-size: .75rem; }
+
+@media (max-width: 560px) {
+  .passive-map { height: max(365px, 55dvh); }
+  .passive-toolbar, .passive-actions, .passive-inspector { gap: 8px; }
+  .passive-toolbar > div, .passive-search, .passive-inspector > div:first-child { flex: 1 1 100%; }
+  .passive-actions label { margin-left: 0; }
 }

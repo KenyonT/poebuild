@@ -1,255 +1,263 @@
 (function () {
-  const allocationLabels = {
-    1: "Árvore principal", 2: "Conjunto I", 4: "Conjunto II", 6: "Ambos os conjuntos"
-  };
+  const cachedLayouts = new Map();
+  const masks = { main: 1, first: 2, second: 4, both: 6, all: 7 };
 
-  function fitBounds(points) {
-    const xs = points.map(node => node.x);
-    const ys = points.map(node => node.y);
-    const left = Math.min(...xs) - 22;
-    const top = Math.min(...ys) - 22;
-    return { x: left, y: top, width: Math.max(...xs) - left + 22, height: Math.max(...ys) - top + 22 };
+  function loadLayout(version) {
+    if (!cachedLayouts.has(version)) {
+      const encoded = window.POE2_TREE_LAYOUTS?.[version];
+      if (!encoded) return Promise.reject(new Error("Versão da árvore indisponível"));
+      const bytes = Uint8Array.from(atob(encoded), byte => byte.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const layout = new Response(stream).json();
+      cachedLayouts.set(version, layout);
+    }
+    return cachedLayouts.get(version);
   }
 
-  function mount(root, data, labels) {
+  function prepareMap(layout, config) {
+    const [className, start, ascendancies, overrides] = layout.classes[config.classId];
+    const [ascendancyName, ascendancyStart] = ascendancies[config.ascendancyId] || [];
+    const nodeIndex = new Map();
+    for (const [key, item] of Object.entries(layout.nodes)) {
+      const id = Number(key);
+      const [x, y, name, rank, family, ascendancy, stats] = item;
+      const override = overrides[key];
+      nodeIndex.set(id, {
+        id, x, y, rank, ascendancy,
+        name: id === start ? className : override?.[1] || name,
+        family: override?.[2] ?? family,
+        stats: override?.[3] || stats
+      });
+    }
+
+    const edges = layout.edges.map(([from, to, x, y]) => {
+      const first = nodeIndex.get(from);
+      const second = nodeIndex.get(to);
+      const edge = { first, second };
+      if (x === undefined || y === undefined) return edge;
+      const radius = Math.hypot(first.x - x, first.y - y);
+      const endRadius = Math.hypot(second.x - x, second.y - y);
+      if (Math.abs(radius - endRadius) > 1.4) return edge;
+      const start = Math.atan2(first.y - y, first.x - x);
+      const stop = Math.atan2(second.y - y, second.x - x);
+      const turn = (stop - start + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+      edge.arc = { x, y, radius, start, turn };
+      return edge;
+    });
+    return { nodes: [...nodeIndex.values()], nodeIndex, edges, className, start, ascendancyName, ascendancyStart };
+  }
+
+  function mount(root, config) {
+    const entries = config.stages;
     root.innerHTML = `
-      <div class="tree-filters">
-        <label>Etapa <select data-tree-stage>
-          ${labels.map((label, index) => `<option value="${index}">${escapeHtml(label)}</option>`).join("")}
-        </select></label>
-        <div class="guide-controls" role="group" aria-label="Área da árvore">
-          <button type="button" data-area="passives" aria-pressed="true">Passivas</button>
-          <button type="button" data-area="ascendancy" aria-pressed="false">Infiltrator</button>
+      <div class="passive-workspace">
+        <div class="passive-toolbar">
+          <div>
+            <p class="passive-kicker" data-class-caption>PASSIVAS · POE 2 ${escapeHtml(config.version)}</p>
+            <label for="tree-stage">Etapa da build</label>
+            <select id="tree-stage" data-tree-stage>${entries.map((entry, index) => `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
+          </div>
+          <label class="passive-search">Buscar nó <input type="search" data-tree-search placeholder="Nome ou efeito da passiva"></label>
         </div>
-        <label data-weapon-filter>Alocações <select data-tree-set>
-          <option value="7">Principal e conjuntos</option>
-          <option value="1">Somente principal</option>
-          <option value="3">Principal + conjunto I</option>
-          <option value="5">Principal + conjunto II</option>
-        </select></label>
-      </div>
-      <p class="tree-summary" aria-live="polite"></p>
-      <p class="tree-legend"><span data-allocation="main">Principal</span><span data-allocation="set1">Conjunto I</span><span data-allocation="set2">Conjunto II</span><span data-allocation="both">Ambos</span><span data-allocation="context">Nós próximos</span></p>
-      <div class="tree-viewport">
-        <div class="tree-tools" role="group" aria-label="Zoom da árvore">
-          <button type="button" class="btn" data-zoom="0.75" aria-label="Aproximar">+</button>
-          <button type="button" class="btn" data-zoom="1.333333" aria-label="Afastar">−</button>
-          <button type="button" class="btn" data-fit>Enquadrar</button>
+        <div class="passive-totals" aria-live="polite"></div>
+        <div class="passive-actions">
+          <div class="passive-switch" role="group" aria-label="Área da árvore">
+            <button type="button" data-area="main" aria-pressed="true">Passivas</button>
+            <button type="button" data-area="ascendancy" aria-pressed="false" hidden>Ascendência</button>
+          </div>
+          <div class="passive-switch" role="group" aria-label="Enquadramento">
+            <button type="button" data-view="route" aria-pressed="true">Rota da build</button>
+            <button type="button" data-view="all" aria-pressed="false">Mapa inteiro</button>
+          </div>
+          <label data-weapon-filter>Alocações <select data-tree-set>
+            <option value="all">Todos os conjuntos</option>
+            <option value="main">Só a principal</option>
+            <option value="first">Principal + arma I</option>
+            <option value="second">Principal + arma II</option>
+          </select></label>
         </div>
-        <svg class="passive-graph" role="img" aria-label="Mapa de nós. Clique em um nó para inspecionar ou use o seletor abaixo."></svg>
-      </div>
-      <div class="tree-inspector">
-        <label>Buscar nó pelo nome <input type="search" data-tree-search placeholder="Ex.: Engineering Enigma"></label>
-        <label>Nó selecionado <select data-tree-node></select></label>
-        <div class="tree-node-description" aria-live="polite"></div>
-      </div>
-      <p class="tree-attribution">Alocações dos exports .build do Fubgun e conexões do <a href="https://github.com/grindinggear/poe2-skilltree-export" target="_blank" rel="noopener">export oficial da GGG</a>. As variantes são snapshots e podem mostrar pontos previstos para depois.</p>`;
+        <div class="passive-board">
+          <canvas class="passive-map" tabindex="0" aria-label="Árvore passiva. Arraste para mover, use as setas do teclado ou selecione um nó abaixo."></canvas>
+          <div class="passive-loading" role="status">Carregando o mapa de passivas…</div>
+          <div class="passive-map-buttons" role="group" aria-label="Controles do mapa">
+            <button type="button" data-zoom="1.35" aria-label="Aproximar">+</button>
+            <button type="button" data-zoom=".74" aria-label="Afastar">−</button>
+            <button type="button" data-fullscreen aria-label="Tela cheia">⤢</button>
+          </div>
+          <div class="passive-tooltip" aria-hidden="true" hidden></div>
+        </div>
+        <div class="passive-inspector">
+          <div>
+            <label for="tree-node">Inspecionar nó</label>
+            <select id="tree-node" data-tree-node></select>
+          </div>
+          <div class="passive-node-info" aria-live="polite">Selecione um nó para ver seu efeito.</div>
+        </div>
+        <p class="passive-credit">Geometria da <a href="https://github.com/grindinggear/poe2-skilltree-export" target="_blank" rel="noopener">árvore oficial da GGG</a>. A etapa mostra as alocações indicadas pelo guia.</p>
+      </div>`;
 
-    const graph = root.querySelector("svg");
-    const stageSelect = root.querySelector("[data-tree-stage]");
-    const setSelect = root.querySelector("[data-tree-set]");
-    const areaButtons = [...root.querySelectorAll("[data-area]")];
+    const workspace = root.querySelector(".passive-workspace");
+    const stagePicker = root.querySelector("[data-tree-stage]");
+    const setPicker = root.querySelector("[data-tree-set]");
     const search = root.querySelector("[data-tree-search]");
-    const nodeSelect = root.querySelector("[data-tree-node]");
-    const description = root.querySelector(".tree-node-description");
-    const summary = root.querySelector(".tree-summary");
-    const nodes = data.nodes;
+    const nodePicker = root.querySelector("[data-tree-node]");
+    const resultPanel = root.querySelector(".passive-node-info");
+    const tooltip = root.querySelector(".passive-tooltip");
+    const status = root.querySelector(".passive-loading");
+    const canvas = root.querySelector("canvas");
+    const areaButtons = [...root.querySelectorAll("[data-area]")];
+    const viewButtons = [...root.querySelectorAll("[data-view]")];
+    let map;
+    let renderer;
     let stage = 0;
-    let ascendancy = false;
-    let view;
-    let home;
-    let visibleNodes = [];
-    let selectedId = "";
-    let drag;
+    let asc = false;
+    let selection;
+    let results = [];
+    const visibleNodes = () => map.nodes.filter(node => asc ? node.ascendancy === config.ascendancyId : !node.ascendancy);
 
-    function setView(bounds) {
-      view = bounds;
-      graph.setAttribute("viewBox", [bounds.x, bounds.y, bounds.width, bounds.height].join(" "));
+    function marker(mask) {
+      if (mask & masks.main) return "Principal";
+      return ({ 2: "Arma I", 4: "Arma II", 6: "Armas I e II" })[mask] || "Fora da rota";
     }
 
-    function zoom(factor) {
-      const width = Math.min(home.width * 3, Math.max(home.width / 12, view.width * factor));
-      const height = view.height * width / view.width;
-      setView({ x: view.x + (view.width - width) / 2, y: view.y + (view.height - height) / 2, width, height });
+    function nodeInfo(node) {
+      const badge = node.rank === 5 ? "Ponto inicial" : marker(entries[stage].nodes[node.id] || 0);
+      return `<strong>${escapeHtml(node.name)}</strong><span>${badge}</span>
+        ${node.stats.length ? `<ul>${node.stats.map(stat => `<li>${escapeHtml(stat)}</li>`).join("")}</ul>` : ""}`;
     }
 
-    function allocation(mask) {
-      if (mask & 1) return "main";
-      if (mask === 6) return "both";
-      if (mask === 2) return "set1";
-      if (mask === 4) return "set2";
-      return "context";
+    function updateMatches() {
+      if (!map) return;
+      const term = search.value.trim().toLowerCase();
+      const mask = entries[stage].nodes;
+      results = visibleNodes().filter(node => term
+        ? [node.name, ...node.stats].join(" ").toLowerCase().includes(term)
+        : Boolean(mask[node.id]) && node.rank > 1);
+      results.sort((a, b) => Number(Boolean(mask[b.id])) - Number(Boolean(mask[a.id])) || a.name.localeCompare(b.name));
+      const count = results.length;
+      nodePicker.replaceChildren(new Option(count ? term ? `${count} resultados` : "Notáveis desta etapa" : "Nenhum nó encontrado", ""));
+      for (const node of results.slice(0, 100)) {
+        nodePicker.add(new Option(`${node.name} · ${marker(mask[node.id] || 0)}`, node.id));
+      }
+      if (selection && !results.slice(0, 100).some(node => node.id === selection.id)) {
+        nodePicker.add(new Option(selection.name, selection.id));
+      }
+      nodePicker.value = selection?.id || "";
+      renderer.highlight(term ? results.map(node => node.id) : []);
     }
 
-    function updateInspector(shouldCenter) {
-      const current = nodes[selectedId];
-      const mask = data.stages[stage][selectedId] || 0;
-      for (const point of graph.querySelectorAll("[data-node]")) {
-        point.classList.toggle("tree-node-selected", point.dataset.node === selectedId);
-      }
-      if (!current) {
-        description.textContent = "Selecione um nó para ver seu efeito.";
-        return;
-      }
-      const label = current.kind === "start" ? "Ponto inicial" : allocationLabels[mask] || "Fora da rota desta etapa";
-      description.innerHTML = `<strong>${escapeHtml(current.name)}</strong><span class="tree-node-allocation">${label}</span>
-        ${current.stats.length ? `<ul>${current.stats.map(stat => `<li>${escapeHtml(stat)}</li>`).join("")}</ul>` : ""}`;
-      if (shouldCenter) {
-        setView({ ...view, x: current.x - view.width / 2, y: current.y - view.height / 2 });
-      }
+    function selectNode(node, center) {
+      selection = node;
+      renderer.select(node, center);
+      resultPanel.innerHTML = node ? nodeInfo(node) : "Selecione um nó para ver seu efeito.";
+      updateMatches();
     }
 
-    function filterNodes() {
-      const term = search.value.trim().toLocaleLowerCase();
-      const options = visibleNodes.filter(id => nodes[id].name.toLocaleLowerCase().includes(term));
-      options.sort((a, b) => nodes[a].name.localeCompare(nodes[b].name) || Number(a) - Number(b));
-      nodeSelect.replaceChildren(new Option(options.length ? "Selecionar um nó" : "Nenhum nó encontrado", ""));
-      for (const id of options) {
-        const node = nodes[id];
-        nodeSelect.add(new Option(`${node.name}${data.stages[stage][id] ? "" : " · fora da rota"}`, id));
-      }
-      nodeSelect.value = options.includes(selectedId) ? selectedId : "";
-      for (const point of graph.querySelectorAll("[data-node]")) {
-        point.classList.toggle("tree-search-match", Boolean(term) && nodes[point.dataset.node].name.toLocaleLowerCase().includes(term));
-      }
-      return options;
+    function inspect(node, point, clicked) {
+      if (clicked && node) selectNode(node, false);
+      tooltip.hidden = !node || clicked;
+      if (tooltip.hidden) return;
+      tooltip.innerHTML = nodeInfo(node);
+      tooltip.style.left = `${Math.max(8, Math.min(point.x + 12, canvas.clientWidth - tooltip.offsetWidth - 8))}px`;
+      tooltip.style.top = `${Math.max(8, Math.min(point.y + 12, canvas.clientHeight - tooltip.offsetHeight - 8))}px`;
     }
 
-    function render() {
-      const mask = data.stages[stage];
-      const filter = Number(setSelect.value);
-      const inView = id => nodes[id].ascendancy === ascendancy;
-      const active = new Set(Object.keys(mask).filter(id => inView(id) && (ascendancy || mask[id] & filter)));
-      const shown = new Set(active);
-      for (const [id, node] of Object.entries(nodes)) {
-        if (inView(id) && (node.kind === "start" || ascendancy)) shown.add(id);
-      }
-      for (const [from, to] of data.edges) {
-        if (!inView(from) || !inView(to)) continue;
-        if (active.has(from) || active.has(to)) {
-          shown.add(from);
-          shown.add(to);
-        }
-      }
-      visibleNodes = [...shown];
-      const marked = id => active.has(id) || nodes[id].kind === "start";
-      const drawnEdges = data.edges.filter(([from, to]) => shown.has(from) && shown.has(to));
-      const drawEdge = ([from, to]) => {
-        const a = nodes[from];
-        const b = nodes[to];
-        const aMask = mask[from] || Number(a.kind === "start");
-        const bMask = mask[to] || Number(b.kind === "start");
-        const sharedSets = (aMask & 1 ? 7 : aMask) & (bMask & 1 ? 7 : bMask);
-        const connection = marked(from) && marked(to) && sharedSets;
-        const color = connection ? allocation(sharedSets === 7 ? 1 : sharedSets) : "context";
-        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-allocation="${color}"/>`;
-      };
-      graph.innerHTML = `
-        <g class="tree-links">${drawnEdges.map(drawEdge).join("")}</g>
-        <g>${visibleNodes.map(id => {
-          const node = nodes[id];
-          const kind = node.kind;
-          const color = marked(id) ? allocation(mask[id] || 1) : "context";
-          const radius = { start: 5.6, major: 4.4, minor: 2.8 }[kind];
-          return `<g data-node="${id}" data-allocation="${color}" class="tree-point tree-point-${kind}" transform="translate(${node.x},${node.y})">
-            <title>${escapeHtml(node.name)}</title>
-            <circle class="tree-hit" r="${Math.max(radius + 2.7, 6)}"/>
-            <circle class="tree-dot" r="${radius}"/>
-          </g>`;
-        }).join("")}</g>`;
-      const counts = [1, 2, 4].map(bit => Object.keys(mask).filter(id => inView(id) && (mask[id] & bit)).length);
-      summary.textContent = ascendancy
-        ? `${counts[0]} pontos de ascendência no snapshot`
-        : `${counts[0]} nós principais · ${counts[1]} marcados no conjunto I · ${counts[2]} no conjunto II`;
-      root.querySelector("[data-weapon-filter]").hidden = ascendancy;
-      areaButtons.forEach(button => button.setAttribute("aria-pressed", (button.dataset.area === "ascendancy") === ascendancy));
-      if (!shown.has(selectedId)) selectedId = visibleNodes.find(id => nodes[id].kind === "start") || "";
-      home = fitBounds(visibleNodes.filter(id => ascendancy || marked(id)).map(id => nodes[id]));
-      setView(home);
-      filterNodes();
-      updateInspector(false);
+    function renderScene() {
+      if (!map) return;
+      const nodes = visibleNodes();
+      const ids = new Set(nodes.map(node => node.id));
+      const edges = map.edges.filter(edge => ids.has(edge.first.id) && ids.has(edge.second.id));
+      const mask = entries[stage].nodes;
+      renderer.scene(nodes, edges, mask, asc ? masks.all : masks[setPicker.value],
+        asc ? map.ascendancyStart : map.start);
+      const count = (ascendancy, bit) => Object.entries(mask).filter(([id, bits]) =>
+        Boolean(map.nodeIndex.get(Number(id))?.ascendancy) === ascendancy && bits & bit).length;
+      root.querySelector(".passive-totals").innerHTML = [
+        ["Principal", count(false, masks.main), "main"],
+        ["Arma I", count(false, masks.first), "first"],
+        ["Arma II", count(false, masks.second), "second"],
+        ["Ascendência", count(true, masks.main), "asc"]
+      ].map(([label, value, key]) => `<span class="passive-total ${key}"><strong>${value}</strong> ${label}</span>`).join("");
+      root.querySelector("[data-weapon-filter]").hidden = asc;
+      areaButtons.forEach(button => button.setAttribute("aria-pressed", (button.dataset.area === "ascendancy") === asc));
+      selectNode(selection && ids.has(selection.id) ? selection : undefined, false);
     }
 
-    function selectStage(index) {
-      if (!data.stages[index]) return;
+    function select(index) {
+      if (!entries[index]) return;
       stage = index;
-      stageSelect.value = index;
+      stagePicker.value = index;
       search.value = "";
-      selectedId = "";
-      render();
+      selection = undefined;
+      renderScene();
     }
 
-    stageSelect.addEventListener("change", () => {
-      const index = Number(stageSelect.value);
-      selectStage(index);
+    stagePicker.addEventListener("change", () => {
+      const index = Number(stagePicker.value);
+      select(index);
       root.dispatchEvent(new CustomEvent("tree-stage-change", { detail: index, bubbles: true }));
     });
-    setSelect.addEventListener("change", render);
+    setPicker.addEventListener("change", renderScene);
+    search.addEventListener("input", updateMatches);
+    search.addEventListener("keydown", event => {
+      if (event.key === "Enter" && results.length && search.value.trim()) {
+        event.preventDefault();
+        selectNode(results[0], true);
+      }
+    });
+    nodePicker.addEventListener("change", () => {
+      if (renderer) selectNode(map.nodeIndex.get(Number(nodePicker.value)), true);
+    });
     root.addEventListener("click", event => {
       const button = event.target.closest("button");
-      if (!button) return;
+      if (!button || !renderer) return;
       if (button.dataset.area) {
-        ascendancy = button.dataset.area === "ascendancy";
+        asc = button.dataset.area === "ascendancy";
         search.value = "";
-        render();
+        renderScene();
+      } else if (button.dataset.view) {
+        viewButtons.forEach(item => item.setAttribute("aria-pressed", item === button));
+        renderer.show(button.dataset.view);
       } else if (button.dataset.zoom) {
-        zoom(Number(button.dataset.zoom));
-      } else if (button.hasAttribute("data-fit")) {
-        setView(home);
+        renderer.zoom(Number(button.dataset.zoom));
+      } else if (button.hasAttribute("data-fullscreen")) {
+        const expanded = workspace.classList.contains("passive-expanded");
+        if (document.fullscreenElement === workspace) document.exitFullscreen().catch(() => {});
+        else if (expanded || !workspace.requestFullscreen) expand(!expanded);
+        else workspace.requestFullscreen().catch(() => expand(true));
       }
     });
-    search.addEventListener("input", filterNodes);
-    search.addEventListener("keydown", event => {
-      if (event.key !== "Enter") return;
-      const [match] = filterNodes();
-      if (!match || !search.value.trim()) return;
-      selectedId = match;
-      nodeSelect.value = match;
-      updateInspector(true);
+
+    const fullscreenButton = root.querySelector("[data-fullscreen]");
+    function expand(value) {
+      workspace.classList.toggle("passive-expanded", value);
+      fullscreenButton.setAttribute("aria-label", value ? "Sair da tela cheia" : "Tela cheia");
+      renderer?.size();
+    }
+    document.addEventListener("fullscreenchange", () => {
+      const value = document.fullscreenElement === workspace;
+      fullscreenButton.setAttribute("aria-label", value ? "Sair da tela cheia" : "Tela cheia");
+      renderer?.size();
     });
-    nodeSelect.addEventListener("change", () => {
-      selectedId = nodeSelect.value;
-      updateInspector(true);
-    });
-    graph.addEventListener("click", event => {
-      const target = event.target.closest("[data-node]");
-      if (!target || drag?.moved) return;
-      selectedId = target.dataset.node;
-      search.value = "";
-      filterNodes();
-      updateInspector(false);
+    workspace.addEventListener("keydown", event => {
+      if (event.key === "Escape" && workspace.classList.contains("passive-expanded")) expand(false);
     });
 
-    graph.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, view, moved: false };
-    });
-    graph.addEventListener("pointermove", event => {
-      if (drag?.id !== event.pointerId) return;
-      const dx = event.clientX - drag.x;
-      const dy = event.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-      if (!drag.moved) {
-        drag.moved = true;
-        graph.setPointerCapture(event.pointerId);
+    Promise.resolve().then(() => loadLayout(config.version)).then(layout => {
+      map = prepareMap(layout, config);
+      renderer = window.mountPoe2PassiveMap(canvas, map, inspect);
+      root.querySelector("[data-class-caption]").textContent =
+        [map.className, map.ascendancyName, `PoE 2 ${config.version}`].filter(Boolean).join(" · ");
+      if (map.ascendancyName) {
+        areaButtons[1].textContent = map.ascendancyName;
+        areaButtons[1].hidden = false;
       }
-      const box = graph.getBoundingClientRect();
-      const scale = Math.max(drag.view.width / box.width, drag.view.height / box.height);
-      setView({ ...drag.view, x: drag.view.x - dx * scale, y: drag.view.y - dy * scale });
+      status.hidden = true;
+      renderScene();
+    }).catch(() => {
+      status.innerHTML = 'Não foi possível carregar o mapa. <a href="https://pathofexile2.com/game/passive-skill-tree/" target="_blank" rel="noopener">Abrir a árvore oficial</a>.';
     });
-    const endDrag = event => {
-      if (drag?.id === event.pointerId) drag.id = null;
-    };
-    graph.addEventListener("pointerup", endDrag);
-    graph.addEventListener("pointercancel", endDrag);
-    graph.addEventListener("wheel", event => {
-      if (!event.ctrlKey) return;
-      event.preventDefault();
-      zoom(event.deltaY > 0 ? 1.15 : 0.87);
-    }, { passive: false });
-
-    render();
-    return { select: selectStage };
+    return { select };
   }
 
   window.mountPoe2PassiveTree = mount;

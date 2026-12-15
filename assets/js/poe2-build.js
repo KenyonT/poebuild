@@ -17,8 +17,9 @@
   ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags", "passiveTrees", "treeStages", "questRewards", "endgame", "sources"]
     .forEach((key) => { if (!Array.isArray(build[key])) build[key] = []; });
 
-  const interactive = build.id === "shadow-infiltrator-fubgun-1-0"
-    && window.POE2_SHADOW_FUBGUN_TREE && window.mountPoe2Leveling && window.mountPoe2PassiveTree;
+  const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
+  const interactiveTree = treeConfig && window.mountPoe2PassiveTree && window.mountPoe2PassiveMap;
+  const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
 
   document.title = `${build.name} — PoE 2 Builds`;
   const soon = `<p class="placeholder">Conteúdo em breve.</p>`;
@@ -57,7 +58,7 @@
       id: "arvore",
       title: "Árvore passiva",
       html: () => {
-        if (interactive) return '<div id="interactive-tree"></div>';
+        if (interactiveTree) return '<div id="interactive-tree"></div>';
         if (build.passiveTrees.length) {
           return build.passiveTrees.map((tree) =>
             `<p>${externalLink(tree)} · ${escapeHtml(tree.notes)}</p>`).join("")
@@ -90,7 +91,7 @@
     {
       id: "leveling",
       title: "Leveling",
-      html: () => interactive
+      html: () => interactiveLeveling
         ? '<div id="interactive-leveling"></div>'
         : build.leveling.length
         ? build.leveling.map((stage) => `
@@ -112,7 +113,7 @@
       id: "endgame",
       title: "Mapas e chefes de endgame",
       html: () => `<ol>${list(build.endgame)}</ol>`
-        + (interactive ? '<a class="btn" href="#arvore" id="endgame-tree-link">Ver árvore de mapas</a>' : ""),
+        + (interactiveTree ? '<a class="btn" href="#arvore" id="endgame-tree-link">Ver árvore de mapas</a>' : ""),
     }] : []),
     {
       id: "pob",
@@ -172,19 +173,18 @@
       </div>
     </div>`;
 
-  if (interactive) {
-    const levelingRoot = document.getElementById("interactive-leveling");
-    const treeRoot = document.getElementById("interactive-tree");
-    const leveling = window.mountPoe2Leveling(levelingRoot, build.leveling);
-    const tree = window.mountPoe2PassiveTree(
-      treeRoot,
-      window.POE2_SHADOW_FUBGUN_TREE,
-      [...leveling.labels.map(label => `Níveis ${label}`), "Mapas · Cluster Trap"]
-    );
+  const levelingRoot = document.getElementById("interactive-leveling");
+  const treeRoot = document.getElementById("interactive-tree");
+  const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling);
+  const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
+
+  if (leveling && tree) {
     levelingRoot.addEventListener("leveling-stage-change", event => tree.select(event.detail));
     treeRoot.addEventListener("tree-stage-change", event => leveling.select(event.detail));
-    document.getElementById("endgame-tree-link").addEventListener("click", () => tree.select(leveling.labels.length));
   }
+  document.getElementById("endgame-tree-link")?.addEventListener("click", () => {
+    tree.select(treeConfig.stages.length - 1);
+  });
 
   const copyBtn = document.getElementById("copy-pob");
   if (copyBtn) {

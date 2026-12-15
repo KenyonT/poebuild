@@ -34,3 +34,21 @@ Abra `index.html` direto no navegador, ou sirva a pasta:
 ```bash
 python3 -m http.server 8000
 ```
+
+## Árvore passiva de uma build
+
+O visualizador em `assets/js/poe2-passive-map.js` usa um mapa comum por
+versão. O mapa 1.0 em `data/poe2/passive-tree-1.0.js` deriva do
+[export público da GGG](https://github.com/grindinggear/poe2-skilltree-export).
+
+Cadastre as alocações em `window.POE2_PASSIVE_BUILDS[idDaBuild]` e inclua o
+arquivo de alocações em `poe2/build.html`. Use os seguintes campos:
+
+- `version` para escolher a versão do mapa e `classId` para a classe.
+- `ascendancyId` para a ascendência do export oficial, quando aplicável.
+- `stages` para as etapas. Cada item tem `label` e `nodes`. Use os IDs
+  numéricos da GGG como chaves em `nodes`, com valor `1` para passiva
+  principal, `2` para arma I, `4` para arma II e `6` para os dois conjuntos.
+
+O arquivo `data/poe2/shadow-fubgun-tree.js` mostra seis alocações reais
+obtidas dos arquivos .build do Fubgun.

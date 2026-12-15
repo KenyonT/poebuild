@@ -587,7 +587,7 @@ window.POE2_BUILDS = [
     "changelog": [
       {
         "date": "2026-12-15",
-        "text": "Cinco etapas interativas com gemas e checklist, mais árvore passiva dos arquivos do Fubgun para campanha e mapas."
+        "text": "Cinco etapas interativas com gemas e checklist. As passivas de campanha e mapas são destacadas sobre o mapa completo da versão 1.0."
       }
     ]
   }

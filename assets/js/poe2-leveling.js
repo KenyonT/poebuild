@@ -139,6 +139,10 @@
       panel.innerHTML = `
         <h3>${escapeHtml(entry.title)}</h3>
         <p>${escapeHtml(entry.text)}</p>
+        <div class="level-navigation">
+          <a href="#gemas-da-etapa" class="btn">Gemas e suportes</a>
+          <a href="#arvore" class="btn" data-level-tree>Árvore desta etapa</a>
+        </div>
         <fieldset class="level-checklist">
           <legend>O que fazer nesta etapa</legend>
           ${stage.tasks.map((task, position) => {
@@ -151,12 +155,11 @@
           <div><h4>Grupos</h4><ol class="rotation-flow">${flow(stage.clear)}</ol></div>
           <div><h4>Chefes</h4><ol class="rotation-flow">${flow(stage.boss)}</ol><p>${escapeHtml(stage.timing)}</p></div>
         </div>
-        <h4>Gemas e suportes</h4>
+        <h4 id="gemas-da-etapa" class="stage-anchor">Gemas e suportes</h4>
         <p>${escapeHtml(stage.changes)}</p>
         <div class="level-gems">${rows}</div>
         <div class="level-navigation">
           ${index > 0 ? `<button type="button" class="btn" data-next="${index - 1}">Voltar · ${stages[index - 1].range}</button>` : ""}
-          <a href="#arvore" class="btn">Árvore desta etapa</a>
           ${index < stages.length - 1 ? `<button type="button" class="btn" data-next="${index + 1}">Avançar · ${stages[index + 1].range}</button>` : '<a href="#endgame" class="btn">Ir para mapas</a>'}
         </div>`;
     }
@@ -173,6 +176,7 @@
     root.addEventListener("click", event => {
       const button = event.target.closest("[data-stage], [data-next]");
       if (button) choose(Number(button.dataset.stage ?? button.dataset.next), button.hasAttribute("data-next"));
+      if (event.target.closest("[data-level-tree]")) choose(active);
     });
     root.addEventListener("change", event => {
       const key = event.target.dataset.task;

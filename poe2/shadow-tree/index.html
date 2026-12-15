@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Infiltrator 1.0 — Árvore interativa</title>
 <style>
-:root{color-scheme:dark;--base:#10171a;--panel:#192326;--line:#364548;--ink:#e8f1ed;--muted:#a9b9b4;--general:#a8df8c;--one:#f3bf71;--two:#d3adfa;--asc:#f4a6a4}
+:root{color-scheme:dark;--base:#10171a;--panel:#192326;--line:#364548;--ink:#e8f1ed;--muted:#a9b9b4;--general:#eadcaa;--one:#ed799b;--two:#98e79f;--asc:var(--general)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--base);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
 main{max-width:1440px;margin:auto;padding:clamp(14px,3vw,38px)}
@@ -121,7 +121,8 @@ for (const kind of new Set(data.asc.panels.map(panel=>panel.kind))) {
   }
   ascClass.append(group);
 }
-const colors = ['#a8df8c','#f3bf71','#d3adfa','#f4a6a4'];
+const palette = getComputedStyle(document.documentElement);
+const colors = ['--general','--one','--two','--asc'].map(key=>palette.getPropertyValue(key).trim());
 const groups = ['Geral','Set 1','Set 2','Ascendência'];
 let mode = 'map';
 let graph, root, entries, active;
@@ -379,6 +380,15 @@ function drawNodeIcon(id,x,y,radius,allocated,accent) {
   context.stroke();
   return true;
 }
+function connectionGroups(a,b) {
+  const allocatedTo = id => id===root ? [0] : id===data.ascRoot ? [3] :
+    (active.get(id)||[]).filter(entry=>!entry.isolated).map(entry=>entry.group);
+  const first=allocatedTo(a),second=allocatedTo(b);
+  const sharedA=first.includes(0),sharedB=second.includes(0);
+  if(sharedA && sharedB) return [0];
+  if(first.includes(3) && second.includes(3)) return [3];
+  return [1,2].filter(group=>(sharedA||first.includes(group)) && (sharedB||second.includes(group)));
+}
 function draw() {
   context.setTransform(ratio,0,0,ratio,0,0);
   context.clearRect(0,0,width,height);
@@ -397,13 +407,7 @@ function draw() {
     } else {
       context.moveTo(x,y);context.lineTo(u,v);
     }
-    const first=active.get(a)||[];
-    const second=active.get(b)||[];
-    for (let group=0;group<colors.length;group++) {
-      const canUse = (entries,id) => id===root || (group===3 && id===data.ascRoot) || entries.some(entry=>entry.group===0 || entry.group===group);
-      const usesGroup = [...first,...second].some(entry=>entry.group===group);
-      if (usesGroup && canUse(first,a) && canUse(second,b)) paths[group].push([x,y,u,v]);
-    }
+    for (const group of connectionGroups(a,b)) paths[group].push([x,y,u,v]);
   }
   context.stroke();
   drawAscendancyDisc();
@@ -439,8 +443,8 @@ function draw() {
       context.fillStyle=allocated?colors[entry.group]:isRoot?'#ffffff':panel?'#707780':generalTint[sector];
       context.beginPath();context.arc(x,y,radius,0,Math.PI*2);context.fill();
     }
-    if (memberships.length>1 || entry?.isolated) {
-      const markers=memberships.length>1?memberships.slice(1):memberships;
+    const markers=entry?.isolated ? [entry] : entry?.group===0 ? [] : memberships.slice(1);
+    if (markers.length) {
       markers.forEach((marker,index)=>{
         const step=Math.PI*2/markers.length;
         context.strokeStyle=marker.isolated?'#667a7b':colors[marker.group];context.lineWidth=1.5;

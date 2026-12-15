@@ -587,7 +587,7 @@ window.POE2_BUILDS = [
     "changelog": [
       {
         "date": "2026-12-15",
-        "text": "Guia 1.0 integrado ao catálogo com cinco variantes de campanha e a configuração de mapas."
+        "text": "Cinco etapas interativas com gemas e checklist, mais árvore passiva dos arquivos do Fubgun para campanha e mapas."
       }
     ]
   }

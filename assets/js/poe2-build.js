@@ -14,12 +14,21 @@
   }
 
   // Garante que campos de lista omitidos não quebrem a página
-  ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags"]
+  ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags", "passiveTrees", "treeStages", "questRewards", "endgame", "sources"]
     .forEach((key) => { if (!Array.isArray(build[key])) build[key] = []; });
 
   document.title = `${build.name} — PoE 2 Builds`;
   const soon = `<p class="placeholder">Conteúdo em breve.</p>`;
   const list = (items) => items.map((i) => `<li>${escapeHtml(i)}</li>`).join("");
+
+  const externalLink = ({ label, url }) =>
+    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+
+  const renderGems = (groups) => groups.map((group) => `
+    <div class="gem-group">
+      <h4>${escapeHtml(group.name)}</h4>
+      ${group.gems?.length ? `<ul>${list(group.gems)}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
+    </div>`).join("");
 
   const sections = [
     {
@@ -38,21 +47,22 @@
     },
     {
       id: "habilidades",
-      title: "Habilidades e gemas",
-      html: () => build.skills.length
-        ? build.skills.map((g) => `
-            <div class="gem-group">
-              <h4>${escapeHtml(g.name)}</h4>
-              <ul>${list(g.gems || [])}</ul>
-            </div>`).join("")
-        : soon,
+      title: build.endgame.length ? "Gemas de endgame" : "Habilidades e gemas",
+      html: () => build.skills.length ? renderGems(build.skills) : soon,
     },
     {
       id: "arvore",
       title: "Árvore passiva",
-      html: () => build.passiveTreeUrl
-        ? `<a class="btn" href="${escapeHtml(build.passiveTreeUrl)}" target="_blank" rel="noopener">Abrir árvore passiva</a>`
-        : soon,
+      html: () => {
+        if (build.passiveTrees.length) {
+          return build.passiveTrees.map((tree) =>
+            `<p>${externalLink(tree)} · ${escapeHtml(tree.notes)}</p>`).join("")
+            + (build.treeStages.length ? `<ul>${list(build.treeStages)}</ul>` : "");
+        }
+        return build.passiveTreeUrl
+          ? `<a class="btn" href="${escapeHtml(build.passiveTreeUrl)}" target="_blank" rel="noopener">Abrir árvore passiva</a>`
+          : soon;
+      },
     },
     {
       id: "ascendencia",
@@ -77,18 +87,39 @@
       id: "leveling",
       title: "Leveling",
       html: () => build.leveling.length
-        ? build.leveling.map((s) => `<h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.text)}</p>`).join("")
+        ? build.leveling.map((stage) => `
+            <h3>${escapeHtml(stage.title)}</h3>
+            <p>${escapeHtml(stage.text)}</p>
+            ${stage.steps?.length ? `<ol>${list(stage.steps)}</ol>` : ""}
+            ${stage.skills?.length ? `<details>
+              <summary>Gemas e suportes desta etapa</summary>
+              ${renderGems(stage.skills)}
+            </details>` : ""}`).join("")
         : soon,
     },
+    ...(build.questRewards.length ? [{
+      id: "recompensas",
+      title: "Recompensas da campanha",
+      html: () => `<ul>${list(build.questRewards)}</ul>`,
+    }] : []),
+    ...(build.endgame.length ? [{
+      id: "endgame",
+      title: "Mapas e chefes de endgame",
+      html: () => `<ol>${list(build.endgame)}</ol>`,
+    }] : []),
     {
       id: "pob",
-      title: "Path of Building",
+      title: build.plannerExportUrl ? "Exportar a build" : "Path of Building",
       html: () => build.pobCode
         ? `<div class="code-box">
              <textarea id="pob-code" readonly>${escapeHtml(build.pobCode)}</textarea>
              <button class="btn" id="copy-pob" type="button">Copiar</button>
            </div>`
-        : soon,
+        : build.plannerExportUrl
+          ? `<p>No planner original, abra <strong>Build Planner Export</strong> e selecione <strong>Download Build File</strong> para exportar as variantes.</p>
+             <p>${externalLink({ label: "Abrir exportação da campanha", url: build.plannerExportUrl })}</p>
+             ${build.plannerEndgameExportUrl ? `<p>${externalLink({ label: "Abrir exportação de endgame", url: build.plannerEndgameExportUrl })}</p>` : ""}`
+          : soon,
     },
     {
       id: "changelog",
@@ -97,7 +128,18 @@
         ? `<ul>${build.changelog.map((c) => `<li><strong>${formatDate(c.date)}</strong> — ${escapeHtml(c.text)}</li>`).join("")}</ul>`
         : soon,
     },
+    ...(build.sources.length ? [{
+      id: "fontes",
+      title: "Fontes",
+      html: () => `<ul>${build.sources.map((source) => `<li>${externalLink(source)}</li>`).join("")}</ul>`,
+    }] : []),
   ];
+
+  if (build.endgame.length) {
+    const campaignOrder = ["visao-geral", "leveling", "arvore", "ascendencia", "equipamentos",
+      "recompensas", "endgame", "habilidades", "pob", "changelog", "fontes"];
+    sections.sort((first, second) => campaignOrder.indexOf(first.id) - campaignOrder.indexOf(second.id));
+  }
 
   const tags = (build.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("");
 

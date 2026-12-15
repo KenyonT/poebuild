@@ -8,5 +8,6 @@ window.POE2_CLASSES = [
   { id: "monk",      name: "Monk",      ascendancies: ["Invoker", "Acolyte of Chayula"] },
   { id: "sorceress", name: "Sorceress", ascendancies: ["Stormweaver", "Chronomancer", "Disciple of Varashta"] },
   { id: "witch",     name: "Witch",     ascendancies: ["Infernalist", "Blood Mage", "Lich"] },
-  { id: "druid",     name: "Druid",     ascendancies: ["Oracle", "Shaman"] }
+  { id: "druid",     name: "Druid",     ascendancies: ["Oracle", "Shaman"] },
+  { id: "shadow",    name: "Shadow",    ascendancies: ["Infiltrator"] }
 ];

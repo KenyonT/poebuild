@@ -587,7 +587,7 @@ window.POE2_BUILDS = [
     "changelog": [
       {
         "date": "2026-12-15",
-        "text": "Cinco etapas interativas com gemas e checklist. As passivas de campanha e mapas são destacadas sobre o mapa completo da versão 1.0."
+        "text": "Cinco etapas interativas com gemas e checklist. Os links abrem o planner da GGG com os nós da campanha e dos mapas já alocados."
       }
     ]
   }

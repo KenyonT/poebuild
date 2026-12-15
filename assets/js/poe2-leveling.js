@@ -98,7 +98,7 @@
     }
   }
 
-  function mount(root, leveling) {
+  function mount(root, leveling, getTreeUrl) {
     const storageKey = "poebuild:shadow-fubgun-1.0:checklist";
     const progress = loadProgress(storageKey);
     const buttons = stages.map((stage, index) => `
@@ -117,6 +117,7 @@
       active = index;
       const stage = stages[index];
       const entry = leveling[index];
+      const treeUrl = getTreeUrl?.(index);
       const previous = new Map((leveling[index - 1]?.skills || []).map(group => [skillName(group), group]));
       const stageCounts = stage.tasks.filter((task, position) => progress.has(`${stage.key}:${position}`)).length;
       stageButtons.forEach((button, pos) => button.setAttribute("aria-pressed", pos === index));
@@ -141,7 +142,8 @@
         <p>${escapeHtml(entry.text)}</p>
         <div class="level-navigation">
           <a href="#gemas-da-etapa" class="btn">Gemas e suportes</a>
-          <a href="#arvore" class="btn" data-level-tree>Árvore desta etapa</a>
+          <a href="${treeUrl ? escapeHtml(treeUrl) : "#arvore"}" class="btn" data-level-tree
+            ${treeUrl ? 'target="_blank" rel="noopener"' : ""}>Árvore oficial desta etapa</a>
         </div>
         <fieldset class="level-checklist">
           <legend>O que fazer nesta etapa</legend>

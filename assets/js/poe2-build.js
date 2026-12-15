@@ -18,7 +18,7 @@
     .forEach((key) => { if (!Array.isArray(build[key])) build[key] = []; });
 
   const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
-  const interactiveTree = treeConfig && window.mountPoe2PassiveTree && window.mountPoe2PassiveMap;
+  const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
   const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
 
   document.title = `${build.name} — PoE 2 Builds`;
@@ -175,7 +175,9 @@
 
   const levelingRoot = document.getElementById("interactive-leveling");
   const treeRoot = document.getElementById("interactive-tree");
-  const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling);
+  const leveling = levelingRoot && window.mountPoe2Leveling(
+    levelingRoot, build.leveling, index => window.getPoe2OfficialTreeUrl?.(treeConfig, index)
+  );
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
 
   if (leveling && tree) {

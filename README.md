@@ -37,18 +37,13 @@ python3 -m http.server 8000
 
 ## Árvore passiva de uma build
 
-O visualizador em `assets/js/poe2-passive-map.js` usa um mapa comum por
-versão. O mapa 1.0 em `data/poe2/passive-tree-1.0.js` deriva do
-[export público da GGG](https://github.com/grindinggear/poe2-skilltree-export).
+Cadastre a configuração em `window.POE2_PASSIVE_BUILDS[idDaBuild]` e inclua o
+arquivo em `poe2/build.html`. Use `classIndex` e `ascendancyIndex` do planner da
+GGG. Cada item de `stages` tem um `label` e uma lista `nodes`, onde cada nó é
+descrito como `[id, tipo, varianteOpcional]`. Os tipos são `0` para a árvore
+principal, `1` para ascendência, `2` para arma I e `3` para arma II. Se o
+mesmo nó for principal e aparecer em um conjunto, cadastre-o como principal.
 
-Cadastre as alocações em `window.POE2_PASSIVE_BUILDS[idDaBuild]` e inclua o
-arquivo de alocações em `poe2/build.html`. Use os seguintes campos:
-
-- `version` para escolher a versão do mapa e `classId` para a classe.
-- `ascendancyId` para a ascendência do export oficial, quando aplicável.
-- `stages` para as etapas. Cada item tem `label` e `nodes`. Use os IDs
-  numéricos da GGG como chaves em `nodes`, com valor `1` para passiva
-  principal, `2` para arma I, `4` para arma II e `6` para os dois conjuntos.
-
-O arquivo `data/poe2/shadow-fubgun-tree.js` mostra seis alocações reais
-obtidas dos arquivos .build do Fubgun.
+O visualizador do site oficial abre com essas alocações no link de cada etapa.
+A build Shadow usa os IDs dos exports .build do Fubgun em
+`data/poe2/shadow-fubgun-tree.js`.

@@ -379,7 +379,7 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
 }
 
 .official-tree { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.official-tree label, .official-tree-note { color: var(--text-muted); }
+.official-tree label { color: var(--text-muted); }
 .official-tree select {
   padding: 9px 12px;
   color: var(--text);
@@ -388,4 +388,5 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
   border-radius: var(--radius);
   font: inherit;
 }
-.official-tree-note { margin-bottom: 0; }
+.official-tree [hidden], .mobalytics-tree-frame[hidden] { display: none; }
+.mobalytics-tree-frame { display: block; width: 100%; height: clamp(550px, 85vh, 880px); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 14px; }

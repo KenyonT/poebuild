@@ -19,22 +19,35 @@
 
   function mount(root, config) {
     const entries = config.stages;
+    const hasMobalytics = entries.some(entry => entry.mobalyticsUrl);
     root.innerHTML = `
       <div class="official-tree">
         <label for="tree-stage">Etapa da build</label>
         <select id="tree-stage" data-tree-stage>${entries.map((entry, index) =>
           `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
+        ${hasMobalytics ? '<a class="btn" data-mobalytics-tree target="_blank" rel="noopener">Abrir no Mobalytics</a>' : ""}
         <a class="btn" data-official-tree target="_blank" rel="noopener">Abrir no planner oficial</a>
       </div>
-      <p class="official-tree-note">O site da GGG abre em outra aba com os nós da etapa selecionada.</p>`;
+      ${hasMobalytics ? '<iframe class="mobalytics-tree-frame" title="Árvore de passivas do Fubgun no Mobalytics" loading="lazy" allowfullscreen></iframe>' : ""}`;
 
     const stage = root.querySelector("[data-tree-stage]");
     const link = root.querySelector("[data-official-tree]");
+    const mobalyticsLink = root.querySelector("[data-mobalytics-tree]");
+    const frame = root.querySelector(".mobalytics-tree-frame");
     function select(index) {
       const url = getUrl(config, index);
       if (!url) return;
       stage.value = index;
       link.href = url;
+      if (mobalyticsLink) {
+        const mobalyticsUrl = entries[index].mobalyticsUrl;
+        mobalyticsLink.hidden = !mobalyticsUrl;
+        frame.hidden = !mobalyticsUrl;
+        if (mobalyticsUrl && mobalyticsUrl !== mobalyticsLink.href) {
+          mobalyticsLink.href = mobalyticsUrl;
+          frame.src = mobalyticsUrl;
+        }
+      }
     }
     stage.addEventListener("change", () => {
       const index = Number(stage.value);

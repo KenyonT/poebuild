@@ -53,6 +53,7 @@
       const index = Number(stage.value);
       select(index);
       root.dispatchEvent(new CustomEvent("tree-stage-change", { detail: index, bubbles: true }));
+      root.closest("#arvore")?.scrollIntoView({ block: "start", behavior: "instant" });
     });
     select(0);
     return { select };

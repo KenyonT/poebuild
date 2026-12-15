@@ -176,7 +176,10 @@
   const levelingRoot = document.getElementById("interactive-leveling");
   const treeRoot = document.getElementById("interactive-tree");
   const leveling = levelingRoot && window.mountPoe2Leveling(
-    levelingRoot, build.leveling, index => window.getPoe2OfficialTreeUrl?.(treeConfig, index)
+    levelingRoot, build.leveling, index => ({
+      official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
+      mobalytics: treeConfig?.stages[index]?.mobalyticsUrl
+    })
   );
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
 

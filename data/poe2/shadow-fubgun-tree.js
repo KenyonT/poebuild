@@ -3,6 +3,7 @@ window.POE2_PASSIVE_BUILDS ??= {};
 window.POE2_PASSIVE_BUILDS["shadow-infiltrator-fubgun-1-0"] = {
   classIndex: 4,
   ascendancyIndex: 2,
+  viewerUrl: "shadow-tree/index.html?v=1",
   stages: [
     {"label":"Níveis 1–5","nodes":[[10364,0],[36668,1],[42857,0],[58418,1],[7576,0],[33866,0],[49220,0],[36778,0],[36479,0],[61196,0]],"mobalyticsUrl":"https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide#739a0a0f-6bd0-4807-8096-eee5ae1617ec-passive-tree-0"},
     {"label":"Níveis 6–14","nodes":[[10364,0],[36668,1],[42857,0],[58418,1],[7576,0],[33866,0],[49220,0],[36778,0],[14725,0],[36479,0],[34233,0],[12925,0],[61196,0],[56045,0],[38676,0],[27910,0],[53938,0],[36931,0],[16387,0]],"mobalyticsUrl":"https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C1#285052ce-1eb0-4ac1-939a-e635c4a71232-passive-tree-1"},

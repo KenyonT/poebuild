@@ -178,7 +178,7 @@
   const leveling = levelingRoot && window.mountPoe2Leveling(
     levelingRoot, build.leveling, index => ({
       official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
-      mobalytics: treeConfig?.stages[index]?.mobalyticsUrl
+      interactive: treeConfig?.viewerUrl
     })
   );
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);

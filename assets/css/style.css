@@ -388,5 +388,5 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
   border-radius: var(--radius);
   font: inherit;
 }
-.official-tree [hidden], .mobalytics-tree-frame[hidden] { display: none; }
-.mobalytics-tree-frame { display: block; width: 100%; height: clamp(550px, 85vh, 880px); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 14px; }
+.official-tree [hidden] { display: none; }
+.shadow-tree-frame { display: block; width: 100%; height: clamp(760px, 90vh, 1020px); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 14px; }

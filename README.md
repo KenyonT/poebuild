@@ -45,7 +45,9 @@ principal, `1` para ascendência, `2` para arma I e `3` para arma II. Se o
 mesmo nó for principal e aparecer em um conjunto, cadastre-o como principal.
 
 O visualizador do site oficial abre com essas alocações no link de cada etapa.
-Para incorporar a aba original do Mobalytics, inclua em cada etapa o campo
-opcional `mobalyticsUrl` com o link da seção Passive Tree daquela variante.
+O campo opcional `mobalyticsUrl` aponta para a aba Passive Tree da variante.
+O campo `viewerUrl` indica a página local a incorporar. O visualizador do
+Shadow fica em `poe2/shadow-tree/index.html` com os três sprites distribuídos
+junto dela.
 A build Shadow usa os IDs dos exports .build do Fubgun em
 `data/poe2/shadow-fubgun-tree.js`.

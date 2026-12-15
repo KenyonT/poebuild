@@ -25,36 +25,65 @@
         <label for="tree-stage">Etapa da build</label>
         <select id="tree-stage" data-tree-stage>${entries.map((entry, index) =>
           `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
-        ${hasMobalytics ? '<a class="btn" data-mobalytics-tree target="_blank" rel="noopener">Abrir no Mobalytics</a>' : ""}
-        <a class="btn" data-official-tree target="_blank" rel="noopener">Abrir no planner oficial</a>
+        ${config.viewerUrl ? '<a class="btn" data-tree-full target="_blank" rel="noopener">Abrir árvore em tamanho maior</a>' : ""}
+        ${hasMobalytics ? '<a class="btn" data-mobalytics-tree target="_blank" rel="noopener">Mobalytics</a>' : ""}
+        <a class="btn" data-official-tree target="_blank" rel="noopener">Planner oficial da GGG</a>
       </div>
-      ${hasMobalytics ? '<iframe class="mobalytics-tree-frame" title="Árvore de passivas do Fubgun no Mobalytics" loading="lazy" allowfullscreen></iframe>' : ""}`;
+      ${config.viewerUrl ? '<iframe class="shadow-tree-frame" title="Árvore interativa do Shadow Infiltrator" loading="lazy"></iframe>' : ""}`;
 
     const stage = root.querySelector("[data-tree-stage]");
     const link = root.querySelector("[data-official-tree]");
-    const mobalyticsLink = root.querySelector("[data-mobalytics-tree]");
-    const frame = root.querySelector(".mobalytics-tree-frame");
-    function select(index) {
+    const mobalytics = root.querySelector("[data-mobalytics-tree]");
+    const full = root.querySelector("[data-tree-full]");
+    const frame = root.querySelector(".shadow-tree-frame");
+    let ready = false;
+
+    function notifyFrame(index) {
+      frame.contentWindow.postMessage({ type: "poebuild-shadow-tree-select", index }, location.origin);
+    }
+
+    function select(index, fromFrame = false) {
       const url = getUrl(config, index);
       if (!url) return;
       stage.value = index;
       link.href = url;
-      if (mobalyticsLink) {
-        const mobalyticsUrl = entries[index].mobalyticsUrl;
-        mobalyticsLink.hidden = !mobalyticsUrl;
-        frame.hidden = !mobalyticsUrl;
-        if (mobalyticsUrl && mobalyticsUrl !== mobalyticsLink.href) {
-          mobalyticsLink.href = mobalyticsUrl;
-          frame.src = mobalyticsUrl;
-        }
+      if (mobalytics) {
+        mobalytics.hidden = !entries[index].mobalyticsUrl;
+        if (!mobalytics.hidden) mobalytics.href = entries[index].mobalyticsUrl;
+      }
+      if (frame) {
+        const viewer = new URL(config.viewerUrl, document.baseURI);
+        viewer.searchParams.set("variante", index);
+        full.href = viewer.href;
+        if (!frame.hasAttribute("src")) frame.src = viewer.href;
+        else if (ready && !fromFrame) notifyFrame(index);
       }
     }
+
+    function publishStage(index) {
+      root.dispatchEvent(new CustomEvent("tree-stage-change", { detail: index, bubbles: true }));
+    }
+
     stage.addEventListener("change", () => {
       const index = Number(stage.value);
       select(index);
-      root.dispatchEvent(new CustomEvent("tree-stage-change", { detail: index, bubbles: true }));
+      publishStage(index);
       root.closest("#arvore")?.scrollIntoView({ block: "start", behavior: "instant" });
     });
+    if (frame) {
+      frame.addEventListener("load", () => {
+        ready = true;
+        notifyFrame(Number(stage.value));
+      });
+      window.addEventListener("message", event => {
+        if (event.origin !== location.origin || event.source !== frame.contentWindow
+          || event.data?.type !== "poebuild-shadow-tree-changed") return;
+        const index = event.data.index;
+        if (!Number.isInteger(index) || !entries[index]) return;
+        select(index, true);
+        publishStage(index);
+      });
+    }
     select(0);
     return { select };
   }

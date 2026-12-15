@@ -142,7 +142,7 @@
         <p>${escapeHtml(entry.text)}</p>
         <div class="level-navigation">
           <a href="#gemas-da-etapa" class="btn">Gemas e suportes</a>
-          ${treeLinks.mobalytics ? '<a href="#arvore" class="btn" data-level-tree>Árvore no Mobalytics</a>' : ""}
+          ${treeLinks.interactive ? '<a href="#arvore" class="btn" data-level-tree>Árvore interativa desta etapa</a>' : ""}
           <a href="${treeLinks.official ? escapeHtml(treeLinks.official) : "#arvore"}" class="btn" data-level-tree
             ${treeLinks.official ? 'target="_blank" rel="noopener"' : ""}>Árvore oficial desta etapa</a>
         </div>

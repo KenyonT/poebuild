@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Infiltrator 1.0 — Árvore interativa</title>
 <style>
-:root{color-scheme:dark;--base:#10171a;--panel:#192326;--line:#364548;--ink:#e8f1ed;--muted:#a9b9b4;--general:#eadcaa;--one:#ed799b;--two:#98e79f;--asc:var(--general)}
+:root{color-scheme:dark;--base:#10171a;--panel:#192326;--line:#364548;--ink:#e8f1ed;--muted:#a9b9b4;--general:#fceaa0;--one:#ec3688;--two:#48f855;--asc:var(--general);--tree-floor:#000000;--tree-inactive:#484a39;--tree-node:#0d0d09}
 *{box-sizing:border-box}
 body{margin:0;background:var(--base);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
 main{max-width:1440px;margin:auto;padding:clamp(14px,3vw,38px)}
@@ -20,7 +20,7 @@ label{display:flex;flex-direction:column;gap:.2rem;color:var(--muted)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px}
 .frame,.side{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
 .frame{position:relative;overflow:hidden}
-canvas{display:block;width:100%;height:clamp(360px,64vh,760px);touch-action:none;background:radial-gradient(ellipse at center,#213535,#111b20 76%);cursor:grab}
+canvas{display:block;width:100%;height:clamp(360px,64vh,760px);touch-action:none;background:var(--tree-floor);cursor:grab}
 canvas.drag{cursor:grabbing}
 .floating{display:flex;gap:5px;position:absolute;bottom:9px;left:9px}
 .floating button{background:#18282a;min-width:38px}
@@ -123,6 +123,9 @@ for (const kind of new Set(data.asc.panels.map(panel=>panel.kind))) {
 }
 const palette = getComputedStyle(document.documentElement);
 const colors = ['--general','--one','--two','--asc'].map(key=>palette.getPropertyValue(key).trim());
+const inactiveColor=palette.getPropertyValue('--tree-inactive').trim();
+const nodeBackground=palette.getPropertyValue('--tree-node').trim();
+const treeBackground=palette.getPropertyValue('--tree-floor').trim();
 const groups = ['Geral','Set 1','Set 2','Ascendência'];
 let mode = 'map';
 let graph, root, entries, active;
@@ -376,16 +379,16 @@ function drawNodeIcon(id,x,y,radius,allocated,accent,notable) {
   context.save();
   context.beginPath();
   context.arc(x,y,artRadius,0,Math.PI*2);
-  context.fillStyle='#0e1619';
+  context.fillStyle=nodeBackground;
   context.fill();
   context.clip();
   context.globalAlpha=allocated?1:.73;
   context.drawImage(image,...coordinates[allocated?0:1],x-artRadius,y-artRadius,artRadius*2,artRadius*2);
   context.restore();
-  nodeRing(x,y,radius,'#11191a',inset*2.8);
-  nodeRing(x,y,radius,allocated?accent:'#686c61',inset*.86);
+  nodeRing(x,y,radius,treeBackground,inset*2.8);
+  nodeRing(x,y,radius,allocated?accent+'cf':inactiveColor,inset*.86);
   if(notable || radius>=5.6) {
-    nodeRing(x,y,radius-inset*1.4,allocated?accent+'a8':'#5f645b',inset*.43);
+    nodeRing(x,y,radius-inset*1.4,allocated?accent+'86':inactiveColor,inset*.43);
   }
   return true;
 }
@@ -419,7 +422,7 @@ function draw() {
   context.lineCap='round';
   context.lineJoin='round';
   context.lineWidth=Math.max(.55,Math.min(1.75,routeWidth*.30));
-  context.strokeStyle='#66706a82';
+  context.strokeStyle=inactiveColor;
   context.beginPath();
   const paths=[[],[],[],[]];
   const ascEdges=new Map();
@@ -451,7 +454,7 @@ function draw() {
     if(!path.length)return;
     context.beginPath();
     path.forEach(traceConnection);
-    context.strokeStyle='#101719';
+    context.strokeStyle=treeBackground;
     context.lineWidth=routeWidth+Math.min(3,routeWidth*.65);
     context.stroke();
     context.strokeStyle=colors[group];
@@ -465,8 +468,6 @@ function draw() {
     const entry=memberships[0],isRoot=id===root;
     const broad=mode==='map' && scale<wholeScale*1.7;
     const panel=panels.get(node[6]);
-    const generalTint=['#8b5957','#8d7755','#70845d','#527d7d','#546b88','#805c80'];
-    const sector=Math.floor((Math.atan2(node[1],node[0])+Math.PI)/(Math.PI/3))%6;
     const notable=Boolean(node[3]);
     const allocated=Boolean(entry&&!entry.isolated);
     const useIcon=!isRoot && (panel ? scale>=.075 : zoomRatio >= (allocated ? 3.5 : 5.6));
@@ -477,8 +478,8 @@ function draw() {
     const outer=entry?(notable?broad?3.7:5.6:broad?2.2:3.6):isRoot?5.8:node[5]?3.2:(notable?broad?1.55:2.8:broad?.85:1.4);
     const radius=renderedIcon ? iconRadius : panel ? Math.min(outer,(notable?36:25)*scale+.45) : outer;
     if(!renderedIcon) {
-      const tint=allocated?colors[entry.group]:isRoot?'#ffffff':panel?'#707780':generalTint[sector];
-      context.fillStyle=allocated||isRoot?'#151d1d':tint;
+      const tint=allocated?colors[entry.group]:isRoot?'#ffffff':inactiveColor;
+      context.fillStyle=allocated||isRoot?nodeBackground:tint;
       context.beginPath();context.arc(x,y,radius,0,Math.PI*2);context.fill();
       if(allocated||isRoot) nodeRing(x,y,radius,tint,Math.max(.75,Math.min(1.75,radius*.27)));
     }

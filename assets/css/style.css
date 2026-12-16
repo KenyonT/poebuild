@@ -97,8 +97,7 @@ main { flex: 1; padding: 36px 0 72px; }
   letter-spacing: -.02em;
   color: var(--text);
 }
-.logo img { display: block; width: 36px; height: auto; }
-.logo span { color: var(--text-muted); font-weight: 500; }
+.logo img { display: block; width: 44px; height: auto; }
 .logo:hover { color: var(--text); }
 
 .nav { display: flex; gap: 4px; }
@@ -592,8 +591,7 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   .guide-controls button { flex: none; }
 }
 @media (max-width: 520px) {
-  .logo { font-size: .98rem; gap: 8px; }
-  .logo img { width: 30px; }
+  .logo img { width: 38px; }
   .nav a { padding: 6px 8px; font-size: .88rem; }
 }
 

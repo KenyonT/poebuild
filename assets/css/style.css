@@ -221,6 +221,7 @@ main { flex: 1; padding: 36px 0 72px; }
   height: 100%;
   object-fit: cover;
   object-position: center 27%;
+  transform: translateX(12%);
 }
 .build-hero-art::after {
   content: "";
@@ -232,7 +233,7 @@ main { flex: 1; padding: 36px 0 72px; }
 }
 .build-hero--with-art .summary { color: #c4c9d1; }
 @media (max-width: 600px) {
-  .build-hero-art img { width: 100%; object-position: center 20%; }
+  .build-hero-art img { width: 100%; object-position: center 20%; transform: translateX(5%); }
   .build-hero-art::after { background: rgb(11 13 16 / 70%); }
 }
 .build-hero h1 { margin: 12px 0 8px; }

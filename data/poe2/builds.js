@@ -13,7 +13,7 @@ window.POE2_BUILDS = [
     "cardArt": "assets/img/ascendancies/infiltrator.webp",
     "mainSkill": "Freezing Trap / Concussive Trap / Cluster Trap",
     "patch": "1.0",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "tags": [
       "League Starter",
       "Armadilhas",
@@ -463,13 +463,93 @@ window.POE2_BUILDS = [
         "notes": "Atualize nos níveis 10, 16, 23, 30, 40, 50 e 60. Procure recuperação parcial instantânea no de vida e recuperação ou geração de cargas no de mana."
       }
     ],
-    "endgame": [
-      "Troque quando tiver 6 pontos de ascendência e Target: Maligaro’s Workshop. Até lá, mantenha a rotação de Freezing e Concussive do leveling.",
-      "Mapas: jogue 1 Shrapnel Trap → 1 Null Trap. Shrapnel prepara Impale, e Null entra para limpar o grupo.",
-      "Chefes: Despair no conjunto II → Contingency Plan → alterne Cluster Trap e Shrapnel Trap. Use os remanescentes de Scrap Collector em Cluster Trap.",
-      "Se Dart Traps com Living Lightning II estiverem sem acionar, confirme que há dano de raio adicionado. Um anel, uma runa na arma ou o suporte Lightning Attunement resolvem a fonte de raio.",
-      "Depois de farmar, Gas Arrow é a opção de arco publicada pelo Fubgun. A troca envolve equipamento e respec próprios, com The Flame of Hope como peça central."
-    ],
+    "endgameGuide": {
+      "intro": "Passe para Cluster Trap e Null Trap ao pegar 6 pontos de ascendência e alocar Target: Maligaro’s Workshop. Até lá, mantenha Freezing Trap e Concussive Trap.",
+      "transition": [
+        "Na árvore de endgame, confira os pontos do conjunto principal e as duas rotas específicas de arma.",
+        "Monte Cluster Trap para chefes e Null Trap para mapas. Mantenha Shrapnel Trap nas duas rotações.",
+        "Vincule Despair ao conjunto II. Confira se você consegue voltar ao conjunto I e usar as armadilhas de dano."
+      ],
+      "rotations": [
+        {
+          "title": "Mapas",
+          "steps": [
+            "Shrapnel Trap",
+            "Null Trap"
+          ],
+          "detail": "Uma de cada por grupo. Jogue Shrapnel para preparar Impale e use Null em seguida para limpar."
+        },
+        {
+          "title": "Chefes e raros resistentes",
+          "steps": [
+            "Despair · conjunto II",
+            "Contingency Plan",
+            "Cluster Trap / Shrapnel Trap"
+          ],
+          "detail": "Depois da maldição, volte ao conjunto de armadilhas. Alterne Cluster e Shrapnel e use os remanescentes de Scrap Collector para lançar mais Cluster Trap."
+        }
+      ],
+      "lightning": "Dart Traps precisa causar dano de raio para acionar Living Lightning II. Coloque dano de raio adicionado a ataques em um anel, use uma runa de raio na arma ou troque um dos cinco suportes de Dart Traps por Lightning Attunement.",
+      "gear": [
+        {
+          "slot": "Conjunto I",
+          "item": "Masterwork Trap rara ou a arma de maior DPS físico disponível",
+          "notes": "Compare nesta ordem: % de dano físico, físico adicionado, níveis de Trap Skills e crítico. Use Iron Runes para aumentar o dano físico."
+        },
+        {
+          "slot": "Conjunto II",
+          "item": "Adaga para Shroud",
+          "notes": "Reserve o conjunto para Shroud e para o Despair vinculado ao conjunto II. Volte ao I para lançar as armadilhas de dano."
+        },
+        {
+          "slot": "Elmo",
+          "item": "Alto Energy Shield",
+          "notes": "A meta do Fubgun é 400+ de ES local com Subterfuge Mask. Depois confira resistências e Inteligência."
+        },
+        {
+          "slot": "Peitoral",
+          "item": "Evasion alta ou híbrido Evasion/ES",
+          "notes": "Priorize os valores defensivos da própria peça para aproveitar Spectral Ward."
+        },
+        {
+          "slot": "Botas",
+          "item": "Velocidade de movimento",
+          "notes": "Depois procure resistências, vida ou uma boa base híbrida de Evasion e ES."
+        },
+        {
+          "slot": "Luvas",
+          "item": "Dano adicionado a ataques",
+          "notes": "Procure físico ou elemental, depois velocidade de ataque, vida e resistências."
+        },
+        {
+          "slot": "Anéis",
+          "item": "Dano adicionado a ataques",
+          "notes": "Um anel com dano de raio adicionado pode resolver Living Lightning II. Complete vida e resistências."
+        },
+        {
+          "slot": "Cinto",
+          "item": "Vida e Força",
+          "notes": "Complete resistências e use os encaixes de Charm disponíveis."
+        },
+        {
+          "slot": "Amuleto",
+          "item": "+ níveis de Trap Skills",
+          "notes": "Em seguida busque atributos, vida e resistências. A unção do planner é Honed Blade."
+        },
+        {
+          "slot": "Frascos e Charms",
+          "item": "Vida, mana e proteção contra afecções",
+          "notes": "O planner mostra Thawing Charm, Dousing Charm e The Fall of the Axe como exemplos de Charms."
+        }
+      ],
+      "gemCapacity": "Capacidade de suportes exibida no planner · Força 50 · Destreza 60 · Inteligência 40.",
+      "treeNotes": "Confira a alocação principal e as rotas dos conjuntos I e II na variante Mapas · Cluster Trap. Priorize a transição da ascendência antes de trocar o set de gemas.",
+      "later": {
+        "label": "Ver a variante separada de Gas Arrow",
+        "url": "https://mobalytics.gg/poe-2/builds/gas-arrow-shadow"
+      },
+      "laterNotes": "Com mais moeda, o Fubgun sugere uma transição opcional para Gas Arrow, com equipamento e respec próprios. The Flame of Hope é a peça central da variante de arco."
+    },
     "skills": [
       {
         "name": "Shrapnel Trap",
@@ -479,7 +559,8 @@ window.POE2_BUILDS = [
           "Magnified Area II",
           "Rearm II",
           "Longshot II"
-        ]
+        ],
+        "purpose": "Prepara Impale nos grupos de inimigos e complementa o dano contra chefes."
       },
       {
         "name": "Cluster Trap",
@@ -489,7 +570,8 @@ window.POE2_BUILDS = [
           "Concentrated Area",
           "Heft",
           "Close Combat II"
-        ]
+        ],
+        "purpose": "Armadilha principal contra raros resistentes e chefes. Gaste aqui os usos extras de Scrap Collector."
       },
       {
         "name": "Null Trap",
@@ -498,7 +580,22 @@ window.POE2_BUILDS = [
           "Magnified Area II",
           "Rearm II",
           "Brutality II"
-        ]
+        ],
+        "purpose": "Segunda armadilha da rotação de mapas. A explosão de caos acerta o grupo preparado por Shrapnel Trap."
+      },
+      {
+        "name": "Ghost Dance (nível 17 no planner)",
+        "gems": [
+          "Cooldown Recovery I"
+        ],
+        "purpose": "Defesa baseada em Evasion e Energy Shield. Cooldown Recovery I acelera a geração de Ghost Shrouds."
+      },
+      {
+        "name": "Wind Dancer (nível 12 no planner)",
+        "gems": [
+          "Knockback"
+        ],
+        "purpose": "Camada de defesa para mapas. Knockback afasta inimigos atingidos pela rajada."
       },
       {
         "name": "Dart Traps",
@@ -508,33 +605,24 @@ window.POE2_BUILDS = [
           "Excision",
           "Chain III",
           "Multishot II"
-        ]
+        ],
+        "purpose": "Habilidade concedida por Target: The Lord’s Labyrinth. Para acionar Living Lightning II, inclua dano de raio adicionado."
       },
       {
         "name": "Scrap Collector",
         "gems": [
           "Harmonic Remnants II",
           "Abundant Remnants II"
-        ]
-      },
-      {
-        "name": "Ghost Dance (nível 17 no planner)",
-        "gems": [
-          "Cooldown Recovery I"
-        ]
-      },
-      {
-        "name": "Wind Dancer (nível 12 no planner)",
-        "gems": [
-          "Knockback"
-        ]
+        ],
+        "purpose": "Recolha os restos deixados pelas detonações para ganhar usos extras de armadilhas."
       },
       {
         "name": "Shroud",
         "gems": [
           "Rapid Attacks II",
           "Rage III"
-        ]
+        ],
+        "purpose": "Use para se deslocar e entrar em Stealth. Precisa de uma adaga equipada."
       },
       {
         "name": "Despair (conjunto II, nível 18 no planner)",
@@ -542,14 +630,16 @@ window.POE2_BUILDS = [
           "Efficiency II",
           "Prolonged Duration II",
           "Heightened Curse"
-        ]
+        ],
+        "purpose": "Maldição da abertura contra chefes. Vincule ao conjunto II e volte ao conjunto de armadilhas após aplicar."
       },
       {
         "name": "Contingency Plan",
         "gems": [
           "Prolonged Duration II",
           "Cooldown Recovery II"
-        ]
+        ],
+        "purpose": "Ative após Despair para lançar mais armadilhas na janela inicial de dano."
       }
     ],
     "questRewards": [
@@ -588,6 +678,10 @@ window.POE2_BUILDS = [
       }
     ],
     "changelog": [
+      {
+        "date": "2026-12-16",
+        "text": "Guia de endgame do Fubgun integrado à página, da troca de build à configuração de mapas e chefes."
+      },
       {
         "date": "2026-12-15",
         "text": "Cinco etapas interativas com gemas e checklist. Os links abrem o planner da GGG com os nós da campanha e dos mapas já alocados."

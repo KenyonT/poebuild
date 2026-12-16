@@ -603,3 +603,23 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   .logo::before { width: 18px; height: 18px; }
   .nav a { padding: 6px 8px; font-size: .88rem; }
 }
+
+/* Guia de endgame */
+.endgame-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0; }
+.guide-jump { margin: 16px 0; }
+.endgame-intro, .endgame-note {
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+.endgame-note strong { display: block; }
+.endgame-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-h) + 76px);
+}
+.endgame-block .level-rotations { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 12px 0; }
+.endgame-table { overflow-x: auto; }
+.gem-purpose { color: var(--text-muted); font-size: .9rem; margin: 0 0 8px; }

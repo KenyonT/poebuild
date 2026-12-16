@@ -17,6 +17,7 @@
   ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags", "passiveTrees", "treeStages", "questRewards", "endgame", "sources"]
     .forEach((key) => { if (!Array.isArray(build[key])) build[key] = []; });
 
+  const endgameGuide = build.endgameGuide;
   const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
   const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
   const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
@@ -31,9 +32,71 @@
   const renderGems = (groups) => `<div class="gem-grid">${groups.map((group) => `
     <div class="gem-group">
       <h4>${renderPoe2GemLabel(group.name)}</h4>
+      ${group.purpose ? `<p class="gem-purpose">${escapeHtml(group.purpose)}</p>` : ""}
       ${group.gems?.length ? `<ul class="gem-support-list">${group.gems.map(name =>
         `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
     </div>`).join("")}</div>`;
+
+
+  const renderGear = (items) => `<table class="data">
+    <thead><tr><th scope="col">Slot</th><th scope="col">Item</th><th scope="col">Notas</th></tr></thead>
+    <tbody>${items.map(({ slot, item, notes }) => `
+      <tr><td>${escapeHtml(slot)}</td><td>${escapeHtml(item)}</td><td>${escapeHtml(notes)}</td></tr>`).join("")}</tbody>
+  </table>`;
+
+  function renderEndgame(guide) {
+    const officialUrl = treeConfig && window.getPoe2OfficialTreeUrl?.(treeConfig, treeConfig.stages.length - 1);
+    return `
+      <p class="endgame-intro">${escapeHtml(guide.intro)}</p>
+      <div class="endgame-links">
+        <a class="btn" href="#rotacoes-endgame">Rotações</a>
+        <a class="btn" href="#equipamentos-endgame">Equipamentos</a>
+        <a class="btn" href="#habilidades">Gemas e suportes</a>
+        <a class="btn" href="#arvore-endgame">Árvore e ascendência</a>
+      </div>
+      <h3>Como fazer a transição</h3>
+      <ol>${list(guide.transition)}</ol>
+
+      <section class="endgame-block" id="rotacoes-endgame">
+        <h3>Rotações de mapas e chefes</h3>
+        <div class="level-rotations">${guide.rotations.map(({ title, steps, detail }) => `
+          <div>
+            <h4>${escapeHtml(title)}</h4>
+            <ol class="rotation-flow">${list(steps)}</ol>
+            <p>${escapeHtml(detail)}</p>
+          </div>`).join("")}</div>
+        <p class="endgame-note"><strong>Living Lightning II</strong> ${escapeHtml(guide.lightning)}</p>
+      </section>
+
+      <section class="endgame-block" id="equipamentos-endgame">
+        <h3>Equipamentos de endgame</h3>
+        <p>Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.</p>
+        <div class="endgame-table">${renderGear(guide.gear)}</div>
+      </section>
+
+      <section class="endgame-block" id="habilidades">
+        <h3>Gemas e suportes de endgame</h3>
+        <p>${escapeHtml(guide.gemCapacity)}</p>
+        ${renderGems(build.skills)}
+      </section>
+
+      <section class="endgame-block" id="arvore-endgame">
+        <h3>Árvore e ascendência de endgame</h3>
+        <p>${escapeHtml(guide.treeNotes)}</p>
+        <ol>${list(build.ascendancyOrder)}</ol>
+        <div class="endgame-links">
+          ${interactiveTree ? '<a class="btn" href="#arvore" id="endgame-tree-link">Selecionar árvore de mapas</a>' : ""}
+          ${officialUrl ? externalLink({ label: "Abrir árvore de mapas no planner da GGG", url: officialUrl }) : ""}
+        </div>
+      </section>
+
+      <section class="endgame-block">
+        <h3>Exportação e variante de arco</h3>
+        ${build.plannerEndgameExportUrl ? `<p>${externalLink({ label: "Guia e exportação de endgame do Fubgun no Mobalytics", url: build.plannerEndgameExportUrl })}</p>` : ""}
+        <p>${escapeHtml(guide.laterNotes)}</p>
+        <p>${externalLink(guide.later)}</p>
+      </section>`;
+  }
 
   const sections = [
     {
@@ -50,11 +113,11 @@
         return overview + proscons;
       },
     },
-    {
+    ...(!endgameGuide ? [{
       id: "habilidades",
       title: build.endgame.length ? "Gemas de endgame" : "Habilidades e gemas",
       html: () => build.skills.length ? renderGems(build.skills) : soon,
-    },
+    }] : []),
     {
       id: "arvore",
       title: "Árvore passiva",
@@ -80,14 +143,7 @@
     {
       id: "equipamentos",
       title: "Equipamentos",
-      html: () => build.gear.length
-        ? `<table class="data">
-             <thead><tr><th>Slot</th><th>Item</th><th>Notas</th></tr></thead>
-             <tbody>${build.gear.map((g) => `
-               <tr><td>${escapeHtml(g.slot)}</td><td>${escapeHtml(g.item)}</td><td>${escapeHtml(g.notes)}</td></tr>`).join("")}
-             </tbody>
-           </table>`
-        : soon,
+      html: () => build.gear.length ? renderGear(build.gear) : soon,
     },
     {
       id: "leveling",
@@ -110,7 +166,11 @@
       title: "Recompensas da campanha",
       html: () => `<ul>${list(build.questRewards)}</ul>`,
     }] : []),
-    ...(build.endgame.length ? [{
+    ...(endgameGuide ? [{
+      id: "endgame",
+      title: "Endgame · Mapas e chefes",
+      html: () => renderEndgame(endgameGuide),
+    }] : build.endgame.length ? [{
       id: "endgame",
       title: "Mapas e chefes de endgame",
       html: () => `<ol>${list(build.endgame)}</ol>`
@@ -144,7 +204,7 @@
     }] : []),
   ];
 
-  if (build.endgame.length) {
+  if (endgameGuide || build.endgame.length) {
     const campaignOrder = ["visao-geral", "leveling", "arvore", "ascendencia", "equipamentos",
       "recompensas", "endgame", "habilidades", "pob", "changelog", "fontes"];
     sections.sort((first, second) => campaignOrder.indexOf(first.id) - campaignOrder.indexOf(second.id));
@@ -158,6 +218,7 @@
       <div class="tags"><span class="badge accent">${escapeHtml(build.ascendancy)}</span>${tags}</div>
       <h1>${escapeHtml(build.name)}</h1>
       ${build.summary ? `<p class="summary">${escapeHtml(build.summary)}</p>` : ""}
+      ${endgameGuide ? `<div class="endgame-links guide-jump"><a class="btn" href="#leveling">Leveling</a><a class="btn" href="#endgame">Endgame</a></div>` : ""}
       <dl class="build-stats">
         ${[
           ["Classe", `${getClassName(build.class)} · ${build.ascendancy}`],

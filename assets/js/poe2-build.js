@@ -22,7 +22,7 @@
   const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
   const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
 
-  document.title = `${build.name} — PoE 2 Builds`;
+  document.title = `${build.name} — Exile Builds`;
   const soon = `<p class="placeholder">Conteúdo em breve.</p>`;
   const list = (items) => items.map((i) => `<li>${escapeHtml(i)}</li>`).join("");
 

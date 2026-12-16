@@ -1,4 +1,4 @@
-# PoE Builds
+# Exile Builds
 
 Site de guias de builds para **Path of Exile 1** e **Path of Exile 2**.
 Por enquanto só a seção de PoE 2 está ativa; PoE 1 aparece como "em breve".

@@ -43,32 +43,22 @@
     return true;
   }
 
-  function card(b) {
-    const tags = (b.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("");
-    const portrait = b.cardArt ? `../${b.cardArt}` : "";
-    return `
-      <a class="build-card" href="build.html?id=${encodeURIComponent(b.id)}">
-        ${portrait ? `
-          <div class="ascendancy-background" aria-hidden="true">
-            <img src="${escapeHtml(portrait)}" alt="" width="760" height="760" loading="lazy" decoding="async">
-          </div>` : ""}
-        <div class="tags"><span class="badge accent">${escapeHtml(b.ascendancy)}</span>${tags}</div>
-        <h3>${escapeHtml(b.name)}</h3>
-        <div class="meta">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)}</div>
-        ${b.summary ? `<p class="summary">${escapeHtml(b.summary)}</p>` : ""}
-        <div class="card-foot"><span>Patch ${escapeHtml(b.patch)}${b.updated ? ` · ${formatDate(b.updated)}` : ""}</span><strong>Ver guia</strong></div>
-      </a>`;
-  }
+  const card = (b) => renderBuildCard(b, "");
 
   function render() {
     const list = builds.filter(matches);
     els.count.textContent = `${list.length} build${list.length === 1 ? "" : "s"}`;
     els.grid.innerHTML = list.length
       ? list.map(card).join("")
-      : `<div class="empty-state">Nenhuma build encontrada com esses filtros.</div>`;
+      : `<div class="empty"><p>Nenhuma build com esses filtros.</p><button type="button" class="button" data-clear-filters>Limpar filtros</button></div>`;
   }
 
   els.cls.addEventListener("change", () => { fillAscendancies(); render(); });
+  els.grid.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-clear-filters]")) return;
+    els.search.value = ""; els.cls.value = ""; els.style.value = "";
+    fillAscendancies(); els.asc.value = ""; render();
+  });
   [els.search, els.asc, els.style].forEach((el) => el.addEventListener("input", render));
 
   fillAscendancies();

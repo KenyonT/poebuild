@@ -21,21 +21,25 @@
     const entries = config.stages;
     const hasMobalytics = entries.some(entry => entry.mobalyticsUrl);
     root.innerHTML = `
-      <div class="official-tree">
-        <label for="tree-stage">Etapa da build</label>
-        <select id="tree-stage" data-tree-stage>${entries.map((entry, index) =>
-          `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
-        ${config.viewerUrl ? '<a class="btn" data-tree-full target="_blank" rel="noopener">Abrir em nova aba</a>' : ""}
-        ${hasMobalytics ? '<a class="btn" data-mobalytics-tree target="_blank" rel="noopener">Mobalytics</a>' : ""}
-        <a class="btn" data-official-tree target="_blank" rel="noopener">Planner oficial da GGG</a>
+      <div class="toolbar">
+        <label class="field">
+          <span>Etapa da build</span>
+          <select id="tree-stage" data-tree-stage>${entries.map((entry, index) =>
+            `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
+        </label>
+        <div class="toolbar-links">
+          ${config.viewerUrl ? '<a class="button" data-tree-full target="_blank" rel="noopener">Abrir em nova aba</a>' : ""}
+          ${hasMobalytics ? '<a class="button" data-mobalytics-tree target="_blank" rel="noopener">Mobalytics</a>' : ""}
+          <a class="button" data-official-tree target="_blank" rel="noopener">Planner da GGG</a>
+        </div>
       </div>
-      ${config.viewerUrl ? '<iframe class="shadow-tree-frame" title="Árvore interativa do Shadow Infiltrator" loading="lazy"></iframe>' : ""}`;
+      ${config.viewerUrl ? '<iframe class="tree-frame" title="Árvore interativa do Shadow Infiltrator" loading="lazy"></iframe>' : ""}`;
 
     const stage = root.querySelector("[data-tree-stage]");
     const link = root.querySelector("[data-official-tree]");
     const mobalytics = root.querySelector("[data-mobalytics-tree]");
     const full = root.querySelector("[data-tree-full]");
-    const frame = root.querySelector(".shadow-tree-frame");
+    const frame = root.querySelector(".tree-frame");
     let ready = false;
 
     function notifyFrame(index) {

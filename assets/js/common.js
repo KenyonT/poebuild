@@ -20,6 +20,25 @@ function formatDate(iso) {
   return `${d}/${m}/${y}`;
 }
 
+// Card de build usado na lista do PoE 2 e na página inicial.
+// "base" é o caminho até a pasta poe2/ a partir da página atual ("" ou "poe2/").
+function renderBuildCard(b, base) {
+  const root = base ? "" : "../";
+  const art = b.cardArt ? `${root}${b.cardArt}` : "";
+  return `
+    <a class="build-card${art ? " build-card--art" : ""}" href="${base}build.html?id=${encodeURIComponent(b.id)}">
+      ${art ? `<div class="build-card-art" aria-hidden="true"><img src="${escapeHtml(art)}" alt="" width="760" height="760" loading="lazy" decoding="async"></div>` : ""}
+      <div class="chips">
+        <span class="chip chip--accent">${escapeHtml(b.ascendancy)}</span>
+        ${(b.tags || []).map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
+      </div>
+      <h3>${escapeHtml(b.name)}</h3>
+      <p class="build-card-skill">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)}</p>
+      ${b.summary ? `<p class="build-card-summary">${escapeHtml(b.summary)}</p>` : ""}
+      <footer><span>Patch ${escapeHtml(b.patch)}${b.updated ? ` · ${formatDate(b.updated)}` : ""}</span><span class="build-card-cta">Abrir guia</span></footer>
+    </a>`;
+}
+
 // Ano no rodapé
 document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");

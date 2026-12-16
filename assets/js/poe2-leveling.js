@@ -101,16 +101,24 @@
   function mount(root, leveling, getTreeLinks) {
     const storageKey = "poebuild:shadow-fubgun-1.0:checklist";
     const progress = loadProgress(storageKey);
-    const buttons = stages.map((stage, index) => `
-      <button type="button" data-stage="${index}" aria-pressed="false">Níveis ${stage.range}</button>`).join("");
+    const doneIn = (stage) => stage.tasks.filter((task, position) => progress.has(`${stage.key}:${position}`)).length;
     root.innerHTML = `
-      <div class="guide-controls" role="group" aria-label="Etapa de leveling">${buttons}</div>
-      <div id="leveling-stage"></div>`;
+      <ol class="stepper" aria-label="Etapas de leveling">${stages.map((stage, index) => `
+        <li><button type="button" data-stage="${index}" aria-pressed="false">
+          <span class="stepper-dot" aria-hidden="true">${index + 1}</span>
+          <span class="stepper-label"><small>Níveis</small>${stage.range}</span>
+        </button></li>`).join("")}
+      </ol>
+      <div id="leveling-stage" class="stage"></div>`;
     const panel = root.querySelector("#leveling-stage");
     const stageButtons = [...root.querySelectorAll("[data-stage]")];
     let active = -1;
 
-    const flow = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const flow = (items) => `<ol class="flow">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
+
+    function markDone() {
+      stageButtons.forEach((button, pos) => button.classList.toggle("is-done", doneIn(stages[pos]) === stages[pos].tasks.length));
+    }
 
     function renderStage(index) {
       if (index === active || !stages[index]) return;
@@ -119,52 +127,69 @@
       const entry = leveling[index];
       const treeLinks = getTreeLinks?.(index) || {};
       const previous = new Map((leveling[index - 1]?.skills || []).map(group => [skillName(group), group]));
-      const stageCounts = stage.tasks.filter((task, position) => progress.has(`${stage.key}:${position}`)).length;
-      stageButtons.forEach((button, pos) => button.setAttribute("aria-pressed", pos === index));
-      const rows = entry.skills.map(group => {
+      stageButtons.forEach((button, pos) => button.setAttribute("aria-pressed", String(pos === index)));
+      const cards = entry.skills.map(group => {
         const name = skillName(group);
         const [role, unlock, use] = facts[name];
         const before = previous.get(name);
-        const state = index === 0 ? "" : !before ? "Entra nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes atualizados" : "";
-        const supports = group.gems.map(support => `<li>${renderPoe2GemLabel(support, true)}${before && !before.gems.includes(support) ? ' <strong>Novo</strong>' : ''}</li>`).join("");
-        return `<article class="level-gem">
-          <h4>${renderPoe2GemLabel(name)}</h4>
-          <p class="level-gem-role">${escapeHtml(role)} <span>· ${escapeHtml(unlock)}</span></p>
-          ${state ? `<span class="level-gem-update">${state}</span>` : ""}
+        const state = index === 0 ? "" : !before ? "Nova nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes mudaram" : "";
+        const supports = group.gems.map(support => `<li>${renderPoe2GemLabel(support, true)}${before && !before.gems.includes(support) ? '<span class="tag-new">Novo</span>' : ""}</li>`).join("");
+        return `<article class="skill-card${state ? " skill-card--changed" : ""}">
+          <header>
+            <h4>${renderPoe2GemLabel(name)}</h4>
+            ${state ? `<span class="tag-new">${state}</span>` : ""}
+          </header>
+          <p class="skill-card-role">${escapeHtml(role)}<span>${escapeHtml(unlock)}</span></p>
           <p>${escapeHtml(use)}</p>
-          <div class="gem-supports"><strong>Suportes</strong>
-          ${supports ? `<ul class="gem-support-list">${supports}</ul>` : '<span>Sem suporte nesta etapa</span>'}</div>
+          <div class="skill-card-supports">
+            <h5>Suportes</h5>
+            ${supports ? `<ul class="gem-support-list">${supports}</ul>` : '<p class="muted">Sem suporte nesta etapa.</p>'}
+          </div>
         </article>`;
       }).join("");
+      const done = doneIn(stage);
 
       panel.innerHTML = `
-        <h3>${escapeHtml(entry.title)}</h3>
-        <p>${escapeHtml(entry.text)}</p>
-        <div class="level-navigation">
-          <a href="#gemas-da-etapa" class="btn">Gemas e suportes</a>
-          ${treeLinks.interactive ? '<a href="#arvore" class="btn" data-level-tree>Árvore interativa desta etapa</a>' : ""}
-          <a href="${treeLinks.official ? escapeHtml(treeLinks.official) : "#arvore"}" class="btn" data-level-tree
-            ${treeLinks.official ? 'target="_blank" rel="noopener"' : ""}>Árvore oficial desta etapa</a>
+        <header class="stage-head">
+          <div>
+            <p class="eyebrow">Etapa ${index + 1} de ${stages.length}</p>
+            <h3>${escapeHtml(entry.title)}</h3>
+            <p>${escapeHtml(entry.text)}</p>
+          </div>
+          <div class="actions">
+            ${treeLinks.interactive ? '<a href="#arvore" class="button" data-level-tree>Árvore desta etapa</a>' : ""}
+            <a href="${treeLinks.official ? escapeHtml(treeLinks.official) : "#arvore"}" class="button" data-level-tree
+              ${treeLinks.official ? 'target="_blank" rel="noopener"' : ""}>Planner da GGG</a>
+          </div>
+        </header>
+
+        <div class="stage-grid">
+          <fieldset class="checklist">
+            <legend>O que fazer</legend>
+            <div class="checklist-meter" aria-hidden="true"><span style="--done:${done / stage.tasks.length}"></span></div>
+            ${stage.tasks.map((task, position) => {
+              const key = `${stage.key}:${position}`;
+              return `<label><input type="checkbox" data-task="${key}" ${progress.has(key) ? "checked" : ""}><span>${escapeHtml(task)}</span></label>`;
+            }).join("")}
+            <p class="checklist-count" id="level-progress" aria-live="polite">${done} de ${stage.tasks.length} tarefas feitas</p>
+          </fieldset>
+
+          <div class="stage-rotations">
+            <article class="rotation"><h4>Grupos</h4>${flow(stage.clear)}</article>
+            <article class="rotation"><h4>Chefes</h4>${flow(stage.boss)}<p>${escapeHtml(stage.timing)}</p></article>
+          </div>
         </div>
-        <fieldset class="level-checklist">
-          <legend>O que fazer nesta etapa</legend>
-          ${stage.tasks.map((task, position) => {
-            const key = `${stage.key}:${position}`;
-            return `<label><input type="checkbox" data-task="${key}" ${progress.has(key) ? "checked" : ""}><span>${escapeHtml(task)}</span></label>`;
-          }).join("")}
-          <small id="level-progress" aria-live="polite">${stageCounts} de ${stage.tasks.length} tarefas marcadas</small>
-        </fieldset>
-        <div class="level-rotations">
-          <div><h4>Grupos</h4><ol class="rotation-flow">${flow(stage.clear)}</ol></div>
-          <div><h4>Chefes</h4><ol class="rotation-flow">${flow(stage.boss)}</ol><p>${escapeHtml(stage.timing)}</p></div>
-        </div>
-        <h4 id="gemas-da-etapa" class="stage-anchor">Gemas e suportes</h4>
-        <p>${escapeHtml(stage.changes)}</p>
-        <div class="level-gems">${rows}</div>
-        <div class="level-navigation">
-          ${index > 0 ? `<button type="button" class="btn" data-next="${index - 1}">Voltar · ${stages[index - 1].range}</button>` : ""}
-          ${index < stages.length - 1 ? `<button type="button" class="btn" data-next="${index + 1}">Avançar · ${stages[index + 1].range}</button>` : '<a href="#endgame" class="btn">Ir para mapas</a>'}
-        </div>`;
+
+        <h4 id="gemas-da-etapa" class="stage-subhead">Gemas e suportes</h4>
+        <p class="muted">${escapeHtml(stage.changes)}</p>
+        <div class="skill-grid">${cards}</div>
+
+        <nav class="stage-pager" aria-label="Outras etapas">
+          ${index > 0 ? `<button type="button" class="button" data-next="${index - 1}">← Níveis ${stages[index - 1].range}</button>` : "<span></span>"}
+          ${index < stages.length - 1
+            ? `<button type="button" class="button button--primary" data-next="${index + 1}">Níveis ${stages[index + 1].range} →</button>`
+            : '<a href="#endgame" class="button button--primary">Ir para o endgame →</a>'}
+        </nav>`;
     }
 
     function choose(index, focus = false) {
@@ -192,9 +217,13 @@
         // A marcação continua disponível nesta página quando o navegador bloqueia armazenamento.
       }
       const checked = panel.querySelectorAll("[data-task]:checked").length;
-      panel.querySelector("#level-progress").textContent = `${checked} de ${stages[active].tasks.length} tarefas marcadas`;
+      const total = stages[active].tasks.length;
+      panel.querySelector("#level-progress").textContent = `${checked} de ${total} tarefas feitas`;
+      panel.querySelector(".checklist-meter span").style.setProperty("--done", checked / total);
+      markDone();
     });
     renderStage(0);
+    markDone();
     return { select: renderStage, labels: stages.map(stage => stage.range) };
   }
 

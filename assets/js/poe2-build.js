@@ -1,4 +1,5 @@
-// Página de detalhe de uma build do PoE 2 (build.html?id=...).
+// Página de uma build do PoE 2 (build.html?id=...).
+// Monta o cabeçalho, a barra de capítulos e as seções a partir de data/poe2/builds.js.
 
 (function () {
   const id = new URLSearchParams(location.search).get("id");
@@ -7,147 +8,139 @@
 
   if (!build) {
     root.innerHTML = `
-      <div class="empty-state">
-        Build não encontrada. <a href="index.html">Voltar para a lista de builds</a>.
+      <div class="wrap">
+        <div class="empty">
+          <p>Build não encontrada.</p>
+          <a class="button" href="index.html">Ver todas as builds</a>
+        </div>
       </div>`;
     return;
   }
 
-  // Garante que campos de lista omitidos não quebrem a página
-  ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags", "passiveTrees", "treeStages", "questRewards", "endgame", "sources"]
+  // Campos de lista omitidos não podem quebrar a página.
+  ["pros", "cons", "skills", "ascendancyOrder", "gear", "leveling", "changelog", "tags", "passiveTrees",
+    "treeStages", "questRewards", "endgame", "sources"]
     .forEach((key) => { if (!Array.isArray(build[key])) build[key] = []; });
 
-  const endgameGuide = build.endgameGuide;
+  const guide = build.endgameGuide;
   const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
   const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
   const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
 
   document.title = `${build.name} — Exile Builds`;
-  const soon = `<p class="placeholder">Conteúdo em breve.</p>`;
-  const list = (items) => items.map((i) => `<li>${escapeHtml(i)}</li>`).join("");
 
-  const externalLink = ({ label, url }) =>
-    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+  // ---------- Pequenos blocos ----------
+  const soon = `<p class="muted">Conteúdo em breve.</p>`;
+  const items = (list) => list.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const link = ({ label, url }) =>
+    `<a class="ext" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+  const linkButton = ({ label, url }) =>
+    `<a class="button" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
 
-  const renderGems = (groups) => `<div class="gem-grid">${groups.map((group) => `
-    <div class="gem-group">
+  const gemGroups = (groups) => `<div class="gem-groups">${groups.map((group) => `
+    <article class="gem-card">
       <h4>${renderPoe2GemLabel(group.name)}</h4>
-      ${group.purpose ? `<p class="gem-purpose">${escapeHtml(group.purpose)}</p>` : ""}
-      ${group.gems?.length ? `<ul class="gem-support-list">${group.gems.map(name =>
-        `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
-    </div>`).join("")}</div>`;
+      ${group.purpose ? `<p class="gem-card-purpose">${escapeHtml(group.purpose)}</p>` : ""}
+      ${group.gems?.length
+        ? `<ul class="gem-support-list">${group.gems.map((name) => `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>`
+        : `<p class="muted">Sem suportes nesta etapa.</p>`}
+    </article>`).join("")}</div>`;
 
+  const gearTable = (rows) => `<div class="table-scroll"><table class="table">
+    <thead><tr><th scope="col">Espaço</th><th scope="col">Item</th><th scope="col">O que buscar</th></tr></thead>
+    <tbody>${rows.map(({ slot, item, notes }) => `
+      <tr><th scope="row">${escapeHtml(slot)}</th><td>${escapeHtml(item)}</td><td>${escapeHtml(notes)}</td></tr>`).join("")}</tbody>
+  </table></div>`;
 
-  const renderGear = (items) => `<table class="data">
-    <thead><tr><th scope="col">Slot</th><th scope="col">Item</th><th scope="col">Notas</th></tr></thead>
-    <tbody>${items.map(({ slot, item, notes }) => `
-      <tr><td>${escapeHtml(slot)}</td><td>${escapeHtml(item)}</td><td>${escapeHtml(notes)}</td></tr>`).join("")}</tbody>
-  </table>`;
+  // Item numerado de lista "N pontos · Nome. Descrição" vira passo com rótulo.
+  const ascendancySteps = (list) => `<ol class="steps">${list.map((line) => {
+    const [label, ...rest] = line.split(" · ");
+    return rest.length
+      ? `<li><span class="steps-label">${escapeHtml(label)}</span><span>${escapeHtml(rest.join(" · "))}</span></li>`
+      : `<li><span>${escapeHtml(line)}</span></li>`;
+  }).join("")}</ol>`;
 
-  function renderEndgame(guide) {
+  // "Ato 1 · Beira: …" vira cabeçalho + texto.
+  const rewardList = (list) => `<div class="reward-grid">${list.map((line) => {
+    const [act, ...rest] = line.split(" · ");
+    return `<article class="reward"><h4>${escapeHtml(act)}</h4><p>${escapeHtml(rest.join(" · "))}</p></article>`;
+  }).join("")}</div>`;
+
+  const flow = (steps) => `<ol class="flow">${items(steps)}</ol>`;
+
+  // ---------- Endgame ----------
+  function renderEndgame(g) {
     const officialUrl = treeConfig && window.getPoe2OfficialTreeUrl?.(treeConfig, treeConfig.stages.length - 1);
     return `
-      <p class="endgame-intro">${escapeHtml(guide.intro)}</p>
-      <div class="endgame-links">
-        <a class="btn" href="#rotacoes-endgame">Rotações</a>
-        <a class="btn" href="#equipamentos-endgame">Equipamentos</a>
-        <a class="btn" href="#habilidades">Gemas e suportes</a>
-        <a class="btn" href="#arvore-endgame">Árvore e ascendência</a>
+      <p class="lead">${escapeHtml(g.intro)}</p>
+      <nav class="jump" aria-label="Partes do endgame">
+        <a href="#rotacoes-endgame">Rotações</a>
+        <a href="#equipamentos-endgame">Equipamentos</a>
+        <a href="#habilidades">Gemas</a>
+        <a href="#arvore-endgame">Árvore</a>
+      </nav>
+
+      <div class="block">
+        <h3>Como fazer a transição</h3>
+        <ol class="steps steps--plain">${g.transition.map((line) => `<li><span>${escapeHtml(line)}</span></li>`).join("")}</ol>
       </div>
-      <h3>Como fazer a transição</h3>
-      <ol>${list(guide.transition)}</ol>
 
-      <section class="endgame-block" id="rotacoes-endgame">
+      <div class="block" id="rotacoes-endgame">
         <h3>Rotações de mapas e chefes</h3>
-        <div class="level-rotations">${guide.rotations.map(({ title, steps, detail }) => `
-          <div>
+        <div class="rotation-grid">${g.rotations.map(({ title, steps, detail }) => `
+          <article class="rotation">
             <h4>${escapeHtml(title)}</h4>
-            <ol class="rotation-flow">${list(steps)}</ol>
+            ${flow(steps)}
             <p>${escapeHtml(detail)}</p>
-          </div>`).join("")}</div>
-        <p class="endgame-note"><strong>Living Lightning II</strong> ${escapeHtml(guide.lightning)}</p>
-      </section>
+          </article>`).join("")}</div>
+        <aside class="callout"><strong>Living Lightning II</strong><p>${escapeHtml(g.lightning)}</p></aside>
+      </div>
 
-      <section class="endgame-block" id="equipamentos-endgame">
+      <div class="block" id="equipamentos-endgame">
         <h3>Equipamentos de endgame</h3>
         <p>Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.</p>
-        ${guide.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
-        <details class="equipment-priorities" open>
-          <summary>Prioridades dos equipamentos</summary>
-          <div class="endgame-table">${renderGear(guide.gear)}</div>
+        ${g.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
+        <details class="disclosure" open>
+          <summary>Prioridades de cada peça</summary>
+          ${gearTable(g.gear)}
         </details>
-      </section>
+      </div>
 
-      <section class="endgame-block" id="habilidades">
+      <div class="block" id="habilidades">
         <h3>Gemas e suportes de endgame</h3>
-        <p>${escapeHtml(guide.gemCapacity)}</p>
-        ${renderGems(build.skills)}
-      </section>
+        <p>${escapeHtml(g.gemCapacity)}</p>
+        ${gemGroups(build.skills)}
+      </div>
 
-      <section class="endgame-block" id="arvore-endgame">
+      <div class="block" id="arvore-endgame">
         <h3>Árvore e ascendência de endgame</h3>
-        <p>${escapeHtml(guide.treeNotes)}</p>
-        <ol>${list(build.ascendancyOrder)}</ol>
-        <div class="endgame-links">
-          ${interactiveTree ? '<a class="btn" href="#arvore" id="endgame-tree-link">Selecionar árvore de mapas</a>' : ""}
-          ${officialUrl ? externalLink({ label: "Abrir árvore de mapas no planner da GGG", url: officialUrl }) : ""}
+        <p>${escapeHtml(g.treeNotes)}</p>
+        <div class="actions">
+          ${interactiveTree ? '<a class="button button--primary" href="#arvore" id="endgame-tree-link">Mostrar a árvore de mapas</a>' : ""}
+          ${officialUrl ? linkButton({ label: "Abrir no planner da GGG", url: officialUrl }) : ""}
+          <a class="button" href="#ascendencia">Ordem da ascendência</a>
         </div>
-      </section>
+      </div>
 
-      <section class="endgame-block">
-        <h3>Exportação e variante de arco</h3>
-        ${build.plannerEndgameExportUrl ? `<p>${externalLink({ label: "Guia e exportação de endgame do Fubgun no Mobalytics", url: build.plannerEndgameExportUrl })}</p>` : ""}
-        <p>${escapeHtml(guide.laterNotes)}</p>
-        <p>${externalLink(guide.later)}</p>
-      </section>`;
+      <div class="block">
+        <h3>Depois de farmar: variante de arco</h3>
+        <p>${escapeHtml(g.laterNotes)}</p>
+        <div class="actions">${linkButton(g.later)}</div>
+      </div>`;
   }
 
+  // ---------- Seções ----------
   const sections = [
     {
       id: "visao-geral",
       title: "Visão geral",
-      html: () => {
-        const overview = build.overview ? `<p>${escapeHtml(build.overview)}</p>` : soon;
-        const proscons = build.pros.length || build.cons.length
-          ? `<div class="pros-cons">
-               <div class="pros"><h3>Prós</h3><ul>${list(build.pros)}</ul></div>
-               <div class="cons"><h3>Contras</h3><ul>${list(build.cons)}</ul></div>
-             </div>`
-          : "";
-        return overview + proscons;
-      },
-    },
-    ...(!endgameGuide ? [{
-      id: "habilidades",
-      title: build.endgame.length ? "Gemas de endgame" : "Habilidades e gemas",
-      html: () => build.skills.length ? renderGems(build.skills) : soon,
-    }] : []),
-    {
-      id: "arvore",
-      title: "Árvore passiva",
-      html: () => {
-        if (interactiveTree) return '<div id="interactive-tree"></div>';
-        if (build.passiveTrees.length) {
-          return build.passiveTrees.map((tree) =>
-            `<p>${externalLink(tree)} · ${escapeHtml(tree.notes)}</p>`).join("")
-            + (build.treeStages.length ? `<ul>${list(build.treeStages)}</ul>` : "");
-        }
-        return build.passiveTreeUrl
-          ? `<a class="btn" href="${escapeHtml(build.passiveTreeUrl)}" target="_blank" rel="noopener">Abrir árvore passiva</a>`
-          : soon;
-      },
-    },
-    {
-      id: "ascendencia",
-      title: "Ascendência",
-      html: () => build.ascendancyOrder.length
-        ? `<ol>${list(build.ascendancyOrder)}</ol>`
-        : soon,
-    },
-    {
-      id: "equipamentos",
-      title: "Equipamentos",
-      html: () => build.gear.length ? renderGear(build.gear) : soon,
+      html: () => `
+        ${build.overview ? `<p class="lead">${escapeHtml(build.overview)}</p>` : soon}
+        ${build.pros.length || build.cons.length ? `
+          <div class="verdict">
+            <div class="verdict-col verdict-col--pro"><h3>Pontos fortes</h3><ul>${items(build.pros)}</ul></div>
+            <div class="verdict-col verdict-col--con"><h3>Pontos fracos</h3><ul>${items(build.cons)}</ul></div>
+          </div>` : ""}`,
     },
     {
       id: "leveling",
@@ -155,153 +148,211 @@
       html: () => interactiveLeveling
         ? '<div id="interactive-leveling"></div>'
         : build.leveling.length
-        ? build.leveling.map((stage) => `
-            <h3>${escapeHtml(stage.title)}</h3>
-            <p>${escapeHtml(stage.text)}</p>
-            ${stage.steps?.length ? `<ol>${list(stage.steps)}</ol>` : ""}
-            ${stage.skills?.length ? `<details>
-              <summary>Gemas e suportes desta etapa</summary>
-              ${renderGems(stage.skills)}
-            </details>` : ""}`).join("")
-        : soon,
+          ? build.leveling.map((stage) => `
+            <div class="block">
+              <h3>${escapeHtml(stage.title)}</h3>
+              <p>${escapeHtml(stage.text)}</p>
+              ${stage.steps?.length ? `<ol class="steps steps--plain">${stage.steps.map((s) => `<li><span>${escapeHtml(s)}</span></li>`).join("")}</ol>` : ""}
+              ${stage.skills?.length ? `<details class="disclosure"><summary>Gemas e suportes desta etapa</summary>${gemGroups(stage.skills)}</details>` : ""}
+            </div>`).join("")
+          : soon,
+    },
+    {
+      id: "arvore",
+      title: "Árvore passiva",
+      html: () => {
+        if (interactiveTree) return '<div id="interactive-tree"></div>';
+        if (build.passiveTrees.length) {
+          return `<ul class="link-list">${build.passiveTrees.map((tree) =>
+            `<li>${link(tree)}<span>${escapeHtml(tree.notes)}</span></li>`).join("")}</ul>
+            ${build.treeStages.length ? `<ol class="steps steps--plain">${build.treeStages.map((s) => `<li><span>${escapeHtml(s)}</span></li>`).join("")}</ol>` : ""}`;
+        }
+        return build.passiveTreeUrl ? linkButton({ label: "Abrir árvore passiva", url: build.passiveTreeUrl }) : soon;
+      },
+    },
+    {
+      id: "ascendencia",
+      title: "Ascendência",
+      html: () => build.ascendancyOrder.length ? ascendancySteps(build.ascendancyOrder) : soon,
+    },
+    {
+      id: "equipamentos",
+      title: guide ? "Equipamentos da campanha" : "Equipamentos",
+      short: "Equipamentos",
+      html: () => build.gear.length ? gearTable(build.gear) : soon,
     },
     ...(build.questRewards.length ? [{
       id: "recompensas",
       title: "Recompensas da campanha",
-      html: () => `<ul>${list(build.questRewards)}</ul>`,
+      short: "Recompensas",
+      html: () => rewardList(build.questRewards),
     }] : []),
-    ...(endgameGuide ? [{
+    ...(guide ? [{
       id: "endgame",
       title: "Endgame · Mapas e chefes",
-      html: () => renderEndgame(endgameGuide),
+      short: "Endgame",
+      html: () => renderEndgame(guide),
     }] : build.endgame.length ? [{
       id: "endgame",
-      title: "Mapas e chefes de endgame",
-      html: () => `<ol>${list(build.endgame)}</ol>`
-        + (interactiveTree ? '<a class="btn" href="#arvore" id="endgame-tree-link">Ver árvore de mapas</a>' : ""),
+      title: "Mapas e chefes",
+      short: "Endgame",
+      html: () => `<ol class="steps steps--plain">${build.endgame.map((s) => `<li><span>${escapeHtml(s)}</span></li>`).join("")}</ol>
+        ${interactiveTree ? '<div class="actions"><a class="button" href="#arvore" id="endgame-tree-link">Mostrar a árvore de mapas</a></div>' : ""}`,
+    }] : []),
+    ...(!guide ? [{
+      id: "habilidades",
+      title: "Gemas e suportes",
+      short: "Gemas",
+      html: () => build.skills.length ? gemGroups(build.skills) : soon,
     }] : []),
     {
-      id: "pob",
-      title: build.plannerExportUrl ? "Exportar a build" : "Path of Building",
-      html: () => build.pobCode
-        ? `<div class="code-box">
-             <textarea id="pob-code" readonly>${escapeHtml(build.pobCode)}</textarea>
-             <button class="btn" id="copy-pob" type="button">Copiar</button>
-           </div>`
-        : build.plannerExportUrl
-          ? `<p>No planner original, abra <strong>Build Planner Export</strong> e selecione <strong>Download Build File</strong> para exportar as variantes.</p>
-             <p>${externalLink({ label: "Abrir exportação da campanha", url: build.plannerExportUrl })}</p>
-             ${build.plannerEndgameExportUrl ? `<p>${externalLink({ label: "Abrir exportação de endgame", url: build.plannerEndgameExportUrl })}</p>` : ""}`
-          : soon,
+      id: "recursos",
+      title: "Exportar, histórico e fontes",
+      short: "Recursos",
+      html: () => `
+        <div class="resource-grid">
+          <div class="resource" id="pob">
+            <h3>${build.pobCode ? "Path of Building" : "Exportar a build"}</h3>
+            ${build.pobCode
+              ? `<div class="code-box">
+                   <textarea id="pob-code" readonly aria-label="Código do Path of Building">${escapeHtml(build.pobCode)}</textarea>
+                   <button class="button button--primary" id="copy-pob" type="button">Copiar código</button>
+                 </div>`
+              : build.plannerExportUrl
+                ? `<p>No planner original, abra <strong>Build Planner Export</strong> e escolha <strong>Download Build File</strong> para baixar as variantes.</p>
+                   <div class="actions">
+                     ${linkButton({ label: "Exportação da campanha", url: build.plannerExportUrl })}
+                     ${build.plannerEndgameExportUrl ? linkButton({ label: "Exportação de endgame", url: build.plannerEndgameExportUrl }) : ""}
+                   </div>`
+                : soon}
+          </div>
+          <div class="resource" id="changelog">
+            <h3>Histórico de alterações</h3>
+            ${build.changelog.length
+              ? `<ol class="timeline">${build.changelog.map((c) => `
+                  <li><time datetime="${escapeHtml(c.date)}">${formatDate(c.date)}</time><p>${escapeHtml(c.text)}</p></li>`).join("")}</ol>`
+              : soon}
+          </div>
+          ${build.sources.length ? `
+          <div class="resource" id="fontes">
+            <h3>Fontes</h3>
+            <ul class="link-list">${build.sources.map((source) => `<li>${link(source)}</li>`).join("")}</ul>
+          </div>` : ""}
+        </div>`,
     },
-    {
-      id: "changelog",
-      title: "Histórico de alterações",
-      html: () => build.changelog.length
-        ? `<ul>${build.changelog.map((c) => `<li><strong>${formatDate(c.date)}</strong> — ${escapeHtml(c.text)}</li>`).join("")}</ul>`
-        : soon,
-    },
-    ...(build.sources.length ? [{
-      id: "fontes",
-      title: "Fontes",
-      html: () => `<ul>${build.sources.map((source) => `<li>${externalLink(source)}</li>`).join("")}</ul>`,
-    }] : []),
   ];
 
-  if (endgameGuide || build.endgame.length) {
-    const campaignOrder = ["visao-geral", "leveling", "arvore", "ascendencia", "equipamentos",
-      "recompensas", "endgame", "habilidades", "pob", "changelog", "fontes"];
-    sections.sort((first, second) => campaignOrder.indexOf(first.id) - campaignOrder.indexOf(second.id));
-  }
-
-  const tags = (build.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("");
+  // ---------- Cabeçalho ----------
+  const stats = [
+    ["Classe", `${getClassName(build.class)} · ${build.ascendancy}`],
+    ["Habilidade principal", build.mainSkill],
+    ["Estilo", build.playstyle],
+    ["Orçamento", build.budget],
+    ["Patch", build.patch],
+    ["Atualizada", formatDate(build.updated)],
+  ].filter(([, value]) => value);
 
   root.innerHTML = `
-    <div class="breadcrumb"><a href="index.html">Builds de PoE 2</a> / ${escapeHtml(build.name)}</div>
-    <header class="build-hero${build.cardArt ? " build-hero--with-art" : ""}">
-      ${build.cardArt ? `<div class="build-hero-art" aria-hidden="true">
-        <img src="${escapeHtml(`../${build.cardArt}`)}" alt="" decoding="async">
-      </div>` : ""}
-      <div class="tags"><span class="badge accent">${escapeHtml(build.ascendancy)}</span>${tags}</div>
-      <h1>${escapeHtml(build.name)}</h1>
-      ${build.summary ? `<p class="summary">${escapeHtml(build.summary)}</p>` : ""}
-      ${endgameGuide ? `<div class="endgame-links guide-jump"><a class="btn" href="#leveling">Leveling</a><a class="btn" href="#endgame">Endgame</a></div>` : ""}
-      <dl class="build-stats">
-        ${[
-          ["Classe", `${getClassName(build.class)} · ${build.ascendancy}`],
-          ["Habilidade principal", build.mainSkill],
-          ["Patch", build.patch],
-          ["Orçamento", build.budget],
-          ["Atualizada em", formatDate(build.updated)],
-        ].filter(([, value]) => value).map(([label, value]) =>
-          `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}
-      </dl>
-    </header>
-    <div class="build-layout">
-      <nav class="build-toc">
-        ${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}
-      </nav>
-      <div>
-        ${sections.map((s) => `
-          <section class="section" id="${s.id}">
-            <h2>${s.title}</h2>
-            ${s.html()}
-          </section>`).join("")}
+    <header class="build-hero${build.cardArt ? " build-hero--art" : ""}">
+      ${build.cardArt ? `<div class="build-hero-art" aria-hidden="true"><img src="${escapeHtml(`../${build.cardArt}`)}" alt="" decoding="async"></div>` : ""}
+      <div class="wrap build-hero-inner">
+        <nav class="crumbs" aria-label="Você está em"><a href="index.html">Builds de PoE 2</a><span aria-hidden="true">/</span><span>${escapeHtml(build.ascendancy)}</span></nav>
+        <div class="chips">
+          <span class="chip chip--accent">${escapeHtml(build.ascendancy)}</span>
+          ${build.tags.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
+        </div>
+        <h1>${escapeHtml(build.name)}</h1>
+        ${build.summary ? `<p class="build-hero-summary">${escapeHtml(build.summary)}</p>` : ""}
+        <div class="actions">
+          <a class="button button--primary" href="#leveling">Começar pelo leveling</a>
+          ${guide || build.endgame.length ? '<a class="button" href="#endgame">Ir para o endgame</a>' : ""}
+        </div>
+        <dl class="stat-strip">
+          ${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}
+        </dl>
       </div>
+    </header>
+
+    <nav class="chapters" aria-label="Capítulos da build">
+      <div class="wrap"><div class="chapters-track">
+        ${sections.map((s, i) => `<a href="#${s.id}"><span>${String(i + 1).padStart(2, "0")}</span>${escapeHtml(s.short ?? s.title)}</a>`).join("")}
+      </div></div>
+      <div class="chapters-progress" aria-hidden="true"><span></span></div>
+    </nav>
+
+    <div class="wrap build-body">
+      ${sections.map((s, i) => `
+        <section class="chapter" id="${s.id}" aria-labelledby="${s.id}-title">
+          <header class="chapter-head">
+            <span class="chapter-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+            <h2 id="${s.id}-title">${escapeHtml(s.title)}</h2>
+          </header>
+          <div class="chapter-body">${s.html()}</div>
+        </section>`).join("")}
     </div>`;
 
+  // ---------- Componentes interativos ----------
   const levelingRoot = document.getElementById("interactive-leveling");
   const treeRoot = document.getElementById("interactive-tree");
   const equipmentRoot = document.getElementById("endgame-equipment-panel");
   if (equipmentRoot) {
-    window.mountPoe2Equipment?.(equipmentRoot, endgameGuide.equipment, endgameGuide.gear, build.plannerEndgameExportUrl);
+    window.mountPoe2Equipment?.(equipmentRoot, guide.equipment, guide.gear, build.plannerEndgameExportUrl);
   }
-  const leveling = levelingRoot && window.mountPoe2Leveling(
-    levelingRoot, build.leveling, index => ({
-      official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
-      interactive: treeConfig?.viewerUrl
-    })
-  );
+  const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling, (index) => ({
+    official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
+    interactive: treeConfig?.viewerUrl,
+  }));
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
 
   if (leveling && tree) {
-    levelingRoot.addEventListener("leveling-stage-change", event => tree.select(event.detail));
-    treeRoot.addEventListener("tree-stage-change", event => leveling.select(event.detail));
+    levelingRoot.addEventListener("leveling-stage-change", (event) => tree.select(event.detail));
+    treeRoot.addEventListener("tree-stage-change", (event) => leveling.select(event.detail));
   }
   document.getElementById("endgame-tree-link")?.addEventListener("click", () => {
-    tree.select(treeConfig.stages.length - 1);
+    tree?.select(treeConfig.stages.length - 1);
   });
 
-  // Destaca no índice a seção que está na tela.
-  const tocLinks = new Map([...root.querySelectorAll(".build-toc a")].map((a) => [a.hash.slice(1), a]));
+  // ---------- Barra de capítulos: capítulo atual e progresso de leitura ----------
+  const chapterLinks = new Map([...root.querySelectorAll(".chapters a")].map((a) => [a.hash.slice(1), a]));
+  const track = root.querySelector(".chapters-track");
+  const progress = root.querySelector(".chapters-progress span");
+  const body = root.querySelector(".build-body");
   const visible = new Set();
   let current = "";
-  const highlight = () => {
+
+  function highlight() {
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    const beforeFirst = document.getElementById(sections[0].id).getBoundingClientRect().top > innerHeight * .25;
-    const id = atBottom ? sections[sections.length - 1].id
+    const beforeFirst = document.getElementById(sections[0].id).getBoundingClientRect().top > innerHeight * .3;
+    const id = atBottom ? sections.at(-1).id
       : beforeFirst ? sections[0].id
       : sections.find((s) => visible.has(s.id))?.id;
+    const box = body.getBoundingClientRect();
+    const read = Math.min(1, Math.max(0, (innerHeight * .3 - box.top) / box.height));
+    progress.style.transform = `scaleX(${atBottom ? 1 : read})`;
     if (!id || id === current) return;
     current = id;
-    tocLinks.forEach((link, key) => link.classList.toggle("active", key === id));
-    const active = tocLinks.get(id);
-    const toc = active.parentElement;
-    if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: active.offsetLeft - 24, behavior: "smooth" });
-  };
+    chapterLinks.forEach((a, key) => {
+      a.classList.toggle("is-current", key === id);
+      if (key === id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    const active = chapterLinks.get(id);
+    if (track.scrollWidth > track.clientWidth) {
+      track.scrollTo({ left: active.offsetLeft - track.clientWidth / 2 + active.offsetWidth / 2, behavior: "smooth" });
+    }
+  }
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
     highlight();
-  }, { rootMargin: "-25% 0px -65% 0px" });
-  root.querySelectorAll(".section").forEach((section) => spy.observe(section));
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  root.querySelectorAll(".chapter").forEach((section) => spy.observe(section));
   addEventListener("scroll", highlight, { passive: true });
+  addEventListener("resize", highlight, { passive: true });
+  highlight();
 
   const copyBtn = document.getElementById("copy-pob");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(build.pobCode);
-      copyBtn.textContent = "Copiado!";
-      setTimeout(() => (copyBtn.textContent = "Copiar"), 1500);
-    });
-  }
+  copyBtn?.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(build.pobCode);
+    copyBtn.textContent = "Copiado!";
+    setTimeout(() => (copyBtn.textContent = "Copiar código"), 1500);
+  });
 })();

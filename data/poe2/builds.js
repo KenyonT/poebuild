@@ -717,6 +717,9 @@ window.POE2_BUILDS = [
               "+31–35% de resistência a fogo",
               "+31–33 de Inteligência",
               "15% de redução nos requisitos de atributos"
+            ],
+            "sockets": [
+              "greater-desert"
             ]
           },
           "amulet": {
@@ -774,6 +777,10 @@ window.POE2_BUILDS = [
               "+13–15 de escudo de energia máximo",
               "+21–24 de Destreza",
               "+26–30% de resistência a raio"
+            ],
+            "sockets": [
+              "lesser-iron",
+              "lesser-iron"
             ]
           },
           "ring": {
@@ -825,6 +832,9 @@ window.POE2_BUILDS = [
               "+6–10% de resistência a fogo",
               "8–10% de aumento de velocidade de ataque",
               "+11–15% de resistência a raio"
+            ],
+            "sockets": [
+              "greater-glacial"
             ]
           },
           "boots": {
@@ -860,6 +870,9 @@ window.POE2_BUILDS = [
               "+31–35% de resistência a frio",
               "13,1–18 de regeneração de vida por segundo",
               "+31–35% de resistência a raio"
+            ],
+            "sockets": [
+              "greater-glacial"
             ]
           },
           "belt": {
@@ -966,6 +979,41 @@ window.POE2_BUILDS = [
               "+11–15% de resistência a frio",
               "+6–10% de resistência a fogo",
               "+11–15% de resistência a raio"
+            ]
+          }
+        },
+        "runes": {
+          "greater-desert": {
+            "name": "Greater Desert Rune",
+            "kind": "Runa",
+            "requires": "Nível 52",
+            "stats": [],
+            "mods": [
+              "Arma marcial · adiciona 13–16 de dano de fogo",
+              "Varinha ou cajado · ganha 16% do dano como fogo extra",
+              "Armadura · +18% de resistência a fogo"
+            ]
+          },
+          "lesser-iron": {
+            "name": "Lesser Iron Rune",
+            "kind": "Runa",
+            "requires": "Nível 5",
+            "stats": [],
+            "mods": [
+              "Arma marcial · 14% de aumento de dano físico",
+              "Varinha ou cajado · 25% de aumento de dano mágico",
+              "Armadura · 14% de aumento de armadura, evasão e escudo de energia"
+            ]
+          },
+          "greater-glacial": {
+            "name": "Greater Glacial Rune",
+            "kind": "Runa",
+            "requires": "Nível 52",
+            "stats": [],
+            "mods": [
+              "Arma marcial · adiciona 9–15 de dano de frio",
+              "Varinha ou cajado · ganha 16% do dano como frio extra",
+              "Armadura · +18% de resistência a frio"
             ]
           }
         }

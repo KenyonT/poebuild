@@ -775,3 +775,27 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   color: var(--text-muted);
   font-size: .82rem;
 }
+
+.equipment-sockets {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.equipment-rune {
+  width: clamp(22px, 4vw, 30px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 1px solid #6383a1;
+  border-radius: 50%;
+  background: #101824;
+  box-shadow: 0 1px 4px #0b0d10;
+  cursor: default;
+  pointer-events: auto;
+}
+.equipment-rune:hover, .equipment-rune:focus-visible { border-color: #a5dcff; }
+.equipment-tooltip[data-rarity="rune"] { --tooltip-rarity: #a5dcff; }

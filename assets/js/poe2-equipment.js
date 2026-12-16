@@ -13,6 +13,8 @@
   const slotLabels = { ...armorSlots, ...utilitySlots };
   const itemArt = "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/";
 
+  const runeSocketArt = "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/uiimages/ingame/runesocketfilled.avif";
+
   // Cor da borda pela raridade, como no jogo. O campo "rarity" do item tem prioridade.
   function rarityOf(slot, item) {
     if (item.rarity) return item.rarity;
@@ -34,7 +36,7 @@
   }
 
   function mount(root, equipment, gear, sourceUrl) {
-    const { sets, shared, items, sourceSection } = equipment;
+    const { sets, shared, items, runes = {}, sourceSection } = equipment;
     const gearBySlot = new Map(gear.map(({ slot, notes }) => [slot, notes]));
     let setIndex = 0;
     const getItem = (slot) => items[sets[setIndex].weapons[slot] ?? shared[slot]];
@@ -48,7 +50,7 @@
         <p class="equipment-set-role" aria-live="polite"></p>
         <div class="equipment-board" role="group" aria-label="Armas, armadura e acessórios"></div>
         <div class="equipment-utility" role="group" aria-label="Frascos e Charms"></div>
-        <p class="equipment-hint"><span class="hint-mouse">Passe o mouse sobre um item para ver os atributos.</span><span class="hint-touch">Toque em um item para ver os atributos.</span> <a data-equipment-source target="_blank" rel="noopener">Ver conjunto no Mobalytics</a></p>
+        <p class="equipment-hint"><span class="hint-mouse">Passe o mouse sobre um item ou uma runa para ver os atributos.</span><span class="hint-touch">Toque em um item ou numa runa para ver os atributos.</span> <a data-equipment-source target="_blank" rel="noopener">Ver conjunto no Mobalytics</a></p>
       </div>
       <div class="equipment-tooltip" id="equipment-item-tooltip" role="tooltip" hidden></div>`;
 
@@ -68,11 +70,12 @@
 
     function showTooltip(anchor) {
       const slot = anchor.dataset.slot;
-      const item = getItem(slot);
+      const runeId = anchor.dataset.rune;
+      const item = runeId ? runes[runeId] : getItem(slot);
       if (!item || tooltipAnchor === anchor) return;
       hideTooltip();
       const notes = item.notes ?? gearBySlot.get(item.gearSlot);
-      tooltip.dataset.rarity = rarityOf(slot, item);
+      tooltip.dataset.rarity = runeId ? "rune" : rarityOf(slot, item);
       tooltip.innerHTML = `<header><strong>${escapeHtml(item.name)}</strong>
         <span>${escapeHtml(item.kind ?? slotLabels[slot])}</span></header>
         ${renderItemStats(item)}
@@ -96,11 +99,11 @@
       tooltipAnchor = anchor;
     }
 
-    const slotFrom = target => target.closest?.("[data-slot]");
+    const anchorFrom = target => target.closest?.("[data-rune], [data-slot]");
 
     root.addEventListener("pointerover", event => {
       if (event.pointerType === "touch") return;
-      const anchor = slotFrom(event.target);
+      const anchor = anchorFrom(event.target);
       if (anchor) showTooltip(anchor);
     });
     root.addEventListener("pointerout", event => {
@@ -110,15 +113,15 @@
     // Em telas de toque não existe "passar o mouse": um toque abre a ficha e outro fecha.
     root.addEventListener("pointerup", event => {
       if (event.pointerType !== "touch") return;
-      const anchor = slotFrom(event.target);
+      const anchor = anchorFrom(event.target);
       if (anchor && anchor === tooltipAnchor) hideTooltip();
       else if (anchor) showTooltip(anchor);
     });
     document.addEventListener("pointerdown", event => {
-      if (tooltipAnchor && !slotFrom(event.target)) hideTooltip();
+      if (tooltipAnchor && !anchorFrom(event.target)) hideTooltip();
     });
     root.addEventListener("focusin", event => {
-      const anchor = slotFrom(event.target);
+      const anchor = anchorFrom(event.target);
       if (anchor?.matches(":focus-visible")) showTooltip(anchor);
     });
     root.addEventListener("focusout", event => {
@@ -137,8 +140,12 @@
         return `<div class="equipment-slot slot-${slot} is-empty" aria-label="${escapeHtml(`${label}: vazio`)}" role="img"></div>`;
       }
       return `<div class="equipment-slot slot-${slot} rarity-${rarityOf(slot, item)}" data-slot="${slot}" tabindex="0"
-        role="img" aria-label="${escapeHtml(`${label}: ${item.name}`)}">
+        role="${item.sockets?.length ? "group" : "img"}" aria-label="${escapeHtml(`${label}: ${item.name}`)}">
         <img src="${escapeHtml(itemArt + item.art)}" alt="" loading="lazy" decoding="async">
+        ${item.sockets?.length ? `<div class="equipment-sockets">${item.sockets.map((id, i) =>
+          `<button type="button" class="equipment-rune" data-rune="${escapeHtml(id)}" aria-label="${escapeHtml(`Encaixe ${i + 1}: ${runes[id].name}`)}">
+            <img src="${runeSocketArt}" alt="" loading="lazy" decoding="async">
+          </button>`).join("")}</div>` : ""}
       </div>`;
     }
 

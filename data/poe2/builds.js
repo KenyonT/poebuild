@@ -498,8 +498,8 @@ window.POE2_BUILDS = [
         },
         {
           "slot": "Conjunto II",
-          "item": "Adaga para Shroud",
-          "notes": "Reserve o conjunto para Shroud e para o Despair vinculado ao conjunto II. Volte ao I para lançar as armadilhas de dano."
+          "item": "Duas adagas para Shroud e Despair",
+          "notes": "Equipe as duas adagas mostradas no planner e vincule Despair ao conjunto II. Volte ao I para lançar as armadilhas de dano."
         },
         {
           "slot": "Elmo",
@@ -542,6 +542,118 @@ window.POE2_BUILDS = [
           "notes": "O planner mostra Thawing Charm, Dousing Charm e The Fall of the Axe como exemplos de Charms."
         }
       ],
+      "equipment": {
+        "sourceSection": "4b46748c-2c9b-4cb5-b49e-7d4dddb609b6-equipment-0",
+        "sets": [
+          {
+            "label": "Set 1",
+            "role": "Armadilhas",
+            "weapons": {
+              "main": "trap"
+            }
+          },
+          {
+            "label": "Set 2",
+            "role": "Shroud e Despair",
+            "weapons": {
+              "main": "daggerMain",
+              "off": "daggerOff"
+            }
+          }
+        ],
+        "shared": {
+          "helmet": "helmet",
+          "amulet": "amulet",
+          "body": "body",
+          "gloves": "gloves",
+          "boots": "boots",
+          "ring1": "ring",
+          "ring2": "ring",
+          "belt": "belt",
+          "life": "life",
+          "thawing": "thawing",
+          "axe": "axe",
+          "dousing": "dousing",
+          "mana": "mana"
+        },
+        "items": {
+          "trap": {
+            "name": "Masterwork Trap",
+            "art": "Weapons/TwoHandWeapons/Traps/Trap13.webp",
+            "gearSlot": "Conjunto I"
+          },
+          "daggerMain": {
+            "name": "Adaga principal",
+            "art": "Weapons/OneHandWeapons/Daggers/Basetypes/Dagger09.webp",
+            "notes": "O Set 2 do Fubgun usa duas adagas. Use esse conjunto para Shroud e mantenha Despair vinculado a ele."
+          },
+          "daggerOff": {
+            "name": "Adaga secundária",
+            "art": "Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.webp",
+            "notes": "Segunda adaga do conjunto de utilidade. Volte ao Set 1 para usar a arma de armadilhas."
+          },
+          "helmet": {
+            "name": "Elmo de Energy Shield",
+            "art": "Armours/Helmets/Basetypes/HelmetInt04.webp",
+            "gearSlot": "Elmo"
+          },
+          "amulet": {
+            "name": "Stellar Amulet",
+            "art": "Amulets/Basetypes/StellarAmulet.webp",
+            "gearSlot": "Amuleto"
+          },
+          "body": {
+            "name": "Peitoral de Evasion/ES",
+            "art": "Armours/BodyArmours/Basetypes/BodyDexInt06.webp",
+            "gearSlot": "Peitoral"
+          },
+          "ring": {
+            "name": "Ruby Ring",
+            "art": "Rings/Basetypes/RubyRing.webp",
+            "gearSlot": "Anéis"
+          },
+          "gloves": {
+            "name": "Luvas",
+            "art": "Armours/Gloves/Basetypes/GlovesIntStr04.webp",
+            "gearSlot": "Luvas"
+          },
+          "boots": {
+            "name": "Botas de Evasion/ES",
+            "art": "Armours/Boots/Basetypes/BootsDexInt03.webp",
+            "gearSlot": "Botas"
+          },
+          "belt": {
+            "name": "Cinto",
+            "art": "Belts/Basetypes/Belt06.webp",
+            "gearSlot": "Cinto"
+          },
+          "life": {
+            "name": "Frasco de vida",
+            "art": "Flasks/Basetypes/FlaskLife09.webp",
+            "notes": "Use um frasco de vida para recuperação durante o combate."
+          },
+          "mana": {
+            "name": "Frasco de mana",
+            "art": "Flasks/Basetypes/FlaskMana09.webp",
+            "notes": "Use um frasco de mana para sustentar o lançamento de armadilhas."
+          },
+          "thawing": {
+            "name": "Thawing Charm",
+            "art": "Charms/Basetypes/ThawingCharm.webp",
+            "notes": "Charm de proteção contra congelamento."
+          },
+          "axe": {
+            "name": "The Fall of the Axe",
+            "art": "Charms/Uniques/SilverUniqueCharm.webp",
+            "notes": "Charm único mostrado no planner, entre Thawing Charm e Dousing Charm."
+          },
+          "dousing": {
+            "name": "Dousing Charm",
+            "art": "Charms/Basetypes/DousingCharm.webp",
+            "notes": "Charm de proteção contra Ignite."
+          }
+        }
+      },
       "gemCapacity": "Capacidade de suportes exibida no planner · Força 50 · Destreza 60 · Inteligência 40.",
       "treeNotes": "Confira a alocação principal e as rotas dos conjuntos I e II na variante Mapas · Cluster Trap. Priorize a transição da ascendência antes de trocar o set de gemas.",
       "later": {

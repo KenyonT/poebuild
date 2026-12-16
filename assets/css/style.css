@@ -623,3 +623,79 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
 .endgame-block .level-rotations { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 12px 0; }
 .endgame-table { overflow-x: auto; }
 .gem-purpose { color: var(--text-muted); font-size: .9rem; margin: 0 0 8px; }
+
+/* Equipamento de endgame */
+.equipment-setbar { margin: 18px 0 12px; }
+.equipment-sets { display: flex; flex-wrap: wrap; gap: 8px; }
+.equipment-sets button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.equipment-sets button strong { color: var(--text); }
+.equipment-sets button span { font-size: .8rem; }
+.equipment-sets button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.equipment-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(180px, 1fr); gap: 14px; align-items: start; }
+.equipment-board, .equipment-utility { display: grid; gap: 6px; }
+.equipment-board {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 75px;
+  grid-template-areas:
+    "main helmet amulet off"
+    "main body body off"
+    "gloves body body boots"
+    "ring1 ring2 belt belt";
+}
+.equipment-utility { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 64px; margin-top: 6px; }
+.equipment-board [data-slot="main"] { grid-area: main; }
+.equipment-board [data-slot="off"] { grid-area: off; }
+.equipment-board [data-slot="helmet"] { grid-area: helmet; }
+.equipment-board [data-slot="amulet"] { grid-area: amulet; }
+.equipment-board [data-slot="body"] { grid-area: body; }
+.equipment-board [data-slot="gloves"] { grid-area: gloves; }
+.equipment-board [data-slot="boots"] { grid-area: boots; }
+.equipment-board [data-slot="ring1"] { grid-area: ring1; }
+.equipment-board [data-slot="ring2"] { grid-area: ring2; }
+.equipment-board [data-slot="belt"] { grid-area: belt; }
+.equipment-slot {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.equipment-slot:hover { background: var(--surface-3); }
+.equipment-slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.equipment-slot.is-empty { border-style: dashed; }
+.equipment-slot-art { display: grid; place-items: center; min-height: 0; color: var(--text-muted); font-size: .75rem; }
+.equipment-slot-art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.equipment-slot-label { padding: 3px 1px 0; font-size: .69rem; line-height: 1.15; overflow-wrap: anywhere; }
+.equipment-inspector { padding: 15px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.equipment-inspector h4 { margin-bottom: 8px; }
+.equipment-inspector p { margin: 0 0 10px; color: var(--text-muted); font-size: .9rem; }
+.equipment-inspector .equipment-detail-slot { font-size: .78rem; }
+.equipment-inspector > a { font-size: .85rem; }
+.equipment-priorities { margin-top: 16px; }
+.equipment-priorities summary { cursor: pointer; font-weight: 600; }
+.equipment-priorities .endgame-table { margin-top: 8px; }
+@media (max-width: 910px) {
+  .equipment-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .equipment-board { grid-auto-rows: 65px; }
+  .equipment-utility { grid-auto-rows: 56px; }
+}

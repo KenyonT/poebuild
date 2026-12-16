@@ -71,7 +71,11 @@
       <section class="endgame-block" id="equipamentos-endgame">
         <h3>Equipamentos de endgame</h3>
         <p>Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.</p>
-        <div class="endgame-table">${renderGear(guide.gear)}</div>
+        ${guide.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
+        <details class="equipment-priorities" open>
+          <summary>Prioridades dos equipamentos</summary>
+          <div class="endgame-table">${renderGear(guide.gear)}</div>
+        </details>
       </section>
 
       <section class="endgame-block" id="habilidades">
@@ -245,6 +249,10 @@
 
   const levelingRoot = document.getElementById("interactive-leveling");
   const treeRoot = document.getElementById("interactive-tree");
+  const equipmentRoot = document.getElementById("endgame-equipment-panel");
+  if (equipmentRoot) {
+    window.mountPoe2Equipment?.(equipmentRoot, endgameGuide.equipment, endgameGuide.gear, build.plannerEndgameExportUrl);
+  }
   const leveling = levelingRoot && window.mountPoe2Leveling(
     levelingRoot, build.leveling, index => ({
       official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),

@@ -253,7 +253,7 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 16px;
+  gap: 16px 8px;
 }
 .build-card {
   display: flex;
@@ -273,6 +273,8 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-card:has(.ascendancy-background) {
   position: relative;
   isolation: isolate;
+  gap: 8px;
+  padding-block: 16px;
 }
 .build-card .ascendancy-background {
   position: absolute;
@@ -289,7 +291,6 @@ main { flex: 1; padding: 36px 0 72px; }
   object-fit: cover;
   object-position: center 26%;
   transform: scale(1.42);
-  filter: blur(2.5px);
 }
 .build-card .ascendancy-background::after {
   content: "";

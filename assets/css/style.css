@@ -341,10 +341,10 @@ a.game-tile:hover::after { transform: translateX(4px); }
 .build-hero h1 { max-width: 18ch; margin: 16px 0 0; font-size: clamp(2.2rem, 5.6vw, 3.9rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
 .build-hero-summary { max-width: 60ch; margin: 18px 0 28px; color: var(--text-2); font-size: clamp(1rem, 1.5vw, 1.12rem); }
 
-.stat-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 44px 0 0; border: 1px solid var(--line); background: var(--line); }
+.stat-strip { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.4fr) repeat(4, minmax(0, 1fr)); gap: 1px; margin: 44px 0 0; border: 1px solid var(--line); background: var(--line); }
 .stat-strip > div { min-width: 0; padding: 14px 16px; background: rgba(14, 16, 20, .92); }
 .stat-strip dt { color: var(--text-3); font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.stat-strip dd { margin: 4px 0 0; overflow: hidden; font-size: .95rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-strip dd { margin: 4px 0 0; font-size: .95rem; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
 
 /* ---------- Barra de capítulos ---------- */
 .chapters {
@@ -748,6 +748,7 @@ a.game-tile:hover::after { transform: translateX(4px); }
   .chapter-head { position: static; display: flex; align-items: baseline; gap: 12px; }
   .chapter-index { margin: 0; }
   .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat-strip > div:nth-child(2) { grid-column: span 2; }
   .resource-grid { grid-template-columns: 1fr; }
   .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filter-bar .field--search { grid-column: 1 / -1; }
@@ -761,6 +762,7 @@ a.game-tile:hover::after { transform: translateX(4px); }
   .build-hero-art img { top: 26%; right: -34%; width: 120%; }
   .crumbs { margin-bottom: 28px; }
   .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
+  .stat-strip > div:nth-child(2) { grid-column: 1 / -1; order: -1; }
   .verdict, .stage-grid { grid-template-columns: 1fr; }
   .filter-bar { grid-template-columns: 1fr; }
   .stage-pager .button { flex: 1; padding: 10px 12px; line-height: 1.25; white-space: normal; text-align: center; }

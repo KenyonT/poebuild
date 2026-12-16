@@ -290,8 +290,8 @@ a.game-tile:hover::after { transform: translateX(4px); }
   height: auto;
   opacity: .5;
   transform: translateX(14%);
-  -webkit-mask-image: radial-gradient(75% 75% at 65% 35%, #000 35%, transparent 80%);
-  mask-image: radial-gradient(75% 75% at 65% 35%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
+  mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
   transition: opacity .3s, transform .4s var(--ease);
 }
 .build-card:hover .build-card-art img { opacity: .62; transform: translateX(11%); }
@@ -330,8 +330,8 @@ a.game-tile:hover::after { transform: translateX(4px); }
   height: auto;
   opacity: .55;
   transform: translateY(-46%);
-  -webkit-mask-image: radial-gradient(70% 70% at 60% 45%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(70% 70% at 60% 45%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
+  mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
 }
 .build-hero-inner { position: relative; padding-top: 32px; padding-bottom: 32px; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; color: var(--text-3); font-size: .84rem; }

@@ -736,3 +736,42 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   .equipment-hint .hint-mouse { display: none; }
   .equipment-hint .hint-touch { display: inline; }
 }
+
+.gem-info-trigger {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: help;
+}
+.gem-info-trigger:hover, .gem-info-trigger:focus-visible { color: var(--accent-strong); }
+.gem-info-tooltip {
+  position: fixed;
+  z-index: 40;
+  width: min(330px, calc(100vw - 16px));
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+  pointer-events: none;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.gem-info-tooltip small, .gem-info-tooltip strong { display: block; }
+.gem-info-tooltip small { color: var(--text-muted); }
+.gem-info-tooltip strong { margin: 1px 0 6px; color: var(--accent-strong); }
+.gem-info-tooltip p { margin: 0; }
+.gem-info-properties {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .82rem;
+}

@@ -66,14 +66,78 @@
   "Wind Dancer": "Art/2DItems/Gems/New/WindDancerSkillGem.webp"
 }));
 
+  const details = window.POE2_GEM_INFO ?? {};
+
   window.renderPoe2GemLabel = function (name, isSupport = false) {
-    const image = images.get(name.split(" (")[0]);
+    const key = name.split(" (")[0];
+    const image = images.get(key);
     const label = escapeHtml(name);
-    if (!image) return label;
     const size = isSupport ? 25 : 36;
-    return `<span class="gem-label">
-      <img src="${escapeHtml(imageRoot + image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">
-      <span>${label}</span>
-    </span>`;
+    const icon = image ? `<img src="${escapeHtml(imageRoot + image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : "";
+    if (!Object.hasOwn(details, key)) return image ? `<span class="gem-label">${icon}<span>${label}</span></span>` : label;
+    return `<button type="button" class="gem-label gem-info-trigger" data-gem="${escapeHtml(key)}" data-gem-type="${isSupport ? "Suporte" : "Habilidade"}">
+      ${icon}<span>${label}</span>
+    </button>`;
   };
+
+  const tooltip = document.createElement("div");
+  tooltip.className = "gem-info-tooltip";
+  tooltip.id = "poe2-gem-tooltip";
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.hidden = true;
+  document.body.append(tooltip);
+  let active;
+
+  function hide() {
+    active?.removeAttribute("aria-describedby");
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function show(button) {
+    if (active === button) return;
+    hide();
+    const name = button.dataset.gem;
+    const [description, properties] = details[name];
+    tooltip.innerHTML = `
+      <small>${escapeHtml(button.dataset.gemType)}</small>
+      <strong>${escapeHtml(name)}</strong>
+      <p>${escapeHtml(description)}</p>
+      ${properties ? `<div class="gem-info-properties">${escapeHtml(properties)}</div>` : ""}
+    `;
+    tooltip.hidden = false;
+    const bounds = button.getBoundingClientRect();
+    const margin = 8;
+    const above = bounds.top - tooltip.offsetHeight - margin;
+    tooltip.style.left = `${Math.max(margin, Math.min(bounds.left, innerWidth - tooltip.offsetWidth - margin))}px`;
+    tooltip.style.top = `${Math.max(margin, Math.min(above >= margin ? above : bounds.bottom + margin, innerHeight - tooltip.offsetHeight - margin))}px`;
+    active = button;
+    button.setAttribute("aria-describedby", tooltip.id);
+  }
+
+  const getButton = (event) => event.target.closest?.(".gem-info-trigger");
+  document.addEventListener("pointerover", event => {
+    const button = getButton(event);
+    if (button && event.pointerType !== "touch") show(button);
+  });
+  document.addEventListener("pointerout", event => {
+    if (event.pointerType !== "touch" && active && active === getButton(event) && !active.contains(event.relatedTarget)) hide();
+  });
+  document.addEventListener("focusin", event => {
+    const button = getButton(event);
+    if (button?.matches(":focus-visible")) show(button);
+  });
+  document.addEventListener("focusout", event => {
+    if (active === getButton(event)) hide();
+  });
+  document.addEventListener("click", event => {
+    const button = getButton(event);
+    if (button) show(button);
+    else hide();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") hide();
+  });
+  window.addEventListener("scroll", hide, true);
+  window.addEventListener("resize", hide);
 })();

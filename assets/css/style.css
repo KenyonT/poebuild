@@ -682,7 +682,7 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   background: linear-gradient(180deg, #23232f 0%, #2e2e2a 55%, #45432c 100%);
   outline-offset: 2px;
 }
-.equipment-slot[data-slot] { cursor: help; transition: filter .12s, box-shadow .12s; }
+.equipment-slot[data-slot] { cursor: default; transition: filter .12s, box-shadow .12s; }
 .equipment-slot[data-slot]:hover,
 .equipment-slot[data-slot]:focus-visible,
 .equipment-slot[aria-describedby] { filter: brightness(1.18); box-shadow: 0 0 0 1px var(--rarity), 0 0 14px color-mix(in srgb, var(--rarity) 35%, transparent); }
@@ -746,7 +746,7 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: help;
+  cursor: default;
 }
 .gem-info-trigger:hover, .gem-info-trigger:focus-visible { color: var(--accent-strong); }
 .gem-info-tooltip {

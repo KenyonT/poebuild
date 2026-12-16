@@ -218,7 +218,10 @@
 
   root.innerHTML = `
     <div class="breadcrumb"><a href="index.html">Builds de PoE 2</a> / ${escapeHtml(build.name)}</div>
-    <header class="build-hero">
+    <header class="build-hero${build.cardArt ? " build-hero--with-art" : ""}">
+      ${build.cardArt ? `<div class="build-hero-art" aria-hidden="true">
+        <img src="${escapeHtml(`../${build.cardArt}`)}" alt="" decoding="async">
+      </div>` : ""}
       <div class="tags"><span class="badge accent">${escapeHtml(build.ascendancy)}</span>${tags}</div>
       <h1>${escapeHtml(build.name)}</h1>
       ${build.summary ? `<p class="summary">${escapeHtml(build.summary)}</p>` : ""}

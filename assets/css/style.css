@@ -390,3 +390,9 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
 }
 .official-tree [hidden] { display: none; }
 .shadow-tree-frame { display: block; width: 100%; height: clamp(760px, 90vh, 1020px); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 14px; }
+
+/* Polimento */
+.gem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.gem-grid .gem-group { margin-bottom: 0; }
+#leveling-stage > h3:first-child { margin-top: 22px; }
+.shadow-tree-frame { transition: height .15s ease; }

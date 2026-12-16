@@ -125,7 +125,7 @@
         const name = skillName(group);
         const [role, unlock, use] = facts[name];
         const before = previous.get(name);
-        const state = !before ? "Entra nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes atualizados" : "";
+        const state = index === 0 ? "" : !before ? "Entra nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes atualizados" : "";
         const supports = group.gems.map(support => `<li>${escapeHtml(support)}${before && !before.gems.includes(support) ? ' <strong>Novo</strong>' : ''}</li>`).join("");
         return `<article class="level-gem">
           <h4>${escapeHtml(name)}</h4>

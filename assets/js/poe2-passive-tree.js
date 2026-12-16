@@ -25,7 +25,7 @@
         <label for="tree-stage">Etapa da build</label>
         <select id="tree-stage" data-tree-stage>${entries.map((entry, index) =>
           `<option value="${index}">${escapeHtml(entry.label)}</option>`).join("")}</select>
-        ${config.viewerUrl ? '<a class="btn" data-tree-full target="_blank" rel="noopener">Abrir árvore em tamanho maior</a>' : ""}
+        ${config.viewerUrl ? '<a class="btn" data-tree-full target="_blank" rel="noopener">Abrir em nova aba</a>' : ""}
         ${hasMobalytics ? '<a class="btn" data-mobalytics-tree target="_blank" rel="noopener">Mobalytics</a>' : ""}
         <a class="btn" data-official-tree target="_blank" rel="noopener">Planner oficial da GGG</a>
       </div>
@@ -76,8 +76,13 @@
         notifyFrame(Number(stage.value));
       });
       window.addEventListener("message", event => {
-        if (event.origin !== location.origin || event.source !== frame.contentWindow
-          || event.data?.type !== "poebuild-shadow-tree-changed") return;
+        if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+        if (event.data?.type === "poebuild-shadow-tree-height") {
+          const height = Number(event.data.height);
+          if (height > 200) frame.style.height = `${height + 2}px`;
+          return;
+        }
+        if (event.data?.type !== "poebuild-shadow-tree-changed") return;
         const index = event.data.index;
         if (!Number.isInteger(index) || !entries[index]) return;
         select(index, true);

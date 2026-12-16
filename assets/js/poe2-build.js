@@ -28,11 +28,11 @@
   const externalLink = ({ label, url }) =>
     `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
 
-  const renderGems = (groups) => groups.map((group) => `
+  const renderGems = (groups) => `<div class="gem-grid">${groups.map((group) => `
     <div class="gem-group">
       <h4>${escapeHtml(group.name)}</h4>
       ${group.gems?.length ? `<ul>${list(group.gems)}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
-    </div>`).join("");
+    </div>`).join("")}</div>`;
 
   const sections = [
     {

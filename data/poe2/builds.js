@@ -16,12 +16,12 @@ window.POE2_BUILDS = [
       "Armadilhas",
       "Endgame"
     ],
-    "playstyle": "Ranged",
-    "budget": "Baixo",
+    "playstyle": "À distância",
+    "budget": "baixo",
     "summary": "Leveling de Shadow com gelo e Impale, seguido de Cluster Trap para chefes e Null Trap para mapas.",
     "overview": "Na campanha, Shrapnel Trap prepara Impales, Freezing Trap acumula congelamento e Concussive Trap é o golpe forte contra o chefe congelado. Nos mapas, a versão de armadilhas muda para Cluster Trap com Maligaro’s Workshop. A opção de arco do Fubgun é uma transição posterior e tem um planner próprio.",
     "pros": [
-      "Começa com equipamento raro comum e tem upgrades de arma definidos na campanha.",
+      "Funciona com raros simples e tem upgrades de arma bem definidos na campanha.",
       "Freezing Trap controla inimigos e abre a janela de dano de Concussive Trap.",
       "O mesmo Shadow pode continuar de armadilhas ou migrar para a versão de Gas Arrow."
     ],
@@ -405,8 +405,8 @@ window.POE2_BUILDS = [
     "ascendancyOrder": [
       "2 pontos · Expert Planning. Aumenta os usos das habilidades com recarga e melhora a recuperação de recarga.",
       "4 pontos · Target: The Lord’s Labyrinth. Libera Dart Traps para dispararem a partir das detonações dos seus Hazards.",
-      "6 pontos · Target: Maligaro’s Workshop para migrar para Cluster Trap.",
-      "8 pontos · Maligaro’s Perfection na configuração final de armadilhas."
+      "6 pontos · Target: Maligaro’s Workshop. Libera a migração para Cluster Trap nos mapas.",
+      "8 pontos · Maligaro’s Perfection. Fecha a configuração final de armadilhas."
     ],
     "gear": [
       {

@@ -396,3 +396,27 @@ table.data th { color: var(--text-muted); font-weight: 600; font-size: .85rem; t
 .gem-grid .gem-group { margin-bottom: 0; }
 #leveling-stage > h3:first-child { margin-top: 22px; }
 .shadow-tree-frame { transition: height .15s ease; }
+
+/* Ícones nas fichas de gemas e suportes. */
+.gem-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  min-width: 0;
+}
+.gem-label img {
+  flex: none;
+  object-fit: contain;
+}
+.gem-group .gem-support-list, .gem-supports .gem-support-list {
+  display: grid;
+  gap: 4px;
+  padding-left: 0;
+  list-style: none;
+}
+.gem-support-list li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

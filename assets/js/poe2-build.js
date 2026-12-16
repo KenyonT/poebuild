@@ -30,8 +30,9 @@
 
   const renderGems = (groups) => `<div class="gem-grid">${groups.map((group) => `
     <div class="gem-group">
-      <h4>${escapeHtml(group.name)}</h4>
-      ${group.gems?.length ? `<ul>${list(group.gems)}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
+      <h4>${renderPoe2GemLabel(group.name)}</h4>
+      ${group.gems?.length ? `<ul class="gem-support-list">${group.gems.map(name =>
+        `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>` : "<p>Sem suportes nesta etapa.</p>"}
     </div>`).join("")}</div>`;
 
   const sections = [

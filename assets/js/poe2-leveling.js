@@ -126,14 +126,14 @@
         const [role, unlock, use] = facts[name];
         const before = previous.get(name);
         const state = index === 0 ? "" : !before ? "Entra nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes atualizados" : "";
-        const supports = group.gems.map(support => `<li>${escapeHtml(support)}${before && !before.gems.includes(support) ? ' <strong>Novo</strong>' : ''}</li>`).join("");
+        const supports = group.gems.map(support => `<li>${renderPoe2GemLabel(support, true)}${before && !before.gems.includes(support) ? ' <strong>Novo</strong>' : ''}</li>`).join("");
         return `<article class="level-gem">
-          <h4>${escapeHtml(name)}</h4>
+          <h4>${renderPoe2GemLabel(name)}</h4>
           <p class="level-gem-role">${escapeHtml(role)} <span>· ${escapeHtml(unlock)}</span></p>
           ${state ? `<span class="level-gem-update">${state}</span>` : ""}
           <p>${escapeHtml(use)}</p>
           <div class="gem-supports"><strong>Suportes</strong>
-          ${supports ? `<ul>${supports}</ul>` : '<span>Sem suporte nesta etapa</span>'}</div>
+          ${supports ? `<ul class="gem-support-list">${supports}</ul>` : '<span>Sem suporte nesta etapa</span>'}</div>
         </article>`;
       }).join("");
 

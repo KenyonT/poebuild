@@ -1163,5 +1163,1459 @@ window.POE2_BUILDS = [
         "text": "Cinco etapas interativas com gemas e checklist. Os links abrem o planner da GGG com os nós da campanha e dos mapas já alocados."
       }
     ]
+  },
+  {
+    "id": "ice-shot-deadeye-fubgun-1-0",
+    "name": "Ice Shot Deadeye — Fubgun",
+    "class": "ranger",
+    "ascendancy": "Deadeye",
+    "cardArt": "assets/img/ascendancies/deadeye.webp",
+    "mainSkill": "Ice Shot / Snipe",
+    "patch": "1.0",
+    "updated": "2026-12-16",
+    "tags": [
+      "League Starter",
+      "Arco",
+      "Frio"
+    ],
+    "playstyle": "À distância",
+    "budget": "baixo na campanha",
+    "summary": "Comece com Lightning Arrow, troque para Ice Shot no nível 14 e use Snipe contra chefes congelados. Inclui três variantes de mapas.",
+    "overview": "Use Ice Shot para limpar grupos e congelar alvos. Contra inimigos resistentes, prepare Freezing Mark e use Barrage para repetir um Snipe no timing perfeito. Nos mapas, a rota progride de Vida e Evasão para a opção híbrida com Energy Shield.",
+    "pros": [
+      "Congelamento ajuda a controlar grupos e prepara o dano de Snipe.",
+      "Progressão clara dos arcos e dos suportes, da campanha aos mapas.",
+      "A versão híbrida acrescenta Energy Shield sem exigir uma transição para crítico."
+    ],
+    "cons": [
+      "Ice Shot só fica disponível no nível 14.",
+      "Snipe depende do congelamento e da janela de disparo.",
+      "Faça a troca híbrida quando tiver equipamento adequado."
+    ],
+    "leveling": [
+      {
+        "range": "1–14",
+        "key": "1-14",
+        "title": "Níveis 1–14 · Ato 1",
+        "text": "Comece com a dupla elétrica. Ice Shot libera no 14, com uma gema de tier 5.",
+        "tasks": [
+          "Pegue Lightning Arrow e Lightning Rod na abertura.",
+          "Pegue Frost Bomb no baú perto do waypoint em Clearfell. Faça Devourer se quiser o suporte cedo para Innervate.",
+          "Derrote Beira e Areagne. Reserve Elemental Armament I para aumentar o dano.",
+          "Troque para Shortbow no 5 e Warden Bow no 11 se o DPS melhorar. Atualize os frascos no 10."
+        ],
+        "clear": [
+          "Lightning Arrow",
+          "Lightning Rod nos resistentes"
+        ],
+        "boss": [
+          "Frost Bomb",
+          "3–4 Lightning Rods",
+          "Lightning Arrow"
+        ],
+        "timing": "Se só tiver uma Elemental Armament I, passe-a para Lightning Rod no chefe. A troca para Ice Shot é no 14, assim que tiver as gemas.",
+        "changes": "Prioridade de suportes: Innervate, Elemental Armament I, Concentrated Area e uma segunda Elemental Armament I.",
+        "skills": [
+          {
+            "name": "Lightning Arrow",
+            "gems": [
+              "Innervate",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Lightning Rod",
+            "gems": [
+              "Concentrated Area",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "gems": []
+          },
+          {
+            "name": "Herald of Thunder",
+            "gems": [
+              "Concentrated Area"
+            ]
+          },
+          {
+            "name": "Electrocuting Arrow",
+            "gems": []
+          }
+        ]
+      },
+      {
+        "range": "15–21",
+        "key": "15-21",
+        "title": "Níveis 15–21 · Primeira configuração de frio",
+        "text": "Faça a transição para Ice Shot, Barrage e Snipe. Você pode começar no nível 14.",
+        "tasks": [
+          "Corte Ice Shot e Barrage com gemas de tier 5.",
+          "Equipe Snipe e Freezing Salvo. Ative Herald of Ice quando tiver 30 Spirit.",
+          "No 16, compare um Recurve Bow, faça dois encaixes e atualize os frascos."
+        ],
+        "clear": [
+          "Ice Shot",
+          "Herald of Ice"
+        ],
+        "boss": [
+          "Frost Bomb",
+          "Ice Shot / Freezing Salvo até congelar",
+          "Barrage",
+          "Snipe perfeito"
+        ],
+        "timing": "Segure Snipe e solte quando a personagem brilhar. Confirme que o chefe está congelado.",
+        "changes": "Priorize um encaixe extra de suporte para Snipe.",
+        "skills": [
+          {
+            "name": "Ice Shot",
+            "gems": [
+              "Ice Bite I",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Snipe",
+            "gems": [
+              "Concentrated Area",
+              "Elemental Armament I",
+              "Window of Opportunity I"
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "gems": []
+          },
+          {
+            "name": "Herald of Ice",
+            "gems": [
+              "Magnified Area I",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Barrage",
+            "gems": []
+          },
+          {
+            "name": "Freezing Salvo",
+            "gems": [
+              "Concentrated Area",
+              "Freeze"
+            ]
+          }
+        ]
+      },
+      {
+        "range": "22–30",
+        "key": "22-30",
+        "title": "Níveis 22–30 · Freezing Mark",
+        "text": "A marca acelera o congelamento e aumenta o dano de frio após ativar.",
+        "tasks": [
+          "Corte Freezing Mark no 22. Confira 24 Dex e 24 Int.",
+          "Atualize frascos no 23 e no 30. Pegue Combat Frenzy a partir do 26 se tiver gemas e Spirit.",
+          "Preserve o nível de Snipe. Deixe Frost Bomb de lado quando não conseguir mais aplicar Exposição."
+        ],
+        "clear": [
+          "Ice Shot",
+          "Freezing Mark em raros"
+        ],
+        "boss": [
+          "Freezing Mark",
+          "Ice Shot / Freezing Salvo",
+          "Barrage",
+          "Snipe perfeito"
+        ],
+        "timing": "Espere o congelamento antes de preparar Barrage. Troque para a barra do próximo estágio assim que desbloquear Ice-Tipped Arrows.",
+        "changes": "Prolonged Duration I entra na marca. Snipe recebe Elemental Armament II.",
+        "skills": [
+          {
+            "name": "Ice Shot",
+            "gems": [
+              "Ice Bite I",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Snipe",
+            "gems": [
+              "Concentrated Area",
+              "Window of Opportunity I",
+              "Elemental Armament II"
+            ]
+          },
+          {
+            "name": "Freezing Mark",
+            "gems": [
+              "Prolonged Duration I"
+            ]
+          },
+          {
+            "name": "Herald of Ice",
+            "gems": [
+              "Concentrated Area",
+              "Elemental Armament I"
+            ]
+          },
+          {
+            "name": "Barrage",
+            "gems": [
+              "Cooldown Recovery I"
+            ]
+          },
+          {
+            "name": "Freezing Salvo",
+            "gems": [
+              "Freeze",
+              "Concentrated Area"
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "gems": []
+          }
+        ]
+      },
+      {
+        "range": "31–41",
+        "key": "31-41",
+        "title": "Níveis 31–41 · Ice-Tipped Arrows e Weapon Sets",
+        "text": "Use Ice-Tipped Arrows no 31 e deixe Freezing Mark no Set 2.",
+        "tasks": [
+          "Corte Ice-Tipped Arrows no 31. Requer 57 Dex.",
+          "Atribua Freezing Mark ao Set 2 e mantenha ataques de dano no Set 1.",
+          "No 33, compare Dualstring Bow e Cultist Bow. Atualize os frascos no 40.",
+          "Corte Tornado Shot no 41. Requer 74 Dex."
+        ],
+        "clear": [
+          "Ice Shot",
+          "Ice-Tipped Arrows em raros"
+        ],
+        "boss": [
+          "Ice-Tipped Arrows",
+          "Freezing Mark",
+          "Ice Shot até congelar",
+          "Barrage",
+          "Snipe perfeito"
+        ],
+        "timing": "Herald of Ice e Combat Frenzy somam 60 Spirit. Posicione Tornado Shot antes de preparar o chefe quando estiver disponível.",
+        "changes": "Combat Frenzy usa Lunar Bombardment. Ice Shot recebe Rapid Attacks II.",
+        "skills": [
+          {
+            "name": "Ice Shot",
+            "gems": [
+              "Rapid Attacks II",
+              "Elemental Armament II",
+              "Ice Bite I"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Snipe",
+            "gems": [
+              "Concentrated Area",
+              "Window of Opportunity I",
+              "Elemental Armament II"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Freezing Mark",
+            "gems": [
+              "Prolonged Duration I",
+              "Eternal Mark"
+            ],
+            "purpose": "Set 2"
+          },
+          {
+            "name": "Herald of Ice",
+            "gems": [
+              "Magnified Area I",
+              "Elemental Armament II",
+              "Elemental Focus"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Barrage",
+            "gems": [
+              "Cooldown Recovery I"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Ice-Tipped Arrows",
+            "gems": [
+              "Magnified Area I",
+              "Elemental Armament II"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Freezing Salvo",
+            "gems": [
+              "Freeze",
+              "Concentrated Area"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Combat Frenzy",
+            "gems": [
+              "Lunar Bombardment"
+            ],
+            "purpose": "30 Spirit"
+          }
+        ]
+      },
+      {
+        "range": "42–59",
+        "key": "42-59",
+        "title": "Níveis 42–59 · Caminho para o fim da campanha",
+        "text": "Complete os suportes aos poucos. No 46, procure um Artillery Bow com bom DPS.",
+        "tasks": [
+          "Use Fork em Ice Shot quando abrir o encaixe.",
+          "Priorize Charged Mark entre os suportes de tier 5.",
+          "Coloque Greater Jeweller’s Orb primeiro em Snipe, depois em Ice Shot.",
+          "Atualize os frascos no 50. Adicione Wind Dancer se tiver 90 Spirit totais."
+        ],
+        "clear": [
+          "Ice Shot + Fork",
+          "Ice-Tipped Arrows em grupos resistentes"
+        ],
+        "boss": [
+          "Tornado Shot",
+          "Ice-Tipped Arrows",
+          "Freezing Mark",
+          "Ice Shot até congelar",
+          "Barrage",
+          "Snipe perfeito"
+        ],
+        "timing": "Renove o tornado antes da janela de dano, se ele acabar. Se errar Snipe com frequência, teste Hourglass ou Elemental Focus no lugar de Window of Opportunity, sem repetir suportes.",
+        "changes": "Qualidade primeiro em Freezing Mark, depois Herald of Ice e Snipe.",
+        "skills": [
+          {
+            "name": "Ice Shot",
+            "gems": [
+              "Rapid Attacks II",
+              "Elemental Armament II",
+              "Ice Bite II",
+              "Fork"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Snipe",
+            "gems": [
+              "Concentrated Area",
+              "Window of Opportunity I",
+              "Elemental Armament II",
+              "Elemental Focus"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Freezing Mark",
+            "gems": [
+              "Charged Mark",
+              "Prolonged Duration II",
+              "Eternal Mark"
+            ],
+            "purpose": "Set 2"
+          },
+          {
+            "name": "Herald of Ice",
+            "gems": [
+              "Magnified Area I",
+              "Elemental Armament II",
+              "Elemental Focus"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Barrage",
+            "gems": [
+              "Cooldown Recovery I",
+              "Rapid Casting II"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Ice-Tipped Arrows",
+            "gems": [
+              "Short Fuse I",
+              "Elemental Armament II",
+              "Magnified Area I"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Combat Frenzy",
+            "gems": [
+              "Charge Profusion I",
+              "Lunar Bombardment"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Wind Dancer",
+            "gems": [
+              "Knockback"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Tornado Shot",
+            "gems": [
+              "Prolonged Duration II",
+              "Overabundance II",
+              "Rapid Attacks II"
+            ],
+            "purpose": "Set 1"
+          }
+        ]
+      },
+      {
+        "range": "60+",
+        "key": "60+",
+        "title": "Níveis 60+ · Entrada no Atlas",
+        "text": "Finalize os Atos 5 e 6, então abra o primeiro mapa com a variante Early.",
+        "tasks": [
+          "Atualize os frascos no 60 e confira os livros de pontos e as recompensas permanentes.",
+          "Confira vida, Spirit e resistências antes de abrir a primeira Waystone.",
+          "Derrote The Beast em Nexus of Nightmare. Fale com Doryani em The Ziggurat Refuge para abrir o Atlas."
+        ],
+        "clear": [
+          "Ice Shot + Fork",
+          "Ice-Tipped Arrows quando necessário"
+        ],
+        "boss": [
+          "Tornado Shot",
+          "Ice-Tipped Arrows",
+          "Freezing Mark",
+          "Ice Shot até congelar",
+          "Barrage",
+          "Snipe perfeito"
+        ],
+        "timing": "Use a variante Early assim que abrir os mapas e preencha a árvore conforme o orçamento disponível.",
+        "changes": "Continue com os links da campanha até ter os suportes e encaixes da variante Early.",
+        "skills": [
+          {
+            "name": "Ice Shot",
+            "gems": [
+              "Rapid Attacks II",
+              "Elemental Armament II",
+              "Ice Bite II",
+              "Fork"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Snipe",
+            "gems": [
+              "Concentrated Area",
+              "Window of Opportunity I",
+              "Elemental Armament II",
+              "Elemental Focus"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Freezing Mark",
+            "gems": [
+              "Charged Mark",
+              "Prolonged Duration II",
+              "Eternal Mark"
+            ],
+            "purpose": "Set 2"
+          },
+          {
+            "name": "Herald of Ice",
+            "gems": [
+              "Magnified Area I",
+              "Elemental Armament II",
+              "Elemental Focus"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Barrage",
+            "gems": [
+              "Cooldown Recovery I",
+              "Rapid Casting II"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Ice-Tipped Arrows",
+            "gems": [
+              "Short Fuse I",
+              "Elemental Armament II",
+              "Magnified Area I"
+            ],
+            "purpose": "Set 1"
+          },
+          {
+            "name": "Combat Frenzy",
+            "gems": [
+              "Charge Profusion I",
+              "Lunar Bombardment"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Wind Dancer",
+            "gems": [
+              "Knockback"
+            ],
+            "purpose": "30 Spirit"
+          },
+          {
+            "name": "Tornado Shot",
+            "gems": [
+              "Prolonged Duration II",
+              "Overabundance II",
+              "Rapid Attacks II"
+            ],
+            "purpose": "Set 1"
+          }
+        ]
+      }
+    ],
+    "levelingFacts": {
+      "Lightning Arrow": [
+        "Limpeza",
+        "Nível 1",
+        "Dispare na direção do grupo. Em alvo resistente, faça os raios encadearem nos Lightning Rods."
+      ],
+      "Lightning Rod": [
+        "Dano em chefe",
+        "Nível 1",
+        "Plante três ou quatro perto do alvo antes de disparar Lightning Arrow."
+      ],
+      "Frost Bomb": [
+        "Exposição elemental",
+        "Clearfell",
+        "Use antes do combo enquanto a gema ainda for capaz de afetar o nível do alvo."
+      ],
+      "Herald of Thunder": [
+        "Limpeza suplementar",
+        "30 Spirit",
+        "Ative quando tiver reserva disponível na fase elétrica."
+      ],
+      "Electrocuting Arrow": [
+        "Controle",
+        "Opcional no Ato 1",
+        "Use quando precisar de controle extra."
+      ],
+      "Ice Shot": [
+        "Limpeza e congelamento",
+        "Nível 14 · gema tier 5",
+        "É o disparo principal. Contra chefe, use para encher a barra de congelamento."
+      ],
+      "Snipe": [
+        "Explosão no chefe",
+        "Nível 6 · combo a partir do 14",
+        "Solte quando a personagem brilhar, com o alvo congelado e Barrage preparado."
+      ],
+      "Barrage": [
+        "Repete o disparo",
+        "A partir do 14",
+        "Ative antes de Snipe. Deixe a habilidade repetir o disparo com o mesmo timing."
+      ],
+      "Freezing Salvo": [
+        "Acelera congelamento",
+        "Nível 6",
+        "Use se Ice Shot demorar a completar a barra."
+      ],
+      "Freezing Mark": [
+        "Prepara o congelamento",
+        "Nível 22 · Set 2 a partir do 31",
+        "Marque antes de atacar. Ativar a marca também concede frio extra."
+      ],
+      "Herald of Ice": [
+        "Limpa grupos ao estilhaçar",
+        "30 Spirit",
+        "Ative quando houver reserva. Os inimigos congelados espalham o dano ao estilhaçar."
+      ],
+      "Ice-Tipped Arrows": [
+        "Reforça ataques de frio",
+        "Nível 31 · Set 1",
+        "Use antes de atacar grupos grandes ou de iniciar a rotação de chefe."
+      ],
+      "Combat Frenzy": [
+        "Gera Frenzy Charge",
+        "30 Spirit",
+        "Congele para gerar cargas que ajudam Barrage."
+      ],
+      "Tornado Shot": [
+        "Prepara o chefe",
+        "Nível 41 · Set 1",
+        "Posicione o tornado antes do combo e confirme que ele segue ativo antes de soltar Snipe."
+      ],
+      "Wind Dancer": [
+        "Evasão e controle",
+        "30 Spirit",
+        "Use quando houver Spirit livre após as reservas prioritárias."
+      ]
+    },
+    "gear": [
+      {
+        "slot": "Arco",
+        "item": "Shortbow → Warden → Recurve → Dualstring/Cultist → Artillery",
+        "notes": "Compare DPS. Procure % físico alto → dano adicionado → velocidade de ataque → níveis de projéteis. Físico adicionado ganha valor com % físico alto."
+      },
+      {
+        "slot": "Aljava",
+        "item": "Raro de campanha",
+        "notes": "Dano adicionado, dano com arco, velocidade de ataque e +níveis de projéteis. A diferença de DPS no painel ajuda a decidir na campanha."
+      },
+      {
+        "slot": "Botas",
+        "item": "Raro de campanha",
+        "notes": "Velocidade de movimento em primeiro lugar, depois Vida e resistências. Veja o vendedor ao passar pela cidade."
+      },
+      {
+        "slot": "Luvas e anéis",
+        "item": "Raro de campanha",
+        "notes": "Dano adicionado aos ataques cedo. Nas luvas, procure velocidade de ataque, se disponível. Depois Vida e resistências."
+      },
+      {
+        "slot": "Elmo, peitoral e cinto",
+        "item": "Raro de campanha",
+        "notes": "Vida e resistências cedo. Cinto é um bom lugar para Força. Entre 30–40, tente peitoral com Evasão alta."
+      },
+      {
+        "slot": "Amuleto",
+        "item": "Raro de campanha",
+        "notes": "Atributos, Vida e resistências. Spirit é útil se aparecer."
+      },
+      {
+        "slot": "Frascos",
+        "item": "Raro de campanha",
+        "notes": "Vida com uma parte da recuperação instantânea. Mana com recuperação aumentada ou geração de cargas para chefes longos."
+      },
+      {
+        "slot": "Runas",
+        "item": "Raro de campanha",
+        "notes": "Iron Rune ou dano elemental no arco. Vida ou resistências nas peças defensivas que devem durar."
+      }
+    ],
+    "questRewards": [
+      "Ato 1 · Clearfell · Beira — +10% resistência a frio",
+      "Ato 1 · Hunting Grounds · The Crowbell — +2 pontos",
+      "Ato 1 · Freythorn · The King in the Mists — +30 Spirit",
+      "Ato 1 · Ogham Farmlands · Una’s Lute, entregue a Una — +2 pontos",
+      "Ato 1 · Ogham Manor · Candlemass — +20 Vida máxima",
+      "Ato 2 · Keth · Kabala — +2 pontos",
+      "Ato 2 · Deshar · Final Letter — +2 pontos",
+      "Ato 2 · The Spires of Deshar · Sisters of Garukhan — +10% resistência a raio",
+      "Ato 2 · Valley of the Titans · Ancient Vows, altar das relíquias — +1 slot de charm em ambas as opções. Escolha 30% de aumento nas cargas de charm recebidas ou 30% de aumento na duração do efeito dos charms.",
+      "Ato 3 · Jungle Ruins · Mighty Silverfist — +2 pontos",
+      "Ato 3 · Aggorat · Blood Sacrifice — +2 pontos",
+      "Ato 3 · The Azak Bog · Ignagduk — +30 Spirit",
+      "Ato 3 · Jiquani’s Machinarium · Blackjaw — +10% resistência a fogo",
+      "Ato 3 · Venom Crypts · Venom Draught, entregue a Servi — Escolha 25% de aumento no limiar de atordoamento, 30% de aumento no limiar de afecções elementais ou 25% de aumento na regeneração de mana. A lista de recompensas da Ice Shot Deadeye indica o limiar de atordoamento.",
+      "Ato 3 · The Molten Vault — Reforging Bench",
+      "Ato 4 · Journey’s End · Omniphobia — +2 pontos",
+      "Ato 4 · Trial of the Ancestors · Yama the White — +2 pontos",
+      "Ato 4 · Eye of Hinekora · Navali’s Rest — 5% de Mana máxima aumentada",
+      "Ato 4 · Whakapanu Island · Great White One, Shark Fin entregue a Kaimana — Kaom’s Lesson: 30% de aumento global de Armadura, Evasão e ES. Rakiata’s Lesson: 15% da Armadura também se aplica ao dano elemental recebido, +Deflection Rating igual a 12% da Evasão e início da recarga de ES 12% mais rápido.",
+      "Ato 4 · Halls of the Dead · Tawhoa — Escolha +5 Destreza ou +5% resistência a raio.",
+      "Ato 4 · Halls of the Dead · Tasalio — Escolha +5 Inteligência ou +5% resistência a frio.",
+      "Ato 4 · Halls of the Dead · Ngamahu — Escolha +5 Força ou +5% resistência a fogo.",
+      "Ato 4 · Abandoned Prison · Goddess of Justice — Escolha 30% de aumento na recuperação de Vida por frascos ou 30% de aumento na recuperação de Mana por frascos.",
+      "Ato 5 · The Grand Arena · Thrax, depois Veronica para The Hideaway — +2 pontos",
+      "Ato 5 · Den of Pleasure · Armando, the Showman — +2 pontos",
+      "Ato 5 · Blighted Crypt · Blighted Revulsion e Gemcrust Skull — +40 Spirit",
+      "Ato 5 · The Cisterns · Waterwheel e Mysterious Vial — 5% de Vida máxima aumentada",
+      "Ato 6 · Oriana — +2 pontos",
+      "Pós-campanha · Doryani no Ziggurat — +2 pontos"
+    ],
+    "ascendancyOrder": [
+      "2 pontos · Projectile Proximity Specialisation. Selecione Point Blank.",
+      "4 pontos · Endless Munitions.",
+      "6 pontos · Gathering Winds.",
+      "8 pontos · Mirage Deadeye."
+    ],
+    "skills": [
+      {
+        "name": "Ice Shot",
+        "gems": [
+          "Elemental Armament II",
+          "Ice Bite II",
+          "Rapid Attacks II",
+          "Fork"
+        ],
+        "purpose": "Set 1"
+      },
+      {
+        "name": "Snipe",
+        "gems": [
+          "Elemental Armament II",
+          "Concentrated Area",
+          "Elemental Focus",
+          "Window of Opportunity II",
+          "Close Combat II"
+        ],
+        "purpose": "Set 1"
+      },
+      {
+        "name": "Tornado Shot",
+        "gems": [
+          "Prolonged Duration II",
+          "Overabundance II",
+          "Durability"
+        ],
+        "purpose": "Set 1"
+      },
+      {
+        "name": "Ice-Tipped Arrows",
+        "gems": [
+          "Magnified Area II",
+          "Elemental Armament II",
+          "Short Fuse I",
+          "Longshot II"
+        ],
+        "purpose": "Set 1"
+      },
+      {
+        "name": "Freezing Mark",
+        "gems": [
+          "Mark of Siphoning II",
+          "Charged Mark",
+          "Eternal Mark",
+          "Prolonged Duration II"
+        ],
+        "purpose": "Set 2"
+      },
+      {
+        "name": "Barrage",
+        "gems": [
+          "Cooldown Recovery II",
+          "Perpetual Charge",
+          "Rapid Casting II"
+        ],
+        "purpose": "Set 1"
+      },
+      {
+        "name": "Herald of Ice",
+        "gems": [
+          "Magnified Area II",
+          "Elemental Armament II",
+          "Longshot II",
+          "Cold Attunement"
+        ],
+        "purpose": "30 Spirit"
+      },
+      {
+        "name": "Combat Frenzy",
+        "gems": [
+          "Charge Profusion II",
+          "Lunar Bombardment"
+        ],
+        "purpose": "30 Spirit"
+      },
+      {
+        "name": "Projected Mirage",
+        "gems": [
+          "Ice Shot",
+          "Elemental Armament II",
+          "Deliberation",
+          "Rapid Attacks II"
+        ],
+        "purpose": "60 Spirit"
+      },
+      {
+        "name": "Mirage Deadeye",
+        "gems": [
+          "Ice Shot",
+          "Elemental Armament II",
+          "Deliberation",
+          "Rapid Attacks II"
+        ],
+        "purpose": "Ascendência"
+      }
+    ],
+    "plannerExportUrl": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye-leveling-guide",
+    "plannerEndgameExportUrl": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
+    "endgameGuide": {
+      "intro": "Depois de liberar o Atlas, comece com Early. Migre para Midgame conforme evoluir o equipamento e complete a versão Hybrid quando puder sustentar Energy Shield e Ghost Dance.",
+      "transition": [
+        "Busque 75% de resistência a fogo, frio e raio. O guia trabalha com cerca de 30–50% de resistência a caos durante a progressão.",
+        "Monte um arco de bom DPS e separe os encaixes na ordem Snipe → Ice Shot → Herald of Ice. Complete Freezing Mark conforme conseguir.",
+        "Use Set 2 para Freezing Mark e Set 1 para as habilidades de dano. Confira seu total de Spirit antes de habilitar todas as reservas."
+      ],
+      "rotations": [
+        {
+          "title": "Mapas",
+          "steps": [
+            "Ice Shot",
+            "Ice-Tipped Arrows para grupos resistentes",
+            "Freezing Mark em raros"
+          ],
+          "detail": "Ice Shot é a habilidade de limpeza. Em grupos congelados, Herald of Ice espalha as explosões."
+        },
+        {
+          "title": "Chefes",
+          "steps": [
+            "Tornado Shot",
+            "Ice-Tipped Arrows",
+            "Freezing Mark",
+            "Ice Shot até congelar",
+            "Barrage",
+            "Snipe perfeito"
+          ],
+          "detail": "Use Barrage depois de congelar. Solte Snipe quando a personagem brilhar e confirme que o tornado ainda está ativo."
+        }
+      ],
+      "alert": {
+        "title": "Mana e Spirit",
+        "text": "Uma joia com 2% de mana ao matar ajuda na limpeza. Se faltar Spirit no Early, use Wind Dancer com Knockback no lugar de Mirage Archer enquanto melhora o equipamento."
+      },
+      "gear": [
+        {
+          "slot": "Resistências",
+          "item": "Prioridade por espaço",
+          "notes": "75% fogo, frio e raio. O autor mira 30–50% caos na progressão."
+        },
+        {
+          "slot": "Arco",
+          "item": "Obliterator Bow ou Warmonger Bow",
+          "notes": "Melhor DPS físico/elemental no orçamento. Greater Iron Rune é a indicação do guia."
+        },
+        {
+          "slot": "Aljava",
+          "item": "Aljava rara",
+          "notes": "Busque 3–4 afixos bons entre dano adicionado, dano com arco, velocidade de ataque, nível de projéteis e velocidade de projétil. Com velocidade de projétil, considere Feathered Fletching."
+        },
+        {
+          "slot": "Luvas e anéis",
+          "item": "Prioridade por espaço",
+          "notes": "Dano adicionado aos ataques, preferencialmente frio ou físico. Use anéis para Inteligência e resistências quando precisar."
+        },
+        {
+          "slot": "Amuleto",
+          "item": "Prioridade por espaço",
+          "notes": "Níveis de habilidades de projéteis, Spirit, atributos e resistências. Honed Blade para unção de dano. O autor mira 30+ Spirit no amuleto para o setup completo. Some a reserva real do personagem ao testar as gemas."
+        },
+        {
+          "slot": "Elmo",
+          "item": "Vida/Evasão → Energy Shield",
+          "notes": "Vida/Evasão/resistências no Early. No híbrido, elmo de ES alto para Subterfuge Mask."
+        },
+        {
+          "slot": "Peitoral",
+          "item": "Prioridade por espaço",
+          "notes": "Evasão alta para aproveitar Beastial Skin e, na variante híbrida, Ghost Dance."
+        },
+        {
+          "slot": "Botas",
+          "item": "Prioridade por espaço",
+          "notes": "Velocidade de movimento, Vida e resistências. No híbrido, procure Evasão/ES."
+        },
+        {
+          "slot": "Cinto",
+          "item": "Prioridade por espaço",
+          "notes": "Vida, Força e resistências. Headhunter é upgrade posterior."
+        },
+        {
+          "slot": "Joias",
+          "item": "Prioridade por espaço",
+          "notes": "Uma com 2% de mana ao matar. Nas demais, dano elemental/ataque/projéteis, velocidade e bônus da aljava. Heart of the Well e Against the Darkness com dois mods de *gain as extra* são alvos avançados."
+        }
+      ],
+      "gearIntro": "Priorize resistências, DPS do arco e Spirit no amuleto. Greater Iron Rune é a indicação para o arco.",
+      "treeNotes": "A árvore interativa tem três referências de mapas. Escolha a variante na aba de gemas ou no seletor da árvore. Use o orçamento real do personagem antes de preencher os pontos restantes.",
+      "variants": [
+        {
+          "label": "Early",
+          "description": "Primeiros mapas · referência de nível 75. Vida e Evasão. Herald of Ice + Combat Frenzy + Mirage Archer somam 120 Spirit.",
+          "treeIndex": 6,
+          "skills": [
+            {
+              "name": "Ice Shot",
+              "gems": [
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Rapid Attacks II",
+                "Fork"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Snipe",
+              "gems": [
+                "Elemental Armament II",
+                "Concentrated Area",
+                "Elemental Focus",
+                "Window of Opportunity II",
+                "Close Combat II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Tornado Shot",
+              "gems": [
+                "Prolonged Duration II",
+                "Overabundance II",
+                "Durability"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Ice-Tipped Arrows",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Short Fuse I",
+                "Longshot II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Freezing Mark",
+              "gems": [
+                "Mark of Siphoning II",
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II"
+              ],
+              "purpose": "Set 2"
+            },
+            {
+              "name": "Barrage",
+              "gems": [
+                "Cooldown Recovery II",
+                "Perpetual Charge",
+                "Rapid Casting II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Herald of Ice",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Longshot II",
+                "Cold Attunement"
+              ],
+              "purpose": "30 Spirit"
+            },
+            {
+              "name": "Combat Frenzy",
+              "gems": [
+                "Charge Profusion II",
+                "Lunar Bombardment"
+              ],
+              "purpose": "30 Spirit"
+            },
+            {
+              "name": "Projected Mirage",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Deliberation",
+                "Rapid Attacks II"
+              ],
+              "purpose": "60 Spirit"
+            },
+            {
+              "name": "Mirage Deadeye",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Deliberation",
+                "Rapid Attacks II"
+              ],
+              "purpose": "Ascendência"
+            }
+          ]
+        },
+        {
+          "label": "Non-crit Midgame",
+          "description": "Referência de nível 90. Complete Cold Attunement em Ice Shot e Elemental Focus em Herald of Ice. Contra chefes pinnacle, pode trocar Fork por Freeze.",
+          "treeIndex": 7,
+          "skills": [
+            {
+              "name": "Ice Shot",
+              "gems": [
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Rapid Attacks II",
+                "Fork",
+                "Cold Attunement"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Snipe",
+              "gems": [
+                "Elemental Armament II",
+                "Concentrated Area",
+                "Elemental Focus",
+                "Window of Opportunity II",
+                "Close Combat II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Tornado Shot",
+              "gems": [
+                "Prolonged Duration II",
+                "Overabundance II",
+                "Durability"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Ice-Tipped Arrows",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Short Fuse I",
+                "Longshot II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Freezing Mark",
+              "gems": [
+                "Mark of Siphoning II",
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II"
+              ],
+              "purpose": "Set 2"
+            },
+            {
+              "name": "Barrage",
+              "gems": [
+                "Cooldown Recovery II",
+                "Perpetual Charge",
+                "Rapid Casting II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Herald of Ice",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Longshot II",
+                "Cold Attunement",
+                "Elemental Focus"
+              ],
+              "purpose": "30 Spirit"
+            },
+            {
+              "name": "Combat Frenzy",
+              "gems": [
+                "Charge Profusion II",
+                "Lunar Bombardment"
+              ],
+              "purpose": "30 Spirit"
+            },
+            {
+              "name": "Projected Mirage",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Deliberation",
+                "Rapid Attacks II"
+              ],
+              "purpose": "60 Spirit"
+            },
+            {
+              "name": "Mirage Deadeye",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Rapid Attacks II",
+                "Deliberation",
+                "Cooldown Recovery II"
+              ],
+              "purpose": "Ascendência"
+            }
+          ]
+        },
+        {
+          "label": "Non-crit Hybrid Swap",
+          "description": "Referência de nível 95. Use Ghost Dance com 20% de qualidade no lugar de Combat Frenzy. Reserve 120 Spirit para Herald of Ice, Ghost Dance e Mirage Archer.",
+          "treeIndex": 8,
+          "skills": [
+            {
+              "name": "Ice Shot",
+              "gems": [
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Rapid Attacks II",
+                "Fork",
+                "Cold Attunement"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Snipe",
+              "gems": [
+                "Elemental Armament II",
+                "Concentrated Area",
+                "Elemental Focus",
+                "Window of Opportunity II",
+                "Close Combat II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Tornado Shot",
+              "gems": [
+                "Prolonged Duration II",
+                "Overabundance II",
+                "Durability"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Ice-Tipped Arrows",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Short Fuse I",
+                "Longshot II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Freezing Mark",
+              "gems": [
+                "Mark of Siphoning II",
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II"
+              ],
+              "purpose": "Set 2"
+            },
+            {
+              "name": "Barrage",
+              "gems": [
+                "Cooldown Recovery II",
+                "Perpetual Charge",
+                "Rapid Casting II"
+              ],
+              "purpose": "Set 1"
+            },
+            {
+              "name": "Herald of Ice",
+              "gems": [
+                "Magnified Area II",
+                "Elemental Armament II",
+                "Longshot II",
+                "Cold Attunement",
+                "Elemental Focus"
+              ],
+              "purpose": "30 Spirit"
+            },
+            {
+              "name": "Ghost Dance",
+              "gems": [
+                "Cooldown Recovery II"
+              ],
+              "purpose": "30 Spirit · qualidade 20%"
+            },
+            {
+              "name": "Projected Mirage",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Deliberation",
+                "Rapid Attacks II",
+                "Cooldown Recovery II"
+              ],
+              "purpose": "60 Spirit"
+            },
+            {
+              "name": "Mirage Deadeye",
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament II",
+                "Rapid Attacks II",
+                "Deliberation",
+                "Cooldown Recovery II"
+              ],
+              "purpose": "Ascendência"
+            }
+          ],
+          "equipment": {
+            "shared": {
+              "thawing": "nascent",
+              "axe": "fall",
+              "mana": "lavianga"
+            },
+            "sets": [
+              {
+                "label": "Set 1",
+                "role": "Limpeza de mapas",
+                "weapons": {
+                  "main": "bow",
+                  "off": "quiver"
+                }
+              },
+              {
+                "label": "Set 2",
+                "role": "Configuração para alvo único",
+                "weapons": {
+                  "main": "bowBoss",
+                  "off": "quiver"
+                }
+              }
+            ],
+            "items": {
+              "bow": {
+                "name": "Arco raro",
+                "kind": "Obliterator Bow ou Warmonger Bow",
+                "art": "Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.webp",
+                "gearSlot": "Arco",
+                "sockets": [
+                  "seske",
+                  "iron"
+                ]
+              },
+              "bowBoss": {
+                "name": "Arco raro",
+                "kind": "Obliterator Bow ou Warmonger Bow",
+                "art": "Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.webp",
+                "gearSlot": "Arco",
+                "sockets": []
+              },
+              "helmet": {
+                "name": "Elmo de Energy Shield",
+                "kind": "Elmo raro",
+                "art": "Armours/Helmets/Basetypes/HelmetInt08.webp",
+                "gearSlot": "Elmo",
+                "sockets": [
+                  "iron"
+                ]
+              },
+              "boots": {
+                "name": "Botas de Evasão e Energy Shield",
+                "kind": "Botas raras",
+                "art": "Armours/Boots/Basetypes/BootsDexInt01.webp",
+                "gearSlot": "Botas"
+              },
+              "nascent": {
+                "name": "Nascent Hope",
+                "kind": "Charm único",
+                "art": "Charms/Uniques/ThawingUniqueCharm.webp",
+                "notes": "Pode iniciar a recarga de Energy Shield ao matar."
+              },
+              "fall": {
+                "name": "The Fall of the Axe",
+                "kind": "Charm único",
+                "art": "Charms/Uniques/SilverUniqueCharm.webp",
+                "notes": "Pode conceder Onslaught ao matar."
+              },
+              "lavianga": {
+                "name": "Lavianga’s Spirits",
+                "kind": "Frasco de mana único",
+                "art": "Flasks/Uniques/LaviangasSpirit.webp"
+              }
+            },
+            "sourceSection": "828234c8-0a6e-4b9f-95d5-eb734590a8ce"
+          }
+        }
+      ],
+      "crafting": [
+        [
+          "Arco físico sem crítico · ilvl 75",
+          "Comece com Obliterator Bow ou Warmonger Bow com % físico alto. Greater Essence of Abrasion para físico adicionado. Revele prefixo com Sinistral Necromancy e Jawbone procurando elemental adicionado, de preferência frio. Complete só se os prefixos justificarem."
+        ],
+        [
+          "Aljava · ilvl 75",
+          "Busque um prefixo de dano e um sufixo de nível, velocidade ou crítico. Perfect Regal pode encontrar o terceiro bom mod. Revele sufixo com Dextral Necromancy e Jawbone e termine com Exalted conforme o orçamento."
+        ],
+        [
+          "Amuleto · ilvl 80–82",
+          "Comece com +3 níveis de projéteis fraturado e procure Spirit T1/T2 com Chaos. Trabalhe sufixos com omens e essências. Use ilvl 82 se quiser acesso às resistências T1 citadas pelo guia."
+        ],
+        [
+          "Elmo híbrido · ilvl 78",
+          "Procure uma base de ES com escudo adicionado T1. Greater Essence of Enhancement e Sinistral Necromancy com Preserved Rib ajudam a completar os prefixos. Feche resistências ou atributos nos sufixos."
+        ]
+      ],
+      "equipment": {
+        "sets": [
+          {
+            "label": "Set 1",
+            "role": "Limpeza de mapas",
+            "weapons": {
+              "main": "bow",
+              "off": "quiver"
+            }
+          },
+          {
+            "label": "Set 2",
+            "role": "Configuração para alvo único",
+            "weapons": {
+              "main": "bow",
+              "off": "quiver"
+            }
+          }
+        ],
+        "shared": {
+          "helmet": "helmet",
+          "body": "body",
+          "gloves": "gloves",
+          "belt": "belt",
+          "boots": "boots",
+          "ring1": "ring",
+          "ring2": "ring",
+          "amulet": "amulet",
+          "life": "life",
+          "thawing": "thawing",
+          "axe": "silver",
+          "dousing": "dousing",
+          "mana": "mana"
+        },
+        "items": {
+          "bow": {
+            "name": "Arco raro",
+            "kind": "Obliterator Bow ou Warmonger Bow",
+            "art": "Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.webp",
+            "gearSlot": "Arco",
+            "sockets": [
+              "iron",
+              "iron"
+            ]
+          },
+          "quiver": {
+            "name": "Aljava rara",
+            "kind": "Aljava",
+            "art": "Quivers/Basetypes/QuiverVolant.webp",
+            "gearSlot": "Aljava"
+          },
+          "helmet": {
+            "name": "Elmo de Evasão",
+            "kind": "Elmo raro",
+            "art": "Armours/Helmets/Basetypes/HelmetDex04.webp",
+            "gearSlot": "Elmo"
+          },
+          "body": {
+            "name": "Peitoral de Evasão",
+            "kind": "Peitoral raro",
+            "art": "Armours/BodyArmours/Basetypes/BodyDex10.webp",
+            "gearSlot": "Peitoral",
+            "sockets": [
+              "iron",
+              "iron"
+            ]
+          },
+          "gloves": {
+            "name": "Luvas de Evasão",
+            "kind": "Luvas raras",
+            "art": "Armours/Gloves/Basetypes/GlovesDex04.webp",
+            "gearSlot": "Luvas e anéis"
+          },
+          "belt": {
+            "name": "Cinto raro",
+            "kind": "Cinto",
+            "art": "Belts/Basetypes/Belt01.webp",
+            "gearSlot": "Cinto"
+          },
+          "boots": {
+            "name": "Botas de Evasão",
+            "kind": "Botas raras",
+            "art": "Armours/Boots/Basetypes/BootsDex04.webp",
+            "gearSlot": "Botas"
+          },
+          "ring": {
+            "name": "Prismatic Ring",
+            "kind": "Anel raro",
+            "art": "Rings/Basetypes/PrismaticRing.webp",
+            "gearSlot": "Luvas e anéis",
+            "notes": "Use o implícito de resistências elementais para fechar o limite. Busque dano adicionado aos ataques, atributos e resistências faltantes."
+          },
+          "amulet": {
+            "name": "Stellar Amulet",
+            "kind": "Amuleto raro",
+            "art": "Amulets/Basetypes/StellarAmulet.webp",
+            "gearSlot": "Amuleto"
+          },
+          "life": {
+            "name": "Frasco de vida",
+            "kind": "Frasco",
+            "art": "Flasks/Basetypes/FlaskLife09.webp",
+            "notes": "Tenha uma fonte de recuperação de vida confiável para mapas e chefes."
+          },
+          "thawing": {
+            "name": "Thawing Charm",
+            "kind": "Charm",
+            "art": "Charms/Basetypes/ThawingCharm.webp",
+            "notes": "Protege de Freeze quando ativado."
+          },
+          "silver": {
+            "name": "Silver Charm",
+            "kind": "Charm",
+            "art": "Charms/Basetypes/SilverCharm.webp",
+            "notes": "Protege contra Slow quando ativado."
+          },
+          "dousing": {
+            "name": "Dousing Charm",
+            "kind": "Charm",
+            "art": "Charms/Basetypes/DousingCharm.webp",
+            "notes": "Protege de Ignite quando ativado."
+          },
+          "mana": {
+            "name": "Frasco de mana",
+            "kind": "Frasco",
+            "art": "Flasks/Basetypes/FlaskMana09.webp",
+            "notes": "Ajuda a sustentar Ice Shot enquanto você completa a recuperação de mana no equipamento."
+          }
+        },
+        "runes": {
+          "iron": {
+            "name": "Greater Iron Rune",
+            "kind": "Runa",
+            "requires": "Nível 30",
+            "stats": [],
+            "mods": [
+              "Armas marciais: 18% de aumento de dano físico.",
+              "Armadura: 18% de aumento de Armadura, Evasão e Energy Shield."
+            ]
+          },
+          "seske": {
+            "name": "Countess Seske’s Rune of Archery",
+            "kind": "Runa de arco",
+            "notes": "Ataques com arco disparam uma flecha adicional. Efeito Bonded no arco: 20% de aumento de velocidade de projétil."
+          }
+        },
+        "sourceSection": "4b46748c-2c9b-4cb5-b49e-7d4dddb609b6-equipment-0"
+      }
+    },
+    "sources": [
+      {
+        "label": "Fubgun · planner de leveling 1.0",
+        "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye-leveling-guide"
+      },
+      {
+        "label": "Fubgun · planner de endgame 1.0",
+        "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye"
+      },
+      {
+        "label": "Filtro de itens de campanha",
+        "url": "https://www.pathofexile.com/item-filter/orPBmkto"
+      },
+      {
+        "label": "Fubgun · guia em vídeo",
+        "url": "https://www.youtube.com/watch?v=OBQQ1RGUwNs"
+      }
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "text": "Publicação do leveling e das três configurações non-crit de endgame."
+      }
+    ]
   }
 ];

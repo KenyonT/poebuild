@@ -25,7 +25,7 @@
   const guide = build.endgameGuide;
   const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
   const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
-  const interactiveLeveling = build.id === "shadow-infiltrator-fubgun-1-0" && window.mountPoe2Leveling;
+  const interactiveLeveling = (build.levelingFacts || build.id === "shadow-infiltrator-fubgun-1-0") && window.mountPoe2Leveling;
 
   document.title = `${build.name} — Exile Builds`;
 
@@ -42,7 +42,7 @@
       <h4>${renderPoe2GemLabel(group.name)}</h4>
       ${group.purpose ? `<p class="gem-card-purpose">${escapeHtml(group.purpose)}</p>` : ""}
       ${group.gems?.length
-        ? `<ul class="gem-support-list">${group.gems.map((name) => `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>`
+        ? `<ul class="gem-support-list">${group.gems.map((name) => `<li>${renderPoe2GemLabel(name, name !== "Ice Shot")}</li>`).join("")}</ul>`
         : `<p class="muted">Sem suportes nesta etapa.</p>`}
     </article>`).join("")}</div>`;
 
@@ -93,13 +93,15 @@
             ${flow(steps)}
             <p>${escapeHtml(detail)}</p>
           </article>`).join("")}</div>
-        <aside class="callout"><strong>Living Lightning II</strong><p>${escapeHtml(g.lightning)}</p></aside>
+        ${g.alert || g.lightning ? `<aside class="callout"><strong>${escapeHtml(g.alert?.title ?? "Living Lightning II")}</strong><p>${escapeHtml(g.alert?.text ?? g.lightning)}</p></aside>` : ""}
       </div>
 
       <div class="block" id="equipamentos-endgame">
         <h3>Equipamentos de endgame</h3>
-        <p>Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.</p>
+        <p>${escapeHtml(g.gearIntro ?? "Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.")}</p>
+        ${g.variants ? `<div class="actions" role="group" aria-label="Variantes de endgame">${g.variants.map((variant, index) => `<button class="button" type="button" data-endgame-variant="${index}" aria-pressed="${index === 0}">${escapeHtml(variant.label)}</button>`).join("")}</div><div id="endgame-variant-gems" aria-live="polite"></div>` : ""}
         ${g.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
+        ${g.variants ? "" : `<p>${escapeHtml(g.gemCapacity)}</p>${gemGroups(build.skills)}`}
         <details class="disclosure" open>
           <summary>Prioridades de cada peça</summary>
           ${gearTable(g.gear)}
@@ -108,8 +110,7 @@
 
       <div class="block" id="habilidades">
         <h3>Gemas e suportes de endgame</h3>
-        <p>${escapeHtml(g.gemCapacity)}</p>
-        ${gemGroups(build.skills)}
+
       </div>
 
       <div class="block" id="arvore-endgame">
@@ -122,11 +123,12 @@
         </div>
       </div>
 
-      <div class="block">
+      ${g.crafting?.length ? `<div class="block"><h3>Crafting</h3>${g.crafting.map(([title, text]) => `<details class="disclosure"><summary>${escapeHtml(title)}</summary><p>${escapeHtml(text)}</p></details>`).join("")}</div>` : ""}
+      ${g.later ? `<div class="block">
         <h3>Depois de farmar: variante de arco</h3>
         <p>${escapeHtml(g.laterNotes)}</p>
         <div class="actions">${linkButton(g.later)}</div>
-      </div>`;
+      </div>` : ""}`;
   }
 
   // ---------- Seções ----------
@@ -185,7 +187,7 @@
       id: "recompensas",
       title: "Recompensas da campanha",
       short: "Recompensas",
-      html: () => rewardList(build.questRewards),
+      html: () => build.levelingFacts ? `<fieldset class="checklist" id="campaign-rewards"><legend>Recompensas permanentes</legend>${build.questRewards.map((reward, index) => `<label><input type="checkbox" data-reward="${index}"><span>${escapeHtml(reward)}</span></label>`).join("")}</fieldset>` : rewardList(build.questRewards),
     }] : []),
     ...(guide ? [{
       id: "endgame",
@@ -295,21 +297,59 @@
   const levelingRoot = document.getElementById("interactive-leveling");
   const treeRoot = document.getElementById("interactive-tree");
   const equipmentRoot = document.getElementById("endgame-equipment-panel");
-  if (equipmentRoot) {
-    window.mountPoe2Equipment?.(equipmentRoot, guide.equipment, guide.gear, build.plannerEndgameExportUrl);
-  }
+  const equipment = equipmentRoot && window.mountPoe2Equipment?.(
+    equipmentRoot, guide.equipment, guide.gear, build.plannerEndgameExportUrl,
+  );
   const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling, (index) => ({
     official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
     interactive: treeConfig?.viewerUrl,
-  }));
+  }), build.levelingFacts ? { stages: build.leveling, facts: build.levelingFacts, storageKey: `poebuild:${build.id}:checklist` } : undefined);
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
+
+  const endgameVariants = guide?.variants;
+  let currentEndgame = 0;
+  if (endgameVariants?.length) {
+    const controls = [...root.querySelectorAll("[data-endgame-variant]")];
+    const container = document.getElementById("endgame-variant-gems");
+    function selectEndgame(index) {
+      const variant = endgameVariants[index];
+      currentEndgame = index;
+      controls.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        button.classList.toggle("button--primary", i === index);
+      });
+      equipment?.selectVariant(variant.equipment, treeConfig?.stages[variant.treeIndex]?.mobalyticsUrl);
+      container.innerHTML = `<p>${escapeHtml(variant.description)}</p>${gemGroups(variant.skills)}`;
+    }
+    controls.forEach((button, index) => button.addEventListener("click", () => {
+      selectEndgame(index);
+      tree?.select(endgameVariants[index].treeIndex);
+    }));
+    treeRoot?.addEventListener("tree-stage-change", event => {
+      const index = endgameVariants.findIndex(v => v.treeIndex === event.detail);
+      if (index >= 0 && index !== currentEndgame) selectEndgame(index);
+    });
+    selectEndgame(0);
+  }
+
+  const rewards = document.getElementById("campaign-rewards");
+  if (rewards) {
+    const key = `poebuild:${build.id}:rewards`;
+    const checkboxes = [...rewards.querySelectorAll("input[data-reward]")];
+    let checked = [];
+    try { checked = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+    checkboxes.forEach((input, i) => { input.checked = Array.isArray(checked) && checked.includes(i); });
+    rewards.addEventListener("change", () => {
+      try { localStorage.setItem(key, JSON.stringify(checkboxes.flatMap((input, i) => input.checked ? [i] : []))); } catch {}
+    });
+  }
 
   if (leveling && tree) {
     levelingRoot.addEventListener("leveling-stage-change", (event) => tree.select(event.detail));
     treeRoot.addEventListener("tree-stage-change", (event) => leveling.select(event.detail));
   }
   document.getElementById("endgame-tree-link")?.addEventListener("click", () => {
-    tree?.select(treeConfig.stages.length - 1);
+    tree?.select(endgameVariants?.[currentEndgame]?.treeIndex ?? treeConfig.stages.length - 1);
   });
 
   // ---------- Barra de capítulos: capítulo atual e progresso de leitura ----------

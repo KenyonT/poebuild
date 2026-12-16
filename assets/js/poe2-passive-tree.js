@@ -33,7 +33,7 @@
           <a class="button" data-official-tree target="_blank" rel="noopener">Planner da GGG</a>
         </div>
       </div>
-      ${config.viewerUrl ? '<iframe class="tree-frame" title="Árvore interativa do Shadow Infiltrator" loading="lazy"></iframe>' : ""}`;
+      ${config.viewerUrl ? '<iframe class="tree-frame" title="Árvore interativa da build" loading="lazy"></iframe>' : ""}`;
 
     const stage = root.querySelector("[data-tree-stage]");
     const link = root.querySelector("[data-official-tree]");
@@ -47,10 +47,11 @@
     }
 
     function select(index, fromFrame = false) {
+      if (!entries[index]) return;
       const url = getUrl(config, index);
-      if (!url) return;
       stage.value = index;
-      link.href = url;
+      link.hidden = !url;
+      if (url) link.href = url;
       if (mobalytics) {
         mobalytics.hidden = !entries[index].mobalyticsUrl;
         if (!mobalytics.hidden) mobalytics.href = entries[index].mobalyticsUrl;

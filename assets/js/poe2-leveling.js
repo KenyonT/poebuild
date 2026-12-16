@@ -1,6 +1,6 @@
 // Painel de leveling da build de Shadow. Os nomes das gemas seguem o jogo em inglês.
 (function () {
-  const stages = [
+  const shadowStages = [
     {
       range: "1–5", key: "1-5",
       tasks: [
@@ -68,7 +68,7 @@
     }
   ];
 
-  const facts = {
+  const shadowFacts = {
     "Shrapnel Trap": ["Aplicar Impale", "Concedida pela arma", "Abra o combate. As outras armadilhas aproveitam os Impales que acertaram o alvo."],
     "Viper Strike": ["Preencher recarga", "Primeira cidade", "Use no alvo já empalado enquanto sua armadilha de gelo recarrega."],
     "Freezing Trap": ["Congelar", "Início · gema do Devourer na rota", "Aumente a gema ao longo da campanha. Dê prioridade a ela quando demorar para congelar."],
@@ -98,8 +98,8 @@
     }
   }
 
-  function mount(root, leveling, getTreeLinks) {
-    const storageKey = "poebuild:shadow-fubgun-1.0:checklist";
+  function mount(root, leveling, getTreeLinks, config = {}) {
+    const { stages = shadowStages, facts = shadowFacts, storageKey = "poebuild:shadow-fubgun-1.0:checklist" } = config;
     const progress = loadProgress(storageKey);
     const doneIn = (stage) => stage.tasks.filter((task, position) => progress.has(`${stage.key}:${position}`)).length;
     root.innerHTML = `
@@ -130,7 +130,7 @@
       stageButtons.forEach((button, pos) => button.setAttribute("aria-pressed", String(pos === index)));
       const cards = entry.skills.map(group => {
         const name = skillName(group);
-        const [role, unlock, use] = facts[name];
+        const [role, unlock, use] = facts[name] ?? ["Habilidade", "", ""];
         const before = previous.get(name);
         const state = index === 0 ? "" : !before ? "Nova nesta etapa" : before.gems.join() !== group.gems.join() ? "Suportes mudaram" : "";
         const supports = group.gems.map(support => `<li>${renderPoe2GemLabel(support, true)}${before && !before.gems.includes(support) ? '<span class="tag-new">Novo</span>' : ""}</li>`).join("");
@@ -158,8 +158,7 @@
           </div>
           <div class="actions">
             ${treeLinks.interactive ? '<a href="#arvore" class="button" data-level-tree>Árvore desta etapa</a>' : ""}
-            <a href="${treeLinks.official ? escapeHtml(treeLinks.official) : "#arvore"}" class="button" data-level-tree
-              ${treeLinks.official ? 'target="_blank" rel="noopener"' : ""}>Planner da GGG</a>
+            ${treeLinks.official ? `<a href="${escapeHtml(treeLinks.official)}" class="button" target="_blank" rel="noopener">Planner da GGG</a>` : ""}
           </div>
         </header>
 

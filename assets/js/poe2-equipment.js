@@ -36,7 +36,8 @@
   }
 
   function mount(root, equipment, gear, sourceUrl) {
-    const { sets, shared, items, runes = {}, sourceSection } = equipment;
+    let { sets, shared, items, runes = {}, sourceSection } = equipment;
+    let plannerUrl = sourceUrl;
     const gearBySlot = new Map(gear.map(({ slot, notes }) => [slot, notes]));
     let setIndex = 0;
     const getItem = (slot) => items[sets[setIndex].weapons[slot] ?? shared[slot]];
@@ -156,7 +157,7 @@
       roleText.textContent = sets[index].role ?? "";
       board.innerHTML = Object.keys(armorSlots).map(renderSlot).join("");
       utility.innerHTML = Object.keys(utilitySlots).map(renderSlot).join("");
-      const url = new URL(sourceUrl);
+      const url = new URL(plannerUrl);
       if (index === 1) url.searchParams.set("weaponSet", "set2");
       url.hash = sourceSection;
       source.href = url.href;
@@ -164,6 +165,16 @@
 
     setButtons.forEach((button, index) => button.addEventListener("click", () => renderSet(index)));
     renderSet(0);
+    return {
+      selectVariant(override, url) {
+        sets = override?.sets ?? equipment.sets;
+        shared = { ...equipment.shared, ...override?.shared };
+        items = { ...equipment.items, ...override?.items };
+        sourceSection = override?.sourceSection ?? equipment.sourceSection;
+        plannerUrl = url ?? sourceUrl;
+        renderSet(setIndex);
+      },
+    };
   }
 
   window.mountPoe2Equipment = mount;

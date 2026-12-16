@@ -108,6 +108,10 @@ function centeredGraph(panel) {
   return joined;
 }
 const deadeye = panels.get('Ranger1');
+const palette=getComputedStyle(document.documentElement);
+const inactiveColor=palette.getPropertyValue('--tree-inactive').trim();
+const nodeBackground=palette.getPropertyValue('--tree-node').trim();
+const canvasBackground=palette.getPropertyValue('--tree-floor').trim();
 const colors = ['#7bdcce','#f3bf71','#d3adfa','#f5b985'];
 const groups = ['Geral','Set 1 · Dano','Set 2 · Freezing Mark','Ascendência'];
 let graph, root, entries, active;
@@ -318,29 +322,39 @@ function drawAscendancyTitle() {
   context.fillText(panel.name,offsetX,titleY,radius*1.4);
   context.textAlign='start';
 }
-function drawNodeIcon(id,x,y,radius,allocated,accent) {
+function nodeRing(x,y,radius,color,thickness) {
+  context.beginPath();
+  context.arc(x,y,radius,0,Math.PI*2);
+  context.strokeStyle=color;
+  context.lineWidth=thickness;
+  context.stroke();
+}
+function drawNodeIcon(id,x,y,radius,allocated,accent,notable) {
   const coordinates=visual.rects[visual.references[id]];
   const image=allocated?atlases.on:atlases.off;
   if(!coordinates||!image.naturalWidth)return false;
+  const inset=Math.max(.8,Math.min(radius*.17,2.1));
+  const artRadius=radius-inset*.7;
   context.save();
   context.beginPath();
-  context.arc(x,y,radius,0,Math.PI*2);
-  context.fillStyle='#131b22';
+  context.arc(x,y,artRadius,0,Math.PI*2);
+  context.fillStyle=nodeBackground;
   context.fill();
   context.clip();
-  context.globalAlpha=allocated?1:.72;
-  context.drawImage(image,...coordinates[allocated?0:1],x-radius,y-radius,radius*2,radius*2);
+  context.globalAlpha=allocated?1:.73;
+  context.drawImage(image,...coordinates[allocated?0:1],x-artRadius,y-artRadius,artRadius*2,artRadius*2);
   context.restore();
-  context.beginPath();
-  context.arc(x,y,radius,0,Math.PI*2);
-  context.strokeStyle=allocated?accent:'#505861';
-  context.lineWidth=allocated?1.7:.8;
-  context.stroke();
+  nodeRing(x,y,radius,canvasBackground,inset*2.8);
+  nodeRing(x,y,radius,allocated?accent+'cf':inactiveColor,inset*.86);
+  if(notable || radius>=5.6) {
+    nodeRing(x,y,radius-inset*1.4,allocated?accent+'86':inactiveColor,inset*.43);
+  }
   return true;
 }
 function draw() {
   context.setTransform(ratio,0,0,ratio,0,0);
   context.clearRect(0,0,width,height);
+  const zoomRatio=scale/wholeScale;
   context.lineWidth=.7;
   context.strokeStyle='#3b4c50';
   context.beginPath();
@@ -383,23 +397,26 @@ function draw() {
     if(x < -18 || x > width+18 || y < -18 || y > height+18) continue;
     const memberships=active.get(id)||[];
     const entry=memberships[0],isRoot=id===root;
-    const broad=scale<wholeScale*1.7;
+    const broad=zoomRatio<1.7;
     const panel=panels.get(node[6]);
-    const generalTint=['#8b5957','#8d7755','#70845d','#527d7d','#546b88','#805c80'];
-    const sector=Math.floor((Math.atan2(node[1],node[0])+Math.PI)/(Math.PI/3))%6;
-    const outer=entry?(node[3]?broad?3.8:6:broad?2.3:3.6):isRoot?5.8:node[5]?3.2:(node[3]?broad?1.55:3:broad?.85:1.4);
+    const notable=Boolean(node[3]);
     const allocated=Boolean(entry&&!entry.isolated);
-    const useIcon=!isRoot && (panel ? scale>=.075 : scale>=wholeScale*4.2);
-    const iconSize=panel ? (node[3]?56:37)*scale : outer*1.28;
-    const iconRadius=Math.max(3.2,Math.min(node[3]?12:8,iconSize));
-    const renderedIcon=useIcon && drawNodeIcon(id,x,y,iconRadius,allocated,colors[entry?.group]);
-    const radius=renderedIcon ? iconRadius : panel ? Math.min(outer,(node[3]?36:25)*scale+.45) : outer;
+    const useIcon=!isRoot && (panel ? scale>=.075 : zoomRatio >= (allocated ? 3.5 : 5.6));
+    const minimumIconSize=allocated ? (notable?9:5.5) : (notable?4.4:2.7);
+    const iconSize=panel ? (notable?63:38)*scale :
+      Math.max(minimumIconSize,zoomRatio*(notable?.93:.53)*(allocated?1:.83));
+    const iconRadius=Math.max(2.7,Math.min(notable?16:10,iconSize));
+    const renderedIcon=useIcon && drawNodeIcon(id,x,y,iconRadius,allocated,colors[entry?.group],notable);
+    const outer=entry?(notable?broad?3.7:5.6:broad?2.2:3.6):isRoot?5.8:node[5]?3.2:(notable?broad?1.55:2.8:broad?.85:1.4);
+    const radius=renderedIcon ? iconRadius : panel ? Math.min(outer,(notable?36:25)*scale+.45) : outer;
     if(!renderedIcon) {
-      context.fillStyle=allocated?colors[entry.group]:isRoot?'#ffffff':panel?'#707780':generalTint[sector];
+      const tint=allocated?colors[entry.group]:isRoot?'#ffffff':inactiveColor;
+      context.fillStyle=allocated||isRoot?nodeBackground:tint;
       context.beginPath();context.arc(x,y,radius,0,Math.PI*2);context.fill();
+      if(allocated||isRoot) nodeRing(x,y,radius,tint,Math.max(.75,Math.min(1.75,radius*.27)));
     }
-    if (memberships.length>1 || entry?.isolated) {
-      const markers=memberships.length>1?memberships.slice(1):memberships;
+    const markers=entry?.isolated ? [entry] : entry?.group===0 ? [] : memberships.slice(1);
+    if (markers.length) {
       markers.forEach((marker,index)=>{
         const step=Math.PI*2/markers.length;
         context.strokeStyle=marker.isolated?'#667a7b':colors[marker.group];context.lineWidth=1.5;

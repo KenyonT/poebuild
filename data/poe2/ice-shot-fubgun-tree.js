@@ -1,6 +1,6 @@
 window.POE2_PASSIVE_BUILDS ??= {};
 window.POE2_PASSIVE_BUILDS["ice-shot-deadeye-fubgun-1-0"] = {
-  "viewerUrl": "ice-shot-tree/index.html?v=2",
+  "viewerUrl": "ice-shot-tree/index.html?v=3",
   "stages": [
     {
       "label": "1–14 · Ato 1",

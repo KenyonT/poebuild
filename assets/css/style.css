@@ -270,6 +270,12 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-card h3 { margin: 0; font-size: 1.1rem; }
 .build-card .meta { color: var(--text-muted); font-size: .88rem; }
 .build-card .summary { margin: 0; font-size: .93rem; color: var(--text-muted); }
+.build-card .ascendancy-art {
+  display: block;
+  align-self: center;
+  max-width: 100%;
+  height: auto;
+}
 .build-card .card-foot {
   display: flex;
   justify-content: space-between;

@@ -4,6 +4,10 @@
   const builds = window.POE2_BUILDS || [];
   const classes = window.POE2_CLASSES || [];
 
+  const ascendancyArt = {
+    Infiltrator: "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/ShadowInfiltratorAscendancy.webp",
+  };
+
   const els = {
     search: document.getElementById("filter-search"),
     cls: document.getElementById("filter-class"),
@@ -45,12 +49,15 @@
 
   function card(b) {
     const tags = (b.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("");
+    const portrait = Object.hasOwn(ascendancyArt, b.ascendancy) ? ascendancyArt[b.ascendancy] : "";
     return `
       <a class="build-card" href="build.html?id=${encodeURIComponent(b.id)}">
         <div class="tags"><span class="badge accent">${escapeHtml(b.ascendancy)}</span>${tags}</div>
         <h3>${escapeHtml(b.name)}</h3>
         <div class="meta">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)}</div>
-        <p class="summary">${escapeHtml(b.summary)}</p>
+        ${portrait
+          ? `<img class="ascendancy-art" src="${escapeHtml(portrait)}" alt="" width="148" height="148" loading="lazy">`
+          : `<p class="summary">${escapeHtml(b.summary)}</p>`}
         <div class="card-foot"><span>Patch ${escapeHtml(b.patch)}${b.updated ? ` · ${formatDate(b.updated)}` : ""}</span><strong>Ver guia</strong></div>
       </a>`;
   }

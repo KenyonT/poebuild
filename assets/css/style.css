@@ -253,7 +253,7 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 16px 8px;
+  gap: 16px;
 }
 .build-card {
   display: flex;
@@ -292,13 +292,28 @@ main { flex: 1; padding: 36px 0 72px; }
   object-position: center 26%;
   transform: scale(1.42);
 }
+/* A arte é deslocada para a direita para o personagem não ficar atrás do título. */
+.build-card .ascendancy-background img { transform: scale(1.42) translateX(14%); transition: transform .3s ease; }
+.build-card:hover .ascendancy-background img { transform: scale(1.48) translateX(14%); }
+/* Degradê: escuro onde fica o texto (esquerda e rodapé), deixando a arte aparecer à direita. */
 .build-card .ascendancy-background::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(11 13 16 / 64%);
+  background:
+    linear-gradient(90deg, rgb(11 13 16 / 92%) 0%, rgb(11 13 16 / 78%) 45%, rgb(11 13 16 / 30%) 100%),
+    linear-gradient(0deg, rgb(11 13 16 / 85%) 0%, transparent 40%);
 }
 .build-card:has(.ascendancy-background) .meta { color: #d3d6dc; }
+.build-card:has(.ascendancy-background) .summary {
+  color: #c4c9d1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.build-card:has(.ascendancy-background) .badge:not(.accent) { background: rgb(32 37 43 / 85%); color: #c4c9d1; }
+.build-card:has(.ascendancy-background) .card-foot { color: #aab1bc; border-top-color: rgb(255 255 255 / 12%); }
 .build-card .card-foot {
   display: flex;
   justify-content: space-between;

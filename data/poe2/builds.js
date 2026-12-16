@@ -2,12 +2,15 @@
 // Cada objeto é uma build. Para adicionar uma nova, copie uma build existente,
 // troque o "id" (usado na URL: build.html?id=...) e preencha os campos.
 // Campos vazios aparecem na página como "Conteúdo em breve".
+// "cardArt" (opcional): arte de fundo do card na lista, caminho a partir da raiz do site.
+// Guarde a imagem em assets/img/ em WebP, quadrada e com uns 760 px.
 window.POE2_BUILDS = [
   {
     "id": "shadow-infiltrator-fubgun-1-0",
     "name": "Shadow Infiltrator de Armadilhas — Fubgun",
     "class": "shadow",
     "ascendancy": "Infiltrator",
+    "cardArt": "assets/img/ascendancies/infiltrator.webp",
     "mainSkill": "Freezing Trap / Concussive Trap / Cluster Trap",
     "patch": "1.0",
     "updated": "2026-12-15",

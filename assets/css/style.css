@@ -282,11 +282,12 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-card .card-text .meta { margin-top: 4px; }
 .build-card .ascendancy-thumbnail {
   position: relative;
-  flex: 0 0 76px;
+  flex: 0 0 min(116px, 36%);
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 6px;
+  background: var(--surface);
 }
 .build-card .ascendancy-thumbnail img {
   position: absolute;
@@ -294,6 +295,13 @@ main { flex: 1; padding: 36px 0 72px; }
   width: 150%;
   max-width: none;
   height: auto;
+}
+.build-card .ascendancy-thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 48%, var(--surface) 100%);
+  pointer-events: none;
 }
 .build-card .card-foot {
   display: flex;

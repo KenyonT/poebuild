@@ -52,12 +52,14 @@
     const portrait = Object.hasOwn(ascendancyArt, b.ascendancy) ? ascendancyArt[b.ascendancy] : "";
     return `
       <a class="build-card" href="build.html?id=${encodeURIComponent(b.id)}">
+        ${portrait ? `
+          <div class="ascendancy-cover">
+            <img src="${escapeHtml(portrait)}" alt="" width="1500" height="1500" loading="lazy">
+          </div>` : ""}
         <div class="tags"><span class="badge accent">${escapeHtml(b.ascendancy)}</span>${tags}</div>
         <h3>${escapeHtml(b.name)}</h3>
         <div class="meta">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)}</div>
-        ${portrait
-          ? `<img class="ascendancy-art" src="${escapeHtml(portrait)}" alt="" width="148" height="148" loading="lazy">`
-          : `<p class="summary">${escapeHtml(b.summary)}</p>`}
+        ${portrait ? "" : `<p class="summary">${escapeHtml(b.summary)}</p>`}
         <div class="card-foot"><span>Patch ${escapeHtml(b.patch)}${b.updated ? ` · ${formatDate(b.updated)}` : ""}</span><strong>Ver guia</strong></div>
       </a>`;
   }

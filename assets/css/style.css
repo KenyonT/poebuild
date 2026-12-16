@@ -270,15 +270,25 @@ main { flex: 1; padding: 36px 0 72px; }
 .build-card h3 { margin: 0; font-size: 1.1rem; }
 .build-card .meta { color: var(--text-muted); font-size: .88rem; }
 .build-card .summary { margin: 0; font-size: .93rem; color: var(--text-muted); }
-.build-card .ascendancy-cover {
-  position: relative;
-  aspect-ratio: 1;
-  margin: -20px -20px 6px;
-  overflow: hidden;
-  border-radius: 11px 11px 0 0;
-  background: var(--surface);
+.build-card .card-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-.build-card .ascendancy-cover img {
+.build-card .card-text {
+  flex: 1;
+  min-width: 0;
+}
+.build-card .card-text .meta { margin-top: 4px; }
+.build-card .ascendancy-thumbnail {
+  position: relative;
+  flex: 0 0 76px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.build-card .ascendancy-thumbnail img {
   position: absolute;
   inset: -20% auto auto -25%;
   width: 150%;

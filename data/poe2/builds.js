@@ -568,7 +568,7 @@ window.POE2_BUILDS = [
           "gloves": "gloves",
           "boots": "boots",
           "ring1": "ring",
-          "ring2": "ring",
+          "ring2": "ring2",
           "belt": "belt",
           "life": "life",
           "thawing": "thawing",
@@ -580,77 +580,393 @@ window.POE2_BUILDS = [
           "trap": {
             "name": "Masterwork Trap",
             "art": "Weapons/TwoHandWeapons/Traps/Trap13.webp",
-            "gearSlot": "Conjunto I"
+            "gearSlot": "Conjunto I",
+            "kind": "Armadilha",
+            "requires": "Nível 78 · 100 Int · 86 Des",
+            "stats": [
+              [
+                "Dano físico",
+                "170–287"
+              ],
+              [
+                "Chance de crítico",
+                "10%"
+              ],
+              [
+                "Velocidade da arma",
+                "2,02"
+              ],
+              [
+                "Alcance mín. / máx.",
+                "120 / 120"
+              ]
+            ],
+            "implicit": [
+              "+1 ao limite de armadilhas"
+            ],
+            "mods": [
+              "135–154% de aumento de dano físico",
+              "Adiciona 16–24 a 28–42 de dano físico",
+              "+4 ao nível de todas as habilidades de armadilha",
+              "17–19% de aumento de velocidade de ataque"
+            ]
           },
           "daggerMain": {
-            "name": "Adaga principal",
+            "name": "Mail Breaker",
             "art": "Weapons/OneHandWeapons/Daggers/Basetypes/Dagger09.webp",
-            "notes": "O Set 2 do Fubgun usa duas adagas. Use esse conjunto para Shroud e mantenha Despair vinculado a ele."
+            "notes": "O Set 2 do Fubgun usa duas adagas. Use esse conjunto para Shroud e mantenha Despair vinculado a ele.",
+            "kind": "Adaga",
+            "requires": "Nível 45 · 37 Int · 52 Des",
+            "stats": [
+              [
+                "Dano físico",
+                "17–35"
+              ],
+              [
+                "Chance de crítico",
+                "15%"
+              ],
+              [
+                "Velocidade da arma",
+                "2,09"
+              ],
+              [
+                "Alcance mín. / máx.",
+                "14 / 14"
+              ],
+              [
+                "Nível do item",
+                "60"
+              ]
+            ],
+            "implicit": [
+              "Acertos de emboscada com esta arma quebram 400–500 de armadura"
+            ],
+            "mods": [
+              "+85–123 de precisão",
+              "14–16% de aumento de velocidade de ataque",
+              "Recupera 19–28 de vida por inimigo morto",
+              "Drena 7–7,9% do dano físico como vida"
+            ]
           },
           "daggerOff": {
-            "name": "Adaga secundária",
+            "name": "Crone Knife",
             "art": "Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.webp",
-            "notes": "Segunda adaga do conjunto de utilidade. Volte ao Set 1 para usar a arma de armadilhas."
+            "notes": "Segunda adaga do conjunto de utilidade. Volte ao Set 1 para usar a arma de armadilhas.",
+            "kind": "Adaga",
+            "requires": "Nível 5 · 8 Int · 9 Des",
+            "stats": [
+              [
+                "Dano físico",
+                "6–13"
+              ],
+              [
+                "Dano de raio",
+                "1–6"
+              ],
+              [
+                "Chance de crítico",
+                "17%"
+              ],
+              [
+                "Velocidade da arma",
+                "1,93"
+              ],
+              [
+                "Alcance mín. / máx.",
+                "14 / 14"
+              ],
+              [
+                "Nível do item",
+                "7"
+              ]
+            ],
+            "implicit": [],
+            "mods": [
+              "Adiciona 1 a 4–6 de dano de raio",
+              "5–7% de aumento de velocidade de ataque"
+            ]
           },
           "helmet": {
-            "name": "Elmo de Energy Shield",
+            "name": "Sorcerous Tiara",
             "art": "Armours/Helmets/Basetypes/HelmetInt04.webp",
-            "gearSlot": "Elmo"
+            "gearSlot": "Elmo",
+            "kind": "Elmo",
+            "requires": "Nível 70 · 99 Int",
+            "stats": [
+              [
+                "Escudo de energia",
+                "379"
+              ],
+              [
+                "Nível do item",
+                "74"
+              ],
+              [
+                "Qualidade",
+                "20%"
+              ]
+            ],
+            "implicit": [],
+            "mods": [
+              "+18% de resistência a fogo",
+              "+42–51 de escudo de energia máximo",
+              "21–26% de aumento de escudo de energia",
+              "+20–25 de vida máxima",
+              "92–100% de aumento de escudo de energia",
+              "+31–35% de resistência a fogo",
+              "+31–33 de Inteligência",
+              "15% de redução nos requisitos de atributos"
+            ]
           },
           "amulet": {
             "name": "Stellar Amulet",
             "art": "Amulets/Basetypes/StellarAmulet.webp",
-            "gearSlot": "Amuleto"
+            "gearSlot": "Amuleto",
+            "kind": "Amuleto",
+            "requires": "Nível 24",
+            "stats": [],
+            "implicit": [
+              "+5–7 a todos os atributos"
+            ],
+            "mods": [
+              "21–26% de aumento de escudo de energia máximo",
+              "12–15% de aumento de raridade dos itens encontrados",
+              "9–14% de aumento de dano mágico",
+              "20–24% de aumento de bônus de dano crítico",
+              "+13–16 de Destreza",
+              "+2 ao nível de todas as habilidades de armadilha"
+            ]
           },
           "body": {
-            "name": "Peitoral de Evasion/ES",
+            "name": "Falconer’s Jacket",
             "art": "Armours/BodyArmours/Basetypes/BodyDexInt06.webp",
-            "gearSlot": "Peitoral"
+            "gearSlot": "Peitoral",
+            "kind": "Peitoral",
+            "requires": "Nível 75 · 67 Int · 67 Des",
+            "stats": [
+              [
+                "Evasão",
+                "1.388"
+              ],
+              [
+                "Escudo de energia",
+                "427"
+              ],
+              [
+                "Nível do item",
+                "78"
+              ],
+              [
+                "Qualidade",
+                "20%"
+              ]
+            ],
+            "implicit": [],
+            "mods": [
+              "14% de aumento de armadura, evasão e escudo de energia (×2)",
+              "5% de aumento de velocidade de movimento",
+              "+142–161 de evasão",
+              "+43–48 de escudo de energia máximo",
+              "101–110% de aumento de evasão e escudo de energia",
+              "39–42% de aumento de evasão e escudo de energia",
+              "+40–50 de evasão",
+              "+13–15 de escudo de energia máximo",
+              "+21–24 de Destreza",
+              "+26–30% de resistência a raio"
+            ]
           },
           "ring": {
             "name": "Ruby Ring",
             "art": "Rings/Basetypes/RubyRing.webp",
-            "gearSlot": "Anéis"
+            "gearSlot": "Anéis",
+            "kind": "Anel 1",
+            "requires": "Nível 8",
+            "stats": [],
+            "implicit": [
+              "+20–30% de resistência a fogo"
+            ],
+            "mods": [
+              "Adiciona 4–6 a 8–11 de dano físico a ataques",
+              "+60–79 de vida máxima",
+              "+168–236 de precisão",
+              "+25–27 de Destreza",
+              "15–18% de aumento de raridade dos itens encontrados",
+              "+11–15% de resistência a raio"
+            ]
           },
           "gloves": {
-            "name": "Luvas",
+            "name": "Adherent Cuffs",
             "art": "Armours/Gloves/Basetypes/GlovesIntStr04.webp",
-            "gearSlot": "Luvas"
+            "gearSlot": "Luvas",
+            "kind": "Luvas",
+            "requires": "Nível 80 · 55 For · 55 Int",
+            "stats": [
+              [
+                "Armadura",
+                "177"
+              ],
+              [
+                "Escudo de energia",
+                "49"
+              ],
+              [
+                "Nível do item",
+                "81"
+              ]
+            ],
+            "implicit": [],
+            "mods": [
+              "+18% de resistência a frio",
+              "Adiciona 10–15 a 18–26 de dano físico a ataques",
+              "+100–119 de vida máxima",
+              "+72–85 de armadura",
+              "+22–25 de escudo de energia máximo",
+              "+6–10% de resistência a fogo",
+              "8–10% de aumento de velocidade de ataque",
+              "+11–15% de resistência a raio"
+            ]
           },
           "boots": {
-            "name": "Botas de Evasion/ES",
+            "name": "Quickslip Shoes",
             "art": "Armours/Boots/Basetypes/BootsDexInt03.webp",
-            "gearSlot": "Botas"
+            "gearSlot": "Botas",
+            "kind": "Botas",
+            "requires": "Nível 75 · 56 Int · 56 Des",
+            "stats": [
+              [
+                "Evasão",
+                "150"
+              ],
+              [
+                "Escudo de energia",
+                "46"
+              ],
+              [
+                "Nível do item",
+                "80"
+              ],
+              [
+                "Qualidade",
+                "12%"
+              ]
+            ],
+            "implicit": [],
+            "mods": [
+              "+18% de resistência a frio",
+              "+100–119 de vida máxima",
+              "+105–124 de mana máxima",
+              "25% de aumento de velocidade de movimento",
+              "+31–35% de resistência a frio",
+              "13,1–18 de regeneração de vida por segundo",
+              "+31–35% de resistência a raio"
+            ]
           },
           "belt": {
-            "name": "Cinto",
+            "name": "Ornate Belt",
             "art": "Belts/Basetypes/Belt06.webp",
-            "gearSlot": "Cinto"
+            "gearSlot": "Cinto",
+            "kind": "Cinto",
+            "requires": "Nível 31",
+            "stats": [],
+            "implicit": [
+              "10–15% de redução nas cargas gastas por Charms",
+              "1–3 encaixes de Charm"
+            ],
+            "mods": [
+              "+80–99 de vida máxima",
+              "+6–10% de resistência a frio",
+              "+31–35% de resistência a raio",
+              "+25–27 de Força"
+            ]
           },
           "life": {
-            "name": "Frasco de vida",
+            "name": "Ultimate Life Flask",
             "art": "Flasks/Basetypes/FlaskLife09.webp",
-            "notes": "Use um frasco de vida para recuperação durante o combate."
+            "notes": "Use um frasco de vida para recuperação durante o combate.",
+            "kind": "Frasco de vida",
+            "requires": "Nível 60",
+            "stats": [],
+            "implicit": [],
+            "mods": [
+              "28–30% da recuperação é instantânea",
+              "31–35% de chance de ganhar uma carga ao matar um inimigo"
+            ]
           },
           "mana": {
-            "name": "Frasco de mana",
+            "name": "Ultimate Mana Flask",
             "art": "Flasks/Basetypes/FlaskMana09.webp",
-            "notes": "Use um frasco de mana para sustentar o lançamento de armadilhas."
+            "notes": "Use um frasco de mana para sustentar o lançamento de armadilhas.",
+            "kind": "Frasco de mana",
+            "requires": "Nível 60",
+            "stats": [],
+            "implicit": [],
+            "mods": [
+              "61–65% de aumento da quantidade recuperada",
+              "55–62% de aumento das cargas máximas"
+            ]
           },
           "thawing": {
             "name": "Thawing Charm",
             "art": "Charms/Basetypes/ThawingCharm.webp",
-            "notes": "Charm de proteção contra congelamento."
+            "notes": "Charm de proteção contra congelamento.",
+            "kind": "Charm",
+            "requires": "Nível 12",
+            "stats": [],
+            "implicit": [
+              "Ativa ao ser congelado"
+            ],
+            "mods": [
+              "Recupera 96–130 de vida ao ativar",
+              "31–38% de aumento das cargas máximas"
+            ]
           },
           "axe": {
             "name": "The Fall of the Axe",
             "art": "Charms/Uniques/SilverUniqueCharm.webp",
-            "notes": "Charm único mostrado no planner, entre Thawing Charm e Dousing Charm."
+            "notes": "Charm único mostrado no planner, entre Thawing Charm e Dousing Charm.",
+            "kind": "Silver Charm · Único",
+            "requires": "Nível 10",
+            "stats": [],
+            "implicit": [
+              "Ativa ao sofrer lentidão"
+            ],
+            "mods": [
+              "Concede Onslaught durante o efeito"
+            ]
           },
           "dousing": {
             "name": "Dousing Charm",
             "art": "Charms/Basetypes/DousingCharm.webp",
-            "notes": "Charm de proteção contra Ignite."
+            "notes": "Charm de proteção contra Ignite.",
+            "kind": "Charm",
+            "requires": "Nível 32",
+            "stats": [],
+            "implicit": [
+              "Ativa ao sofrer Ignite"
+            ],
+            "mods": [
+              "31–38% de aumento das cargas máximas"
+            ]
+          },
+          "ring2": {
+            "name": "Ruby Ring",
+            "art": "Rings/Basetypes/RubyRing.webp",
+            "gearSlot": "Anéis",
+            "kind": "Anel 2",
+            "requires": "Nível 8",
+            "stats": [],
+            "implicit": [
+              "+20–30% de resistência a fogo"
+            ],
+            "mods": [
+              "Adiciona 1 a 28–32 de dano de raio a ataques",
+              "Adiciona 4–6 a 8–11 de dano físico a ataques",
+              "8–12% de aumento de dano de caos",
+              "+11–15% de resistência a frio",
+              "+6–10% de resistência a fogo",
+              "+11–15% de resistência a raio"
+            ]
           }
         }
       },

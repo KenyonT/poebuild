@@ -699,3 +699,28 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   .equipment-board { grid-auto-rows: 65px; }
   .equipment-utility { grid-auto-rows: 56px; }
 }
+
+.equipment-tooltip {
+  position: fixed;
+  z-index: 30;
+  width: min(352px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 10px 32px rgb(0 0 0 / 40%);
+}
+.equipment-tooltip header { display: grid; gap: 2px; margin-bottom: 8px; }
+.equipment-tooltip header strong { color: var(--accent-strong); }
+.equipment-tooltip header span { color: var(--text-muted); font-size: .82rem; }
+.equipment-item-stats { font-size: .82rem; line-height: 1.42; }
+.equipment-item-stats dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; margin: 0 0 8px; }
+.equipment-item-stats dt { color: var(--text-muted); }
+.equipment-item-stats dd { margin: 0; }
+.equipment-item-stats p.equipment-requirement { margin: 0 0 7px; color: var(--text); font-size: inherit; }
+.equipment-item-stats .equipment-requirement strong { display: block; color: var(--text-muted); font-weight: 500; }
+.section .equipment-item-stats ul { list-style: none; margin: 0 0 8px; padding: 7px 0 0; border-top: 1px solid var(--border-strong); }
+.section .equipment-item-stats li { margin: 0 0 4px; color: #bbcaed; }
+.equipment-inspector .equipment-item-stats { margin-bottom: 10px; }

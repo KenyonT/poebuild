@@ -702,6 +702,7 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
 
 .equipment-tooltip {
   position: fixed;
+  pointer-events: none;
   z-index: 30;
   width: min(352px, calc(100vw - 16px));
   max-height: calc(100dvh - 16px);

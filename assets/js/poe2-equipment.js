@@ -75,9 +75,11 @@
       const bounds = anchor.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = tooltip;
       const margin = 8;
+      const boardRight = board.getBoundingClientRect().right + margin;
       const right = bounds.right;
       const left = bounds.left - width;
-      const x = right + width <= innerWidth - margin ? right : left;
+      const x = boardRight + width <= innerWidth - margin ? boardRight
+        : right + width <= innerWidth - margin ? right : left;
       tooltip.style.left = `${Math.max(margin, x)}px`;
       tooltip.style.top = `${Math.max(margin, Math.min(bounds.top, innerHeight - height - margin))}px`;
       anchor.setAttribute("aria-describedby", tooltip.id);
@@ -85,7 +87,7 @@
     }
 
     function handleLeave(event) {
-      if (!tooltipAnchor || tooltipAnchor.contains(event.relatedTarget) || tooltip.contains(event.relatedTarget)) return;
+      if (!tooltipAnchor || tooltipAnchor.contains(event.relatedTarget)) return;
       hideTooltip();
     }
 

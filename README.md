@@ -37,6 +37,13 @@ python3 -m http.server 8000
 
 ## Árvore passiva de uma build
 
+O modelo base para novas builds é a [árvore da Ice Shot Deadeye](poe2/ice-shot-tree/index.html).
+Use a [versão aprovada](https://github.com/KenyonT/poebuild/blob/8b72e87577a07be6f095b23e9a23fa87c05280a4/poe2/ice-shot-tree/index.html)
+como referência para o mapa interativo, o desenho dos ícones e o tamanho dos nós
+alocados conforme o zoom. A ascendência faz parte do mapa principal.
+Para cada build, atualize os nós alocados, as variantes por etapa e a arte da
+ascendência com os dados correspondentes do planner.
+
 Cadastre a configuração em `window.POE2_PASSIVE_BUILDS[idDaBuild]` e inclua o
 arquivo em `poe2/build.html`. Use `classIndex` e `ascendancyIndex` do planner da
 GGG. Cada item de `stages` tem um `label` e uma lista `nodes`, onde cada nó é

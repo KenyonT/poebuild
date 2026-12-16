@@ -16,7 +16,6 @@ button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#35524e}
 .tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 .8rem}
 [hidden]{display:none!important}
 label{display:flex;flex-direction:column;gap:.2rem;color:var(--muted)}
-.modes{display:flex;gap:5px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px}
 .frame,.side{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
 .frame{position:relative;overflow:hidden}
@@ -47,11 +46,7 @@ footer a{color:var(--general)}
 <header><h1>Ice Shot Deadeye</h1><p>Build do Fubgun · Leveling e endgame</p></header>
 <div class="tools">
 <label>Variante<select id="variant"></select></label>
-<div class="modes" aria-label="Mapa em exibição">
-<button id="passives" type="button" aria-pressed="true">Passivas</button>
-<button id="ascendancy" type="button" aria-pressed="false">Ascendência</button>
-</div>
-<label id="scopeLabel">Pontos exibidos<select id="scope">
+<label>Pontos exibidos<select id="scope">
 <option value="all">Todos</option><option value="0">Geral</option>
 <option value="1">Geral + Set 1</option><option value="2">Geral + Set 2</option>
 </select></label>
@@ -67,8 +62,7 @@ footer a{color:var(--general)}
 </div>
 </div>
 <aside class="side">
-<label>Ascendência exibida<select id="ascClass"></select></label>
-<label><span id="searchLabel">Buscar nós da variante</span><input id="query" type="search" placeholder="Nome ou ID do nó"></label>
+<label>Buscar nós da variante<input id="query" type="search" placeholder="Nome ou ID do nó"></label>
 <div id="detail" aria-live="polite">Selecione um nó para ver seus detalhes.</div>
 <ol id="list" aria-label="Pontos em ordem sugerida"></ol>
 </aside>
@@ -113,18 +107,9 @@ function centeredGraph(panel) {
   ascByClass.set(panel.id,joined);
   return joined;
 }
-const ascClass = get('ascClass');
-for (const kind of new Set(data.asc.panels.map(panel=>panel.kind))) {
-  const group=document.createElement('optgroup');
-  group.label=kind;
-  for(const panel of data.asc.panels.filter(panel=>panel.kind===kind)) {
-    group.append(new Option(panel.name,panel.id));
-  }
-  ascClass.append(group);
-}
+const deadeye = panels.get('Ranger1');
 const colors = ['#7bdcce','#f3bf71','#d3adfa','#f5b985'];
 const groups = ['Geral','Set 1 · Dano','Set 2 · Freezing Mark','Ascendência'];
-let mode = 'map';
 let graph, root, entries, active;
 let selected = null;
 let scale=1, offsetX=0, offsetY=0, width=0, height=0, ratio=1;
@@ -147,8 +132,6 @@ if (params.has('variante')) {
   const index = Number(params.get('variante'));
   if (Number.isInteger(index) && data.variants[index]) variantSelect.value = String(index);
 }
-if (params.get('aba') === 'ascendencia') mode = 'asc';
-ascClass.value=panels.has(params.get('asc')) ? params.get('asc') : 'Ranger1';
 
 function displayNode(id) {
   const name = graph.nodes[id][2];
@@ -156,38 +139,29 @@ function displayNode(id) {
 }
 function update() {
   const variant = data.variants[Number(variantSelect.value)];
-  const asc = mode === 'asc';
-  graph = centeredGraph(panels.get(ascClass.value));
+  graph = centeredGraph(deadeye);
   root = data.root;
   const scope = scopeSelect.value;
   const sets = [...variant.sets.map((ids,group)=>[group,ids])
-    .filter(([group])=>group===0 || scope==='all' || scope===String(group)),[3,ascClass.value==='Ranger1' ? variant.ascendancy : []]];
+    .filter(([group])=>group===0 || scope==='all' || scope===String(group)),[3,variant.ascendancy]];
   entries = sets.flatMap(([group,ids])=>ids.map((id,index)=>({
     id,group,isolated:false,code:(group===0?'G':group===3?'A':String(group)+'.')+String(index+1).padStart(2,'0')
   })));
-  if (!asc) {
-    for (const [group] of sets) {
-      entries.push(...(variant.unconnected[group]||[]).map(id=>({id,group,isolated:true,code:'—'})));
-    }
+  for (const [group] of sets) {
+    entries.push(...(variant.unconnected[group]||[]).map(id=>({id,group,isolated:true,code:'—'})));
   }
   active = new Map();
   for (const entry of entries) {
     if (!active.has(entry.id)) active.set(entry.id,[]);
     active.get(entry.id).push(entry);
   }
-  const note = asc ? variant.note : entries.some(entry=>entry.isolated)
+  const note = [variant.note, entries.some(entry=>entry.isolated)
     ? 'O export inclui um nó de atributo sem ligação com o caminho desta etapa. Ele aparece com — na lista.'
-    : '';
+    : ''].filter(Boolean).join(' ');
   get('variantNote').textContent=note;
   get('variantNote').hidden=!note;
   selected = null;
   get('query').value='';
-  get('searchLabel').textContent=asc?'Buscar nas ascendências':'Buscar nós da variante';
-  get('scopeLabel').hidden = asc;
-  scopeSelect.disabled = asc;
-  get('scopeLabel').style.display = asc ? 'none' : '';
-  get('passives').setAttribute('aria-pressed',String(!asc));
-  get('ascendancy').setAttribute('aria-pressed',String(asc));
   get('source').href = variant.url;
   get('legend').replaceChildren(...sets.filter(([,ids])=>ids.length).map(([group])=>{
     const element=document.createElement('span');
@@ -201,21 +175,11 @@ function update() {
 }
 function updateList() {
   const query = normalize(get('query').value.trim());
-  const byAsc = mode==='asc';
-  const currentAsc=ascClass.value;
-  let candidates=entries.filter(entry=>byAsc ? entry.group===3 : entry.group!==3);
-  if(byAsc && (currentAsc!=='Ranger1' || query)) {
-    candidates=Object.entries(graph.nodes).flatMap(([id,node])=>{
-      if(currentAsc && node[6]!==currentAsc)return [];
-      const entry=active.get(id)?.[0];
-      return [entry||{id,group:3,code:'',color:panels.get(node[6]).color}];
-    });
-  }
-  const filtered=candidates.filter(({id})=>{
+  const filtered=entries.filter(({id})=>{
     const group=panels.get(graph.nodes[id][6]);
     return normalize(displayNode(id)+' '+id+' '+(group?.name||'')).includes(query);
   });
-  const items = filtered.map(({id,group,code,color})=>{
+  const items = filtered.map(({id,group,code})=>{
     const li=document.createElement('li');
     const button=document.createElement('button');
     button.type='button';
@@ -224,7 +188,7 @@ function updateList() {
     const badge=document.createElement('span');
     badge.className='badge';
     const panel=panels.get(graph.nodes[id][6]);
-    badge.style.setProperty('--group',color||colors[group]);
+    badge.style.setProperty('--group',colors[group]);
     badge.textContent=code||panel?.name||'';
     button.append(badge,displayNode(id));
     li.append(button);
@@ -292,13 +256,9 @@ function fitScale([left,right,top,bottom]) {
   return Math.max(.005,Math.min((width-2*margin)/Math.max(80,right-left),(height-2*margin)/Math.max(80,bottom-top)));
 }
 function fit() {
-  const full=mode==='map' && framing==='whole';
-  let bounds=mainBounds;
-  if(mode==='asc') {
-    bounds=[-1420,1420,-1420,1420];
-  } else if(!full) {
-    bounds=boundsOf([root,...active.keys()].filter(id=>!graph.nodes[id][6]).map(id=>graph.nodes[id]));
-  }
+  const bounds=framing==='whole'
+    ? mainBounds
+    : boundsOf([root,...active.keys()].filter(id=>!graph.nodes[id][6]).map(id=>graph.nodes[id]));
   const [left,right,top,bottom]=bounds;
   wholeScale=fitScale(mainBounds);
   scale=fitScale(bounds);
@@ -308,8 +268,7 @@ function fit() {
   draw();
 }
 function zoom(factor,x=width/2,y=height/2) {
-  const reference = mode==='map' ? wholeScale : initialScale;
-  const next=Math.max(reference*.4,Math.min(Math.max(initialScale*15,reference*32),scale*factor));
+  const next=Math.max(wholeScale*.4,Math.min(Math.max(initialScale*15,wholeScale*32),scale*factor));
   offsetX=x-(x-offsetX)*next/scale;
   offsetY=y-(y-offsetY)*next/scale;
   scale=next;
@@ -320,7 +279,7 @@ function screen(id) {
   return [x*scale+offsetX,y*scale+offsetY];
 }
 function drawAscendancyDisc() {
-  const panel=panels.get(ascClass.value);
+  const panel=deadeye;
   const radius=centerRadius*scale;
   context.beginPath();
   context.arc(offsetX,offsetY,radius,0,Math.PI*2);
@@ -348,7 +307,7 @@ function drawAscendancyDisc() {
 function drawAscendancyTitle() {
   const radius=centerRadius*scale;
   if(radius<45)return;
-  const panel=panels.get(ascClass.value);
+  const panel=deadeye;
   context.textAlign='center';
   context.font='700 '+Math.max(11,Math.min(18,radius*.095))+'px system-ui';
   const titleY=offsetY-radius*.79;
@@ -424,7 +383,7 @@ function draw() {
     if(x < -18 || x > width+18 || y < -18 || y > height+18) continue;
     const memberships=active.get(id)||[];
     const entry=memberships[0],isRoot=id===root;
-    const broad=mode==='map' && scale<wholeScale*1.7;
+    const broad=scale<wholeScale*1.7;
     const panel=panels.get(node[6]);
     const generalTint=['#8b5957','#8d7755','#70845d','#527d7d','#546b88','#805c80'];
     const sector=Math.floor((Math.atan2(node[1],node[0])+Math.PI)/(Math.PI/3))%6;
@@ -451,7 +410,7 @@ function draw() {
       context.strokeStyle='#ffffff';context.lineWidth=2;
       context.beginPath();context.arc(x,y,radius+4,0,Math.PI*2);context.stroke();
     }
-    if(isRoot||selected===id||(!panel && mode==='map' && entry && node[3] && scale>Math.max(initialScale*1.4,wholeScale*3.5))) {
+    if(isRoot||selected===id||(!panel && entry && node[3] && scale>Math.max(initialScale*1.4,wholeScale*3.5))) {
       const text=displayNode(id);
       context.font='600 12px system-ui';
       const xLabel=Math.max(3,Math.min(width-context.measureText(text).width-5,x+9));
@@ -490,17 +449,21 @@ canvas.addEventListener('pointerup',event=>{
   if(pointer?.id!==event.pointerId)return;
   if(!pointer.moved){
     const [x,y]=point(event);
-    let distance=12,closest=null;
-    for(const id of Object.keys(graph.nodes)){
-      const [a,b]=screen(id), length=Math.hypot(a-x,b-y);
-      if(length<distance){closest=id;distance=length;}
-    }
     const inDisc=Math.hypot(x-offsetX,y-offsetY)<=centerRadius*scale;
-    if(inDisc && mode!=='asc') {
-      mode='asc';
-      update();
-    } else if(closest && (!inDisc || graph.nodes[closest][6])) {
-      choose(closest);
+    const discScale=fitScale([-1420,1420,-1420,1420]);
+    if(inDisc && scale<discScale*.8) {
+      scale=discScale;
+      offsetX=width/2;
+      offsetY=height/2;
+      draw();
+    } else {
+      let distance=12,closest=null;
+      for(const [id,node] of Object.entries(graph.nodes)){
+        if(inDisc && !node[6]) continue;
+        const [a,b]=screen(id), length=Math.hypot(a-x,b-y);
+        if(length<distance){closest=id;distance=length;}
+      }
+      if(closest) choose(closest);
     }
   }
   pointer=null;
@@ -514,11 +477,8 @@ get('list').addEventListener('click',event=>{
 get('query').addEventListener('input',updateList);
 get('minus').addEventListener('click',()=>zoom(.78));
 get('plus').addEventListener('click',()=>zoom(1.28));
-get('fit').addEventListener('click',()=>{framing='whole';mode='map';update();});
-get('focusBuild').addEventListener('click',()=>{framing='build';mode='map';update();});
-get('passives').addEventListener('click',()=>{mode='map';update();});
-get('ascendancy').addEventListener('click',()=>{mode='asc';update();});
-ascClass.addEventListener('change',()=>{mode='asc';update();});
+get('fit').addEventListener('click',()=>{framing='whole';update();});
+get('focusBuild').addEventListener('click',()=>{framing='build';update();});
 variantSelect.addEventListener('change',()=> {
   update();
   if(parent!==window) parent.postMessage({type:'poebuild-shadow-tree-changed',index:Number(variantSelect.value)},location.origin);

@@ -153,14 +153,22 @@
   const tags = (build.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("");
 
   root.innerHTML = `
-    <div class="page-header">
-      <div class="breadcrumb"><a href="index.html">PoE 2</a> / ${escapeHtml(build.name)}</div>
+    <div class="breadcrumb"><a href="index.html">Builds de PoE 2</a> / ${escapeHtml(build.name)}</div>
+    <header class="build-hero">
       <div class="tags"><span class="badge accent">${escapeHtml(build.ascendancy)}</span>${tags}</div>
-      <h1 style="margin-top:12px">${escapeHtml(build.name)}</h1>
-      <p>${escapeHtml(getClassName(build.class))} · ${escapeHtml(build.mainSkill)} ·
-         Patch ${escapeHtml(build.patch)} · Orçamento ${escapeHtml(build.budget)} ·
-         Atualizada em ${formatDate(build.updated)}</p>
-    </div>
+      <h1>${escapeHtml(build.name)}</h1>
+      ${build.summary ? `<p class="summary">${escapeHtml(build.summary)}</p>` : ""}
+      <dl class="build-stats">
+        ${[
+          ["Classe", `${getClassName(build.class)} · ${build.ascendancy}`],
+          ["Habilidade principal", build.mainSkill],
+          ["Patch", build.patch],
+          ["Orçamento", build.budget],
+          ["Atualizada em", formatDate(build.updated)],
+        ].filter(([, value]) => value).map(([label, value]) =>
+          `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}
+      </dl>
+    </header>
     <div class="build-layout">
       <nav class="build-toc">
         ${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}
@@ -191,6 +199,30 @@
   document.getElementById("endgame-tree-link")?.addEventListener("click", () => {
     tree.select(treeConfig.stages.length - 1);
   });
+
+  // Destaca no índice a seção que está na tela.
+  const tocLinks = new Map([...root.querySelectorAll(".build-toc a")].map((a) => [a.hash.slice(1), a]));
+  const visible = new Set();
+  let current = "";
+  const highlight = () => {
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const beforeFirst = document.getElementById(sections[0].id).getBoundingClientRect().top > innerHeight * .25;
+    const id = atBottom ? sections[sections.length - 1].id
+      : beforeFirst ? sections[0].id
+      : sections.find((s) => visible.has(s.id))?.id;
+    if (!id || id === current) return;
+    current = id;
+    tocLinks.forEach((link, key) => link.classList.toggle("active", key === id));
+    const active = tocLinks.get(id);
+    const toc = active.parentElement;
+    if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: active.offsetLeft - 24, behavior: "smooth" });
+  };
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
+    highlight();
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  root.querySelectorAll(".section").forEach((section) => spy.observe(section));
+  addEventListener("scroll", highlight, { passive: true });
 
   const copyBtn = document.getElementById("copy-pob");
   if (copyBtn) {

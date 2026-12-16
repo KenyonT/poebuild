@@ -49,8 +49,9 @@
       <a class="build-card" href="build.html?id=${encodeURIComponent(b.id)}">
         <div class="tags"><span class="badge accent">${escapeHtml(b.ascendancy)}</span>${tags}</div>
         <h3>${escapeHtml(b.name)}</h3>
-        <div class="meta">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)} · Patch ${escapeHtml(b.patch)}</div>
+        <div class="meta">${escapeHtml(getClassName(b.class))} · ${escapeHtml(b.mainSkill)}</div>
         <p class="summary">${escapeHtml(b.summary)}</p>
+        <div class="card-foot"><span>Patch ${escapeHtml(b.patch)}${b.updated ? ` · ${formatDate(b.updated)}` : ""}</span><strong>Ver guia</strong></div>
       </a>`;
   }
 

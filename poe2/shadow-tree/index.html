@@ -19,8 +19,7 @@ button{cursor:pointer;font-weight:550}button:hover{background:var(--control-hove
 .tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 .8rem}
 [hidden]{display:none!important}
 label{display:flex;flex-direction:column;gap:.2rem;color:var(--muted)}
-.modes{display:flex;gap:5px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px;align-items:start}
 .frame,.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
 .frame{position:relative;overflow:hidden}
 canvas{display:block;width:100%;height:clamp(360px,64vh,760px);touch-action:none;background:var(--tree-floor);cursor:grab}
@@ -50,10 +49,6 @@ footer a{color:var(--accent)}
 <header><h1>Shadow Infiltrator 1.0</h1><p>Traps do Fubgun · Leveling e endgame</p></header>
 <div class="tools">
 <label>Variante<select id="variant"></select></label>
-<div class="modes" aria-label="Mapa em exibição">
-<button id="passives" type="button" aria-pressed="true">Passivas</button>
-<button id="ascendancy" type="button" aria-pressed="false">Ascendência</button>
-</div>
 <label id="scopeLabel">Pontos exibidos<select id="scope">
 <option value="all">Todos</option><option value="0">Geral</option>
 <option value="1">Geral + Set 1</option><option value="2">Geral + Set 2</option>
@@ -154,7 +149,8 @@ if (params.has('variante')) {
   const index = Number(params.get('variante'));
   if (Number.isInteger(index) && data.variants[index]) variantSelect.value = String(index);
 }
-if (params.get('aba') === 'ascendencia') mode = 'asc';
+// Passivas e ascendência ficam no mesmo mapa; ?aba=ascendencia só enquadra o disco.
+if (params.get('aba') === 'ascendencia') framing = 'asc';
 ascClass.value=panels.has(params.get('asc')) ? params.get('asc') : 'Shadow2';
 
 function displayNode(id) {
@@ -184,9 +180,9 @@ function update() {
     if (!active.has(entry.id)) active.set(entry.id,[]);
     active.get(entry.id).push(entry);
   }
-  const note = asc ? variant.note : entries.some(entry=>entry.isolated)
+  const note = [variant.note, entries.some(entry=>entry.isolated)
     ? 'O export inclui um nó de atributo sem ligação com o caminho desta etapa. Ele aparece com — na lista.'
-    : '';
+    : ''].filter(Boolean).join(' ');
   get('variantNote').textContent=note;
   get('variantNote').hidden=!note;
   selected = null;
@@ -195,8 +191,6 @@ function update() {
   get('scopeLabel').hidden = asc;
   scopeSelect.disabled = asc;
   get('scopeLabel').style.display = asc ? 'none' : '';
-  get('passives').setAttribute('aria-pressed',String(!asc));
-  get('ascendancy').setAttribute('aria-pressed',String(asc));
   get('source').href = variant.url;
   get('legend').replaceChildren(...sets.filter(([,ids])=>ids.length).map(([group])=>{
     const element=document.createElement('span');
@@ -212,7 +206,13 @@ function updateList() {
   const query = normalize(get('query').value.trim());
   const byAsc = mode==='asc';
   const currentAsc=ascClass.value;
-  let candidates=entries.filter(entry=>byAsc ? entry.group===3 : entry.group!==3);
+  let candidates=entries.filter(entry=>byAsc ? entry.group===3 : true);
+  // Ao explorar outra ascendência no disco, a lista inclui os nós dela.
+  if(!byAsc && currentAsc!=='Shadow2') {
+    candidates=candidates.concat(Object.entries(graph.nodes)
+      .filter(([,node])=>node[6]===currentAsc)
+      .map(([id])=>({id,group:3,code:'',color:panels.get(currentAsc).color})));
+  }
   if(byAsc && (currentAsc!=='Shadow2' || query)) {
     candidates=Object.entries(graph.nodes).flatMap(([id,node])=>{
       if(currentAsc && node[6]!==currentAsc)return [];
@@ -303,7 +303,7 @@ function fitScale([left,right,top,bottom]) {
 function fit() {
   const full=mode==='map' && framing==='whole';
   let bounds=mainBounds;
-  if(mode==='asc') {
+  if(mode==='asc' || framing==='asc') {
     bounds=[-1420,1420,-1420,1420];
   } else if(!full) {
     bounds=boundsOf([root,...active.keys()].filter(id=>!graph.nodes[id][6]).map(id=>graph.nodes[id]));
@@ -544,11 +544,12 @@ canvas.addEventListener('pointerup',event=>{
       if(length<distance){closest=id;distance=length;}
     }
     const inDisc=Math.hypot(x-offsetX,y-offsetY)<=centerRadius*scale;
-    if(inDisc && mode!=='asc') {
-      mode='asc';
-      update();
-    } else if(closest && (!inDisc || graph.nodes[closest][6])) {
+    if(closest && (!inDisc || graph.nodes[closest][6])) {
       choose(closest);
+    } else if(inDisc && framing!=='asc') {
+      // Clique no disco: aproxima a ascendência sem trocar de visão.
+      framing='asc';
+      fit();
     }
   }
   pointer=null;
@@ -564,9 +565,7 @@ get('minus').addEventListener('click',()=>zoom(.78));
 get('plus').addEventListener('click',()=>zoom(1.28));
 get('fit').addEventListener('click',()=>{framing='whole';mode='map';update();});
 get('focusBuild').addEventListener('click',()=>{framing='build';mode='map';update();});
-get('passives').addEventListener('click',()=>{mode='map';update();});
-get('ascendancy').addEventListener('click',()=>{mode='asc';update();});
-ascClass.addEventListener('change',()=>{mode='asc';update();});
+ascClass.addEventListener('change',()=>{framing='asc';update();});
 variantSelect.addEventListener('change',()=>{
   update();
   if(parent!==window) parent.postMessage({type:'poebuild-shadow-tree-changed',index:Number(variantSelect.value)},location.origin);

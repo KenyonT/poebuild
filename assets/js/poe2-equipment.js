@@ -1,4 +1,6 @@
-// Painel de equipamento por conjunto de armas.
+// Painel de equipamento por conjunto de armas, no layout de inventário do jogo.
+// Não há item selecionado: a ficha aparece ao passar o mouse, ao focar pelo teclado
+// ou ao tocar no item em telas de toque.
 (function () {
   const armorSlots = {
     main: "Mão principal", helmet: "Elmo", amulet: "Amuleto", off: "Mão secundária",
@@ -6,10 +8,18 @@
     ring1: "Anel 1", ring2: "Anel 2", belt: "Cinto",
   };
   const utilitySlots = {
-    life: "Vida", thawing: "Charm 1", axe: "Charm 2", dousing: "Charm 3", mana: "Mana",
+    life: "Frasco de vida", thawing: "Charm 1", axe: "Charm 2", dousing: "Charm 3", mana: "Frasco de mana",
   };
   const slotLabels = { ...armorSlots, ...utilitySlots };
   const itemArt = "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/";
+
+  // Cor da borda pela raridade, como no jogo. O campo "rarity" do item tem prioridade.
+  function rarityOf(slot, item) {
+    if (item.rarity) return item.rarity;
+    if (/único/i.test(item.kind ?? "")) return "unique";
+    if (slot in utilitySlots) return "magic";
+    return "rare";
+  }
 
   function renderItemStats(item) {
     if (!item?.requires) return "";
@@ -17,7 +27,7 @@
       ${item.stats.length ? `<dl>${item.stats.map(([label, value]) =>
         `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>` : ""}
       <p class="equipment-requirement"><strong>Requisitos</strong> ${escapeHtml(item.requires)}</p>
-      ${[item.implicit, item.mods].filter(lines => lines.length).map(lines => `<ul>
+      ${[item.implicit, item.mods].filter(lines => lines?.length).map(lines => `<ul>
         ${lines.map(line => `<li>${escapeHtml(line)}</li>`).join("")}
       </ul>`).join("")}
     </div>`;
@@ -27,34 +37,25 @@
     const { sets, shared, items, sourceSection } = equipment;
     const gearBySlot = new Map(gear.map(({ slot, notes }) => [slot, notes]));
     let setIndex = 0;
-    let activeSlot = "main";
     const getItem = (slot) => items[sets[setIndex].weapons[slot] ?? shared[slot]];
 
     root.innerHTML = `
-      <div class="equipment-setbar">
+      <div class="equipment-panel">
         <div class="equipment-sets" role="group" aria-label="Conjunto de armas">
           ${sets.map(({ label, role }, index) => `
-            <button type="button" data-set="${index}" aria-pressed="${index === 0}">
-              <strong>${escapeHtml(label)}</strong><span>${escapeHtml(role)}</span>
-            </button>`).join("")}
+            <button type="button" data-set="${index}" aria-pressed="${index === 0}" title="${escapeHtml(role)}">${escapeHtml(label)}</button>`).join("")}
         </div>
-      </div>
-      <div class="equipment-layout">
-        <div>
-          <div class="equipment-board" role="group" aria-label="Armas, armadura e acessórios"></div>
-          <div class="equipment-utility" role="group" aria-label="Frascos e Charms"></div>
-        </div>
-        <div class="equipment-inspector">
-          <div data-item-detail aria-live="polite" aria-atomic="true"></div>
-          <a data-equipment-source target="_blank" rel="noopener">Ver conjunto no Mobalytics</a>
-        </div>
+        <p class="equipment-set-role" aria-live="polite"></p>
+        <div class="equipment-board" role="group" aria-label="Armas, armadura e acessórios"></div>
+        <div class="equipment-utility" role="group" aria-label="Frascos e Charms"></div>
+        <p class="equipment-hint"><span class="hint-mouse">Passe o mouse sobre um item para ver os atributos.</span><span class="hint-touch">Toque em um item para ver os atributos.</span> <a data-equipment-source target="_blank" rel="noopener">Ver conjunto no Mobalytics</a></p>
       </div>
       <div class="equipment-tooltip" id="equipment-item-tooltip" role="tooltip" hidden></div>`;
 
     const setButtons = [...root.querySelectorAll("button[data-set]")];
+    const roleText = root.querySelector(".equipment-set-role");
     const board = root.querySelector(".equipment-board");
     const utility = root.querySelector(".equipment-utility");
-    const detail = root.querySelector("[data-item-detail]");
     const source = root.querySelector("[data-equipment-source]");
     const tooltip = root.querySelector(".equipment-tooltip");
 
@@ -66,92 +67,95 @@
     }
 
     function showTooltip(anchor) {
-      const item = getItem(anchor.dataset.slot);
-      if (!item?.requires || tooltipAnchor === anchor) return;
+      const slot = anchor.dataset.slot;
+      const item = getItem(slot);
+      if (!item || tooltipAnchor === anchor) return;
       hideTooltip();
+      const notes = item.notes ?? gearBySlot.get(item.gearSlot);
+      tooltip.dataset.rarity = rarityOf(slot, item);
       tooltip.innerHTML = `<header><strong>${escapeHtml(item.name)}</strong>
-        <span>${escapeHtml(item.kind)}</span></header>${renderItemStats(item)}`;
+        <span>${escapeHtml(item.kind ?? slotLabels[slot])}</span></header>
+        ${renderItemStats(item)}
+        ${notes ? `<p class="equipment-notes">${escapeHtml(notes)}</p>` : ""}`;
       tooltip.hidden = false;
+      // Ao lado do item: à direita se couber, senão à esquerda, senão abaixo.
       const bounds = anchor.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = tooltip;
       const margin = 8;
-      const boardRight = board.getBoundingClientRect().right + margin;
-      const right = bounds.right;
-      const left = bounds.left - width;
-      const x = boardRight + width <= innerWidth - margin ? boardRight
-        : right + width <= innerWidth - margin ? right : left;
+      let x = bounds.right + margin;
+      let y = bounds.top;
+      if (x + width > innerWidth - margin) x = bounds.left - width - margin;
+      if (x < margin) {
+        x = Math.min(Math.max(margin, bounds.left), innerWidth - width - margin);
+        y = bounds.bottom + margin;
+        if (y + height > innerHeight - margin) y = bounds.top - height - margin;
+      }
       tooltip.style.left = `${Math.max(margin, x)}px`;
-      tooltip.style.top = `${Math.max(margin, Math.min(bounds.top, innerHeight - height - margin))}px`;
+      tooltip.style.top = `${Math.max(margin, Math.min(y, innerHeight - height - margin))}px`;
       anchor.setAttribute("aria-describedby", tooltip.id);
       tooltipAnchor = anchor;
     }
 
-    function handleLeave(event) {
-      if (!tooltipAnchor || tooltipAnchor.contains(event.relatedTarget)) return;
-      hideTooltip();
-    }
+    const slotFrom = target => target.closest?.("[data-slot]");
 
     root.addEventListener("pointerover", event => {
       if (event.pointerType === "touch") return;
-      const anchor = event.target.closest("button[data-slot]");
+      const anchor = slotFrom(event.target);
       if (anchor) showTooltip(anchor);
     });
-    root.addEventListener("pointerout", handleLeave);
-    root.addEventListener("focusin", event => {
-      if (event.target.matches("button[data-slot]:focus-visible")) showTooltip(event.target);
+    root.addEventListener("pointerout", event => {
+      if (event.pointerType === "touch" || !tooltipAnchor || tooltipAnchor.contains(event.relatedTarget)) return;
+      hideTooltip();
     });
-    root.addEventListener("focusout", handleLeave);
+    // Em telas de toque não existe "passar o mouse": um toque abre a ficha e outro fecha.
+    root.addEventListener("pointerup", event => {
+      if (event.pointerType !== "touch") return;
+      const anchor = slotFrom(event.target);
+      if (anchor && anchor === tooltipAnchor) hideTooltip();
+      else if (anchor) showTooltip(anchor);
+    });
+    document.addEventListener("pointerdown", event => {
+      if (tooltipAnchor && !slotFrom(event.target)) hideTooltip();
+    });
+    root.addEventListener("focusin", event => {
+      const anchor = slotFrom(event.target);
+      if (anchor?.matches(":focus-visible")) showTooltip(anchor);
+    });
+    root.addEventListener("focusout", event => {
+      if (tooltipAnchor && !tooltipAnchor.contains(event.relatedTarget)) hideTooltip();
+    });
     root.addEventListener("keydown", event => {
       if (event.key === "Escape") hideTooltip();
     });
     window.addEventListener("resize", hideTooltip);
-    window.addEventListener("scroll", event => {
-      if (event.target !== tooltip) hideTooltip();
-    }, true);
+    window.addEventListener("scroll", hideTooltip, { passive: true, capture: true });
 
     function renderSlot(slot) {
       const label = slotLabels[slot];
       const item = getItem(slot);
-      return `<button type="button" class="equipment-slot${item ? "" : " is-empty"}"
-        data-slot="${slot}" aria-label="${escapeHtml(`${label}: ${item?.name ?? "Vazio"}`)}"
-        aria-pressed="${slot === activeSlot}">
-        <span class="equipment-slot-art">${item ? `<img src="${escapeHtml(itemArt + item.art)}" alt="" loading="lazy">` : "Vazio"}</span>
-        <span class="equipment-slot-label">${escapeHtml(label)}</span>
-      </button>`;
-    }
-
-    function renderDetail() {
-      const item = getItem(activeSlot);
-      const notes = item?.notes ?? gearBySlot.get(item?.gearSlot);
-      detail.innerHTML = `
-        <p class="equipment-detail-slot">${escapeHtml(slotLabels[activeSlot])} · ${escapeHtml(sets[setIndex].label)}</p>
-        <h4>${escapeHtml(item?.name ?? "Espaço vazio")}</h4>
-        ${renderItemStats(item)}
-        ${notes ? `<p>${escapeHtml(notes)}</p>` : item ? "" : "<p>Este espaço está livre no conjunto selecionado.</p>"}`;
+      if (!item) {
+        return `<div class="equipment-slot slot-${slot} is-empty" aria-label="${escapeHtml(`${label}: vazio`)}" role="img"></div>`;
+      }
+      return `<div class="equipment-slot slot-${slot} rarity-${rarityOf(slot, item)}" data-slot="${slot}" tabindex="0"
+        role="img" aria-label="${escapeHtml(`${label}: ${item.name}`)}">
+        <img src="${escapeHtml(itemArt + item.art)}" alt="" loading="lazy" decoding="async">
+      </div>`;
     }
 
     function renderSet(index) {
       hideTooltip();
       setIndex = index;
       setButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+      roleText.textContent = sets[index].role ?? "";
       board.innerHTML = Object.keys(armorSlots).map(renderSlot).join("");
       utility.innerHTML = Object.keys(utilitySlots).map(renderSlot).join("");
       const url = new URL(sourceUrl);
       if (index === 1) url.searchParams.set("weaponSet", "set2");
       url.hash = sourceSection;
       source.href = url.href;
-      renderDetail();
     }
 
     setButtons.forEach((button, index) => button.addEventListener("click", () => renderSet(index)));
-    root.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-slot]");
-      if (!button) return;
-      root.querySelector("button[data-slot][aria-pressed=true]")?.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-pressed", "true");
-      activeSlot = button.dataset.slot;
-      renderDetail();
-    });
     renderSet(0);
   }
 

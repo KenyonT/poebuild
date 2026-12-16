@@ -624,81 +624,88 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
 .endgame-table { overflow-x: auto; }
 .gem-purpose { color: var(--text-muted); font-size: .9rem; margin: 0 0 8px; }
 
-/* Equipamento de endgame */
-.equipment-setbar { margin: 18px 0 12px; }
-.equipment-sets { display: flex; flex-wrap: wrap; gap: 8px; }
-.equipment-sets button {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font: inherit;
-  cursor: pointer;
-}
-.equipment-sets button strong { color: var(--text); }
-.equipment-sets button span { font-size: .8rem; }
-.equipment-sets button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.equipment-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(180px, 1fr); gap: 14px; align-items: start; }
-.equipment-board, .equipment-utility { display: grid; gap: 6px; }
-.equipment-board {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 75px;
-  grid-template-areas:
-    "main helmet amulet off"
-    "main body body off"
-    "gloves body body boots"
-    "ring1 ring2 belt belt";
-}
-.equipment-utility { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 64px; margin-top: 6px; }
-.equipment-board [data-slot="main"] { grid-area: main; }
-.equipment-board [data-slot="off"] { grid-area: off; }
-.equipment-board [data-slot="helmet"] { grid-area: helmet; }
-.equipment-board [data-slot="amulet"] { grid-area: amulet; }
-.equipment-board [data-slot="body"] { grid-area: body; }
-.equipment-board [data-slot="gloves"] { grid-area: gloves; }
-.equipment-board [data-slot="boots"] { grid-area: boots; }
-.equipment-board [data-slot="ring1"] { grid-area: ring1; }
-.equipment-board [data-slot="ring2"] { grid-area: ring2; }
-.equipment-board [data-slot="belt"] { grid-area: belt; }
-.equipment-slot {
+/* Equipamento de endgame — layout de inventário no estilo do planner do Mobalytics */
+.equipment-panel {
+  --eq-gap: 6px;
+  --eq-cell: calc((min(100cqw, 470px) - 7 * var(--eq-gap)) / 8);
+  container-type: inline-size;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-width: 0;
-  padding: 4px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
+  justify-items: center;
+  margin: 18px 0 12px;
+  padding: 16px 14px 14px;
+  border: 1px solid #34344d;
+  border-radius: var(--radius);
+  background: #1f1f30;
+}
+.equipment-sets {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
   border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--text);
+  background: #2a2a3e;
+}
+.equipment-sets button {
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #a3a3bd;
   font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
   cursor: pointer;
 }
-.equipment-slot:hover { background: var(--surface-3); }
-.equipment-slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.equipment-slot.is-empty { border-style: dashed; }
-.equipment-slot-art { display: grid; place-items: center; min-height: 0; color: var(--text-muted); font-size: .75rem; }
-.equipment-slot-art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.equipment-slot-label { padding: 3px 1px 0; font-size: .69rem; line-height: 1.15; overflow-wrap: anywhere; }
-.equipment-inspector { padding: 15px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
-.equipment-inspector h4 { margin-bottom: 8px; }
-.equipment-inspector p { margin: 0 0 10px; color: var(--text-muted); font-size: .9rem; }
-.equipment-inspector .equipment-detail-slot { font-size: .78rem; }
-.equipment-inspector > a { font-size: .85rem; }
+.equipment-sets button:hover { color: var(--text); }
+.equipment-sets button[aria-pressed="true"] { background: #3c3c55; color: #fff; }
+.equipment-set-role { margin: 6px 0 14px; color: #8e8ea8; font-size: .8rem; min-height: 1.2em; }
+.equipment-board, .equipment-utility { display: grid; gap: var(--eq-gap); }
+.equipment-board {
+  grid-template-columns: repeat(8, var(--eq-cell));
+  grid-auto-rows: var(--eq-cell);
+}
+.equipment-board .slot-main   { grid-area: 1 / 1 / span 4 / span 2; }
+.equipment-board .slot-helmet { grid-area: 1 / 4 / span 2 / span 2; }
+.equipment-board .slot-amulet { grid-area: 3 / 6; }
+.equipment-board .slot-off    { grid-area: 1 / 7 / span 4 / span 2; }
+.equipment-board .slot-body   { grid-area: 3 / 4 / span 3 / span 2; }
+.equipment-board .slot-ring1  { grid-area: 4 / 3; }
+.equipment-board .slot-ring2  { grid-area: 4 / 6; }
+.equipment-board .slot-gloves { grid-area: 5 / 2 / span 2 / span 2; }
+.equipment-board .slot-boots  { grid-area: 5 / 6 / span 2 / span 2; }
+.equipment-board .slot-belt   { grid-area: 6 / 4 / span 1 / span 2; }
+.equipment-utility {
+  grid-template-columns: repeat(5, var(--eq-cell));
+  grid-template-rows: repeat(2, var(--eq-cell));
+  align-items: center;
+  margin-top: calc(var(--eq-gap) * 3);
+}
+.equipment-utility .slot-life, .equipment-utility .slot-mana { grid-row: span 2; height: 100%; }
+.equipment-utility .equipment-slot:not(.slot-life):not(.slot-mana) { grid-row: 1 / span 2; height: var(--eq-cell); }
+.equipment-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 6%;
+  border: 1px solid var(--rarity, #3a3a52);
+  background: linear-gradient(180deg, #23232f 0%, #2e2e2a 55%, #45432c 100%);
+  outline-offset: 2px;
+}
+.equipment-slot[data-slot] { cursor: help; transition: filter .12s, box-shadow .12s; }
+.equipment-slot[data-slot]:hover,
+.equipment-slot[data-slot]:focus-visible,
+.equipment-slot[aria-describedby] { filter: brightness(1.18); box-shadow: 0 0 0 1px var(--rarity), 0 0 14px color-mix(in srgb, var(--rarity) 35%, transparent); }
+.equipment-slot.is-empty { background: #262638; border-color: #34344a; }
+.equipment-slot img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+.equipment-slot.rarity-rare { --rarity: #e7e35b; }
+.equipment-slot.rarity-magic { --rarity: #8888ff; background: linear-gradient(180deg, #23232f 0%, #29293d 60%, #34345a 100%); }
+.equipment-slot.rarity-unique { --rarity: #c06a2b; background: linear-gradient(180deg, #23232f 0%, #33292a 60%, #4f3324 100%); }
+.equipment-slot.rarity-normal { --rarity: #c8c8c8; }
+.equipment-hint { margin: 14px 0 0; color: #8e8ea8; font-size: .82rem; text-align: center; }
+.equipment-hint a { white-space: nowrap; }
 .equipment-priorities { margin-top: 16px; }
 .equipment-priorities summary { cursor: pointer; font-weight: 600; }
 .equipment-priorities .endgame-table { margin-top: 8px; }
-@media (max-width: 910px) {
-  .equipment-layout { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 420px) {
-  .equipment-board { grid-auto-rows: 65px; }
-  .equipment-utility { grid-auto-rows: 56px; }
-}
 
 .equipment-tooltip {
   position: fixed;
@@ -708,13 +715,17 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
   max-height: calc(100dvh - 16px);
   overflow: auto;
   padding: 12px 14px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--tooltip-rarity, var(--accent));
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: 0 10px 32px rgb(0 0 0 / 40%);
+  background: #17171f;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 50%);
 }
+.equipment-tooltip[data-rarity="rare"] { --tooltip-rarity: #e7e35b; }
+.equipment-tooltip[data-rarity="magic"] { --tooltip-rarity: #8888ff; }
+.equipment-tooltip[data-rarity="unique"] { --tooltip-rarity: #c06a2b; }
+.equipment-tooltip .equipment-notes { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--border-strong); color: var(--text-muted); font-size: .82rem; }
 .equipment-tooltip header { display: grid; gap: 2px; margin-bottom: 8px; }
-.equipment-tooltip header strong { color: var(--accent-strong); }
+.equipment-tooltip header strong { color: var(--tooltip-rarity, var(--accent-strong)); }
 .equipment-tooltip header span { color: var(--text-muted); font-size: .82rem; }
 .equipment-item-stats { font-size: .82rem; line-height: 1.42; }
 .equipment-item-stats dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; margin: 0 0 8px; }
@@ -724,4 +735,13 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
 .equipment-item-stats .equipment-requirement strong { display: block; color: var(--text-muted); font-weight: 500; }
 .section .equipment-item-stats ul { list-style: none; margin: 0 0 8px; padding: 7px 0 0; border-top: 1px solid var(--border-strong); }
 .section .equipment-item-stats li { margin: 0 0 4px; color: #bbcaed; }
-.equipment-inspector .equipment-item-stats { margin-bottom: 10px; }
+.equipment-utility .slot-life { grid-column: 1; }
+.equipment-utility .slot-thawing { grid-column: 2; }
+.equipment-utility .slot-axe { grid-column: 3; }
+.equipment-utility .slot-dousing { grid-column: 4; }
+.equipment-utility .slot-mana { grid-column: 5; }
+.equipment-hint .hint-touch { display: none; }
+@media (hover: none) {
+  .equipment-hint .hint-mouse { display: none; }
+  .equipment-hint .hint-touch { display: inline; }
+}

@@ -97,14 +97,7 @@ main { flex: 1; padding: 36px 0 72px; }
   letter-spacing: -.02em;
   color: var(--text);
 }
-.logo::before {
-  content: "";
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--accent-strong), var(--accent) 55%, #c9771f);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset;
-}
+.logo img { display: block; width: 36px; height: auto; }
 .logo span { color: var(--text-muted); font-weight: 500; }
 .logo:hover { color: var(--text); }
 
@@ -600,7 +593,7 @@ table.data th { color: var(--text-faint); font-weight: 600; font-size: .74rem; t
 }
 @media (max-width: 520px) {
   .logo { font-size: .98rem; gap: 8px; }
-  .logo::before { width: 18px; height: 18px; }
+  .logo img { width: 30px; }
   .nav a { padding: 6px 8px; font-size: .88rem; }
 }
 

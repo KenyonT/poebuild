@@ -297,19 +297,23 @@ a.game-tile:hover::after { transform: translateX(4px); }
 .build-card:hover .build-card-art img { opacity: .62; transform: translateX(11%); }
 .build-card-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface) 38%, transparent 80%); transition: background .2s; }
 .build-card:hover .build-card-art::after { background: linear-gradient(to top, var(--surface-2) 38%, transparent 80%); }
-.build-card[href$="?id=cyclone-duelist-ronarray-1-0"] .build-card-art img {
+.build-card--cover .build-card-art img {
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  opacity: .95;
+  object-position: center 20%;
+  opacity: .6;
   transform: none;
   -webkit-mask-image: none;
   mask-image: none;
 }
-.build-card[href$="?id=cyclone-duelist-ronarray-1-0"] .build-card-art::after {
-  background: linear-gradient(to top, var(--surface) 12%, rgba(16, 18, 22, .82) 43%, transparent 76%);
+.build-card--cover:hover .build-card-art img { opacity: .72; transform: none; }
+.build-card--cover .build-card-art::after,
+.build-card--cover:hover .build-card-art::after {
+  background:
+    linear-gradient(to bottom, rgba(20, 23, 28, .75), transparent 30%),
+    linear-gradient(to top, var(--surface) 40%, rgba(20, 23, 28, .6) 62%, transparent 85%);
 }
 .build-card h3 { margin-top: auto; padding-top: 56px; font-size: 1.3rem; letter-spacing: -.02em; }
 .build-card--art h3 { padding-top: 96px; }
@@ -347,12 +351,12 @@ a.game-tile:hover::after { transform: translateX(4px); }
   -webkit-mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
   mask-image: radial-gradient(closest-side circle at 50% 50%, #000 62%, transparent 96%);
 }
-.build-hero[data-build="cyclone-duelist-ronarray-1-0"] .build-hero-art {
+.build-hero--cover .build-hero-art {
   width: min(68%, 1140px);
   opacity: .93;
   mask-image: linear-gradient(90deg, transparent, #000 30%, #000 88%, transparent);
 }
-.build-hero[data-build="cyclone-duelist-ronarray-1-0"] .build-hero-art img {
+.build-hero--cover .build-hero-art img {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -442,6 +446,14 @@ a.game-tile:hover::after { transform: translateX(4px); }
 .jump a:hover { color: var(--amber-hi); }
 
 /* ---------- Componentes de conteúdo ---------- */
+.variant-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-left: 2px solid var(--amber); background: var(--surface); }
+.variant-switch p { margin: 0; color: var(--text); font-weight: 600; }
+.variant-switch small { display: block; color: var(--text-3); font-size: .8rem; font-weight: 500; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--bg); border: 1px solid var(--line-2); }
+.segmented button { min-height: 36px; padding: 0 16px; border: 0; background: transparent; color: var(--text-2); font: 600 .88rem var(--font); cursor: pointer; transition: background .15s, color .15s; }
+.segmented button:hover { color: var(--text); background: var(--surface-3); }
+.segmented button[aria-pressed="true"] { background: var(--amber); color: #16110a; }
+
 .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .verdict-col { padding: 20px 22px; border-top: 2px solid var(--line-2); background: var(--surface); }
 .verdict-col h3 { margin-bottom: 12px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -619,7 +631,7 @@ a.game-tile:hover::after { transform: translateX(4px); }
 .checklist legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; color: var(--text-2); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .checklist-meter { clear: both; height: 3px; margin-bottom: 6px; background: var(--surface-3); }
 .checklist-meter span { display: block; height: 100%; background: var(--green); transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform .3s var(--ease); }
-.checklist label { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .93rem; cursor: pointer; }
+.checklist label { clear: both; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .93rem; cursor: pointer; }
 .checklist label:hover span { color: #fff; }
 .checklist input {
   display: grid;
@@ -790,7 +802,7 @@ a.game-tile:hover::after { transform: translateX(4px); }
   .site-nav .soon { display: none; }
   .build-hero-art { width: 100%; opacity: .55; }
   .build-hero-art img { top: 26%; right: -34%; width: 120%; }
-  .build-hero[data-build="cyclone-duelist-ronarray-1-0"] .build-hero-art {
+  .build-hero--cover .build-hero-art {
     inset-inline-end: -23%;
     width: 105%;
     opacity: .43;

@@ -20,7 +20,7 @@ window.POE2_BUILDS = [
       "Endgame"
     ],
     "playstyle": "À distância",
-    "budget": "baixo",
+    "budget": "Baixo",
     "summary": "Leveling de Shadow com gelo e Impale, seguido de Cluster Trap para chefes e Null Trap para mapas.",
     "overview": "Na campanha, Shrapnel Trap prepara Impales, Freezing Trap acumula congelamento e Concussive Trap é o golpe forte contra o chefe congelado. Nos mapas, a versão de armadilhas muda para Cluster Trap com Maligaro’s Workshop. A opção de arco do Fubgun é uma transição posterior e tem um planner próprio.",
     "pros": [
@@ -1179,7 +1179,7 @@ window.POE2_BUILDS = [
       "Frio"
     ],
     "playstyle": "À distância",
-    "budget": "baixo na campanha",
+    "budget": "Baixo na campanha",
     "summary": "Comece com Lightning Arrow, troque para Ice Shot no nível 14 e use Snipe contra chefes congelados. Inclui três variantes de mapas.",
     "overview": "Use Ice Shot para limpar grupos e congelar alvos. Contra inimigos resistentes, prepare Freezing Mark e use Barrage para repetir um Snipe no timing perfeito. Nos mapas, a rota progride de Vida e Evasão para a opção híbrida com Energy Shield.",
     "pros": [
@@ -1817,7 +1817,7 @@ window.POE2_BUILDS = [
       "Ato 3 · Aggorat · Blood Sacrifice — +2 pontos",
       "Ato 3 · The Azak Bog · Ignagduk — +30 Spirit",
       "Ato 3 · Jiquani’s Machinarium · Blackjaw — +10% resistência a fogo",
-      "Ato 3 · Venom Crypts · Venom Draught, entregue a Servi — Escolha 25% de aumento no limiar de atordoamento, 30% de aumento no limiar de afecções elementais ou 25% de aumento na regeneração de mana. A lista de recompensas da Ice Shot Deadeye indica o limiar de atordoamento.",
+      "Ato 3 · Venom Crypts · Venom Draught, entregue a Servi — Escolha 25% de aumento no limiar de atordoamento, 30% de aumento no limiar de afecções elementais ou 25% de aumento na regeneração de mana. Para esta build, escolha o limiar de atordoamento.",
       "Ato 3 · The Molten Vault — Reforging Bench",
       "Ato 4 · Journey’s End · Omniphobia — +2 pontos",
       "Ato 4 · Trial of the Ancestors · Yama the White — +2 pontos",

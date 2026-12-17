@@ -79,6 +79,11 @@
         <a href="#habilidades">Gemas</a>
         <a href="#arvore-endgame">Árvore</a>
       </nav>
+      ${g.variants ? `
+      <div class="variant-switch">
+        <p>Variante de endgame <small>muda equipamentos, gemas e árvore</small></p>
+        <div class="segmented" role="group" aria-label="Variante de endgame">${g.variants.map((variant, index) => `<button type="button" data-endgame-variant="${index}" aria-pressed="${index === 0}">${escapeHtml(variant.label)}</button>`).join("")}</div>
+      </div>` : ""}
 
       <div class="block">
         <h3>Como fazer a transição</h3>
@@ -99,9 +104,7 @@
       <div class="block" id="equipamentos-endgame">
         <h3>Equipamentos de endgame</h3>
         <p>${escapeHtml(g.gearIntro ?? "Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.")}</p>
-        ${g.variants ? `<div class="actions" role="group" aria-label="Variantes de endgame">${g.variants.map((variant, index) => `<button class="button" type="button" data-endgame-variant="${index}" aria-pressed="${index === 0}">${escapeHtml(variant.label)}</button>`).join("")}</div><div id="endgame-variant-gems" aria-live="polite"></div>` : ""}
         ${g.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
-        ${g.variants ? "" : `<p>${escapeHtml(g.gemCapacity)}</p>${gemGroups(build.skills)}`}
         <details class="disclosure" open>
           <summary>Prioridades de cada peça</summary>
           ${gearTable(g.gear)}
@@ -110,7 +113,9 @@
 
       <div class="block" id="habilidades">
         <h3>Gemas e suportes de endgame</h3>
-
+        ${g.variants
+          ? '<div id="endgame-variant-gems" aria-live="polite"></div>'
+          : `${g.gemCapacity ? `<p>${escapeHtml(g.gemCapacity)}</p>` : ""}${gemGroups(build.skills)}`}
       </div>
 
       <div class="block" id="arvore-endgame">
@@ -255,7 +260,7 @@
   ].filter(([, value]) => value);
 
   root.innerHTML = `
-    <header class="build-hero${build.cardArt ? " build-hero--art" : ""}" data-build="${escapeHtml(build.id)}">
+    <header class="build-hero${build.cardArt ? " build-hero--art" : ""}${build.cardArt && build.cardArtFit === "cover" ? " build-hero--cover" : ""}">
       ${build.cardArt ? `<div class="build-hero-art" aria-hidden="true"><img src="${escapeHtml(`../${build.cardArt}`)}" alt="" decoding="async"></div>` : ""}
       <div class="wrap build-hero-inner">
         <nav class="crumbs" aria-label="Você está em"><a href="index.html">Builds de PoE 2</a><span aria-hidden="true">/</span><span>${escapeHtml(build.ascendancy)}</span></nav>
@@ -320,7 +325,6 @@
       currentEndgame = index;
       controls.forEach((button, i) => {
         button.setAttribute("aria-pressed", String(i === index));
-        button.classList.toggle("button--primary", i === index);
       });
       equipment?.selectVariant(variant.equipment, treeConfig?.stages[variant.treeIndex]?.mobalyticsUrl);
       container.innerHTML = `<p>${escapeHtml(variant.description)}</p>${gemGroups(variant.skills)}`;

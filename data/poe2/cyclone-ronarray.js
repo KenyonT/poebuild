@@ -4,6 +4,7 @@ window.POE2_BUILDS.push({
   "class": "Duelist",
   "ascendancy": "Master at Arms",
   "cardArt": "assets/img/ascendancies/master-at-arms.jpg",
+  "cardArtFit": "cover",
   "mainSkill": "Charged Slash / Cyclone",
   "patch": "1.0",
   "updated": "2026-12-17",
@@ -13,8 +14,8 @@ window.POE2_BUILDS.push({
     "Cyclone",
     "Endgame"
   ],
-  "playstyle": "corpo a corpo",
-  "budget": "baixo",
+  "playstyle": "Corpo a corpo",
+  "budget": "Baixo",
   "summary": "Leveling com Charged Slash, transição para Cyclone com duas posturas e endgame físico de espada de duas mãos.",
   "overview": "Comece segurando Bloodied Blade para ativar Ready Stance e solte Charged Slash para limpar. Quando conseguir preparar as duas posturas com Engage e Gladiator’s Prowess, use Cyclone como ataque principal. O Set 1 fica com a espada de duas mãos e o Set 3 prepara suas cargas.",
   "pros": [

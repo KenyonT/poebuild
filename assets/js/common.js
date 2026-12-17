@@ -26,7 +26,7 @@ function renderBuildCard(b, base) {
   const root = base ? "" : "../";
   const art = b.cardArt ? `${root}${b.cardArt}` : "";
   return `
-    <a class="build-card${art ? " build-card--art" : ""}" href="${base}build.html?id=${encodeURIComponent(b.id)}">
+    <a class="build-card${art ? " build-card--art" : ""}${art && b.cardArtFit === "cover" ? " build-card--cover" : ""}" href="${base}build.html?id=${encodeURIComponent(b.id)}">
       ${art ? `<div class="build-card-art" aria-hidden="true"><img src="${escapeHtml(art)}" alt="" width="760" height="760" loading="lazy" decoding="async"></div>` : ""}
       <div class="chips">
         <span class="chip chip--accent">${escapeHtml(b.ascendancy)}</span>

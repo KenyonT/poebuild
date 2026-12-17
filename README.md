@@ -35,6 +35,15 @@ Abra `index.html` direto no navegador, ou sirva a pasta:
 python3 -m http.server 8000
 ```
 
+## Arquivo de dados próprio
+
+Se a build ficar em um arquivo separado (como `data/poe2/cyclone-ronarray.js`),
+inclua o `<script>` logo depois de `builds.js` nas três páginas que listam
+builds: `index.html`, `poe2/index.html` e `poe2/build.html`.
+
+Arte de ascendência redonda (o padrão) é esfumada em círculo. Para arte
+retangular, use `"cardArtFit": "cover"` na build.
+
 ## Árvore passiva de uma build
 
 O modelo base para novas builds é a [árvore da Ice Shot Deadeye](poe2/ice-shot-tree/index.html).

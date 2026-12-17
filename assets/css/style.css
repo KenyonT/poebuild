@@ -297,6 +297,20 @@ a.game-tile:hover::after { transform: translateX(4px); }
 .build-card:hover .build-card-art img { opacity: .62; transform: translateX(11%); }
 .build-card-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface) 38%, transparent 80%); transition: background .2s; }
 .build-card:hover .build-card-art::after { background: linear-gradient(to top, var(--surface-2) 38%, transparent 80%); }
+.build-card[href$="?id=cyclone-duelist-ronarray-1-0"] .build-card-art img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .95;
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.build-card[href$="?id=cyclone-duelist-ronarray-1-0"] .build-card-art::after {
+  background: linear-gradient(to top, var(--surface) 12%, rgba(16, 18, 22, .82) 43%, transparent 76%);
+}
 .build-card h3 { margin-top: auto; padding-top: 56px; font-size: 1.3rem; letter-spacing: -.02em; }
 .build-card--art h3 { padding-top: 96px; }
 .build-card-skill { margin: 6px 0 0; color: var(--amber-hi); font-size: .88rem; font-weight: 600; }

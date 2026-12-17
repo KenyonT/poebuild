@@ -328,10 +328,12 @@ function showDetails() {
 function choose(id,center=false) {
   selected=id;
   if(center){
-    const [x,y]=graph.nodes[id];
-    scale=Math.max(scale,graph.nodes[id][6] ? wholeScale*7 : wholeScale*4,initialScale*1.15);
-    offsetX=width/2-x*scale;
-    offsetY=height/2-y*scale;
+    // Mantém o zoom escolhido; só move o mapa se o nó estiver fora da tela.
+    const [x,y]=screen(id), margin=40;
+    if(x<margin || x>width-margin || y<margin || y>height-margin){
+      offsetX+=width/2-x;
+      offsetY+=height/2-y;
+    }
   }
   showDetails();
   for(const button of get('list').querySelectorAll('button[data-node-id]')) {
@@ -552,8 +554,12 @@ function draw() {
       });
     }
     if(selected===id){
+      // Com o mapa afastado o nó é minúsculo: o anel tem tamanho mínimo para ser achado.
+      const ring=Math.max(radius+4,9);
+      context.strokeStyle='#0b0c0f';context.lineWidth=5;
+      context.beginPath();context.arc(x,y,ring,0,Math.PI*2);context.stroke();
       context.strokeStyle='#ffffff';context.lineWidth=2;
-      context.beginPath();context.arc(x,y,radius+4,0,Math.PI*2);context.stroke();
+      context.beginPath();context.arc(x,y,ring,0,Math.PI*2);context.stroke();
     }
     if(isRoot||selected===id||(!panel && mode==='map' && entry && node[3] && scale>Math.max(initialScale*1.4,wholeScale*3.5))) {
       const text=displayNode(id);

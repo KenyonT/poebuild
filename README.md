@@ -3,6 +3,10 @@
 Site de guias de builds de **Path of Exile 2** em português.
 A página `poe1/index.html` existe, mas fica fora do menu até haver conteúdo de PoE 1.
 
+O site é de uso próprio e fica fora das buscas: toda página HTML leva
+`<meta name="robots" content="noindex, nofollow">`, inclusive as árvores novas
+em `poe2/<nome>-tree/index.html`.
+
 Site estático (HTML + CSS + JavaScript puro), sem etapa de build: basta abrir o
 `index.html` no navegador ou publicar a pasta no GitHub Pages / Netlify / Vercel.
 

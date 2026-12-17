@@ -315,7 +315,7 @@ loadPoe2Data({ trees: true }).then(function () {
   const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, {
     stages: build.leveling,
     facts: build.levelingFacts,
-    storageKey: build.checklistKey ?? `poebuild:${build.id}:checklist`,
+    storageKey: poe2Progress.checklistKey(build),
   }, (index) => ({
     official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
     interactive: Boolean(treeConfig?.viewerUrl),
@@ -362,6 +362,23 @@ loadPoe2Data({ trees: true }).then(function () {
   if (leveling && tree) {
     levelingRoot.addEventListener("leveling-stage-change", (event) => tree.select(event.detail));
     treeRoot.addEventListener("tree-stage-change", (event) => leveling.select(event.detail));
+  }
+
+  // Lembra a build aberta e a etapa de leveling; a página inicial mostra "Continuar".
+  if (leveling) {
+    const saveStage = (index) => {
+      if (!Number.isInteger(index) || !build.leveling[index]) return;
+      poe2Progress.write(poe2Progress.stageKey(build.id), index);
+      poe2Progress.write("poebuild:last", { id: build.id, at: Date.now() });
+    };
+    const saved = poe2Progress.read(poe2Progress.stageKey(build.id), 0);
+    if (Number.isInteger(saved) && saved > 0 && build.leveling[saved]) {
+      leveling.select(saved);
+      tree?.select(saved);
+    }
+    saveStage(Number.isInteger(saved) && build.leveling[saved] ? saved : 0);
+    levelingRoot.addEventListener("leveling-stage-change", (event) => saveStage(event.detail));
+    treeRoot?.addEventListener("tree-stage-change", (event) => saveStage(event.detail));
   }
   document.getElementById("endgame-tree-link")?.addEventListener("click", () => {
     tree?.select(endgameVariants?.[currentEndgame]?.treeIndex ?? treeConfig.stages.length - 1);

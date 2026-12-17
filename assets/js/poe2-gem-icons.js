@@ -138,9 +138,12 @@
 
   const details = window.POE2_GEM_INFO ?? {};
 
-  window.renderPoe2GemLabel = function (name, isSupport = false) {
+  // O tipo da gema vem do ícone (suportes ficam em .../NewSupport/...SupportGem).
+  // Sem ícone conhecido, vale o que quem chamou indicou.
+  window.renderPoe2GemLabel = function (name, isSupportHint = false) {
     const key = name.split(" (")[0];
     const image = images.get(key);
+    const isSupport = image ? /support/i.test(image) : isSupportHint;
     const label = escapeHtml(name);
     const size = isSupport ? 25 : 36;
     const icon = image ? `<img src="${escapeHtml(image.startsWith("https://") ? image : imageRoot + image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : "";

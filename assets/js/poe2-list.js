@@ -1,6 +1,6 @@
 // Página de listagem de builds do PoE 2: filtros e renderização dos cards.
 
-(function () {
+loadPoe2Data().then(function () {
   const builds = window.POE2_BUILDS || [];
   const classes = window.POE2_CLASSES || [];
 
@@ -63,4 +63,4 @@
 
   fillAscendancies();
   render();
-})();
+});

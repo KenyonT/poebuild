@@ -1,7 +1,7 @@
 // Página de uma build do PoE 2 (build.html?id=...).
 // Monta o cabeçalho, a barra de capítulos e as seções a partir de data/poe2/builds.js.
 
-(function () {
+loadPoe2Data({ trees: true }).then(function () {
   const id = new URLSearchParams(location.search).get("id");
   const build = (window.POE2_BUILDS || []).find((b) => b.id === id);
   const root = document.getElementById("build-root");
@@ -25,7 +25,7 @@
   const guide = build.endgameGuide;
   const treeConfig = window.POE2_PASSIVE_BUILDS?.[build.id];
   const interactiveTree = treeConfig && window.mountPoe2PassiveTree;
-  const interactiveLeveling = (build.levelingFacts || build.id === "shadow-infiltrator-fubgun-1-0") && window.mountPoe2Leveling;
+  const interactiveLeveling = build.levelingFacts && window.mountPoe2Leveling;
 
   document.title = `${build.name} — Exile Builds`;
 
@@ -42,7 +42,7 @@
       <h4>${renderPoe2GemLabel(group.name)}</h4>
       ${group.purpose ? `<p class="gem-card-purpose">${escapeHtml(group.purpose)}</p>` : ""}
       ${group.gems?.length
-        ? `<ul class="gem-support-list">${group.gems.map((name) => `<li>${renderPoe2GemLabel(name, name !== "Ice Shot")}</li>`).join("")}</ul>`
+        ? `<ul class="gem-support-list">${group.gems.map((name) => `<li>${renderPoe2GemLabel(name, true)}</li>`).join("")}</ul>`
         : `<p class="muted">Sem suportes nesta etapa.</p>`}
     </article>`).join("")}</div>`;
 
@@ -98,12 +98,12 @@
             ${flow(steps)}
             <p>${escapeHtml(detail)}</p>
           </article>`).join("")}</div>
-        ${g.alert || g.lightning ? `<aside class="callout"><strong>${escapeHtml(g.alert?.title ?? "Living Lightning II")}</strong><p>${escapeHtml(g.alert?.text ?? g.lightning)}</p></aside>` : ""}
+        ${g.alert ? `<aside class="callout"><strong>${escapeHtml(g.alert.title)}</strong><p>${escapeHtml(g.alert.text)}</p></aside>` : ""}
       </div>
 
       <div class="block" id="equipamentos-endgame">
         <h3>Equipamentos de endgame</h3>
-        <p>${escapeHtml(g.gearIntro ?? "Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.")}</p>
+        ${g.gearIntro ? `<p>${escapeHtml(g.gearIntro)}</p>` : ""}
         ${g.equipment ? '<div id="endgame-equipment-panel"></div>' : ""}
         <details class="disclosure" open>
           <summary>Prioridades de cada peça</summary>
@@ -130,7 +130,7 @@
 
       ${g.crafting?.length ? `<div class="block"><h3>Crafting</h3>${g.crafting.map(([title, text]) => `<details class="disclosure"><summary>${escapeHtml(title)}</summary><p>${escapeHtml(text)}</p></details>`).join("")}</div>` : ""}
       ${g.later ? `<div class="block">
-        <h3>Depois de farmar: variante de arco</h3>
+        <h3>${escapeHtml(g.laterTitle ?? "Próximo passo")}</h3>
         <p>${escapeHtml(g.laterNotes)}</p>
         <div class="actions">${linkButton(g.later)}</div>
       </div>` : ""}`;
@@ -305,14 +305,14 @@
   const equipment = equipmentRoot && window.mountPoe2Equipment?.(
     equipmentRoot, guide.equipment, guide.gear, build.plannerEndgameExportUrl,
   );
-  const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling, (index) => ({
+  const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, {
+    stages: build.leveling,
+    facts: build.levelingFacts,
+    storageKey: build.checklistKey ?? `poebuild:${build.id}:checklist`,
+  }, (index) => ({
     official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
-    interactive: treeConfig?.viewerUrl && (() => {
-      const url = new URL(treeConfig.viewerUrl, document.baseURI);
-      url.searchParams.set("variante", index);
-      return url.href;
-    })(),
-  }), build.levelingFacts ? { stages: build.leveling, facts: build.levelingFacts, storageKey: `poebuild:${build.id}:checklist` } : undefined);
+    interactive: Boolean(treeConfig?.viewerUrl),
+  }));
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
 
   const endgameVariants = guide?.variants;
@@ -403,4 +403,18 @@
     copyBtn.textContent = "Copiado!";
     setTimeout(() => (copyBtn.textContent = "Copiar código"), 1500);
   });
-})();
+
+  // A página é montada depois do carregamento: refaz o salto para a âncora da URL
+  // e o mantém enquanto a árvore e as imagens mudam a altura da página,
+  // até a pessoa rolar por conta própria.
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    const jump = () => target.scrollIntoView({ behavior: "instant" });
+    jump();
+    const keep = new ResizeObserver(jump);
+    keep.observe(document.body);
+    const stop = () => keep.disconnect();
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((type) => addEventListener(type, stop, { once: true, passive: true }));
+    setTimeout(stop, 5000);
+  }
+});

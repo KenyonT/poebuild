@@ -1,5 +1,20 @@
 // Utilitários compartilhados entre as páginas.
 
+// Carrega os arquivos listados em data/poe2/manifest.js, na ordem.
+function loadPoe2Data({ trees = false } = {}) {
+  const data = window.POE2_DATA;
+  if (!data) return Promise.resolve();
+  const files = [...data.builds, ...(trees ? data.trees : [])];
+  return Promise.all(files.map((file) => new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = data.base + file;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = () => { console.error(`Não foi possível carregar ${file}`); resolve(); };
+    document.head.append(script);
+  })));
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")

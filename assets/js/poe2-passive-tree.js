@@ -43,7 +43,7 @@
     let ready = false;
 
     function notifyFrame(index) {
-      frame.contentWindow.postMessage({ type: "poebuild-shadow-tree-select", index }, location.origin);
+      frame.contentWindow.postMessage({ type: "poebuild-tree-select", index }, location.origin);
     }
 
     function select(index, fromFrame = false) {
@@ -82,12 +82,12 @@
       });
       window.addEventListener("message", event => {
         if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-        if (event.data?.type === "poebuild-shadow-tree-height") {
+        if (event.data?.type === "poebuild-tree-height") {
           const height = Number(event.data.height);
           if (height > 200) frame.style.height = `${height + 2}px`;
           return;
         }
-        if (event.data?.type !== "poebuild-shadow-tree-changed") return;
+        if (event.data?.type !== "poebuild-tree-changed") return;
         const index = event.data.index;
         if (!Number.isInteger(index) || !entries[index]) return;
         select(index, true);

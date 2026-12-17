@@ -504,10 +504,10 @@ get('fit').addEventListener('click',()=>{framing='whole';update();});
 get('focusBuild').addEventListener('click',()=>{framing='build';update();});
 variantSelect.addEventListener('change',()=> {
   update();
-  if(parent!==window) parent.postMessage({type:'poebuild-shadow-tree-changed',index:Number(variantSelect.value)},location.origin);
+  if(parent!==window) parent.postMessage({type:'poebuild-tree-changed',index:Number(variantSelect.value)},location.origin);
 });
 window.addEventListener('message',event=>{
-  if(event.origin!==location.origin || event.source!==parent || event.data?.type!=='poebuild-shadow-tree-select') return;
+  if(event.origin!==location.origin || event.source!==parent || event.data?.type!=='poebuild-tree-select') return;
   const index=event.data.index;
   if(!Number.isInteger(index) || !data.variants[index] || Number(variantSelect.value)===index) return;
   variantSelect.value=String(index);
@@ -515,7 +515,7 @@ window.addEventListener('message',event=>{
 });
 if(parent!==window) {
   const container=document.querySelector('main') ?? document.body;
-  new ResizeObserver(()=>parent.postMessage({type:'poebuild-shadow-tree-height',height:Math.ceil(container.getBoundingClientRect().height)},location.origin)).observe(container);
+  new ResizeObserver(()=>parent.postMessage({type:'poebuild-tree-height',height:Math.ceil(container.getBoundingClientRect().height)},location.origin)).observe(container);
 }
 scopeSelect.addEventListener('change',update);
 width=canvas.clientWidth;

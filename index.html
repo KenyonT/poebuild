@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exile Builds — Path of Exile 1 e 2</title>
-  <meta name="description" content="Guias de builds de Path of Exile 1 e 2 em português: leveling, árvore passiva, equipamentos e endgame.">
+  <title>Exile Builds — Builds de Path of Exile 2</title>
+  <meta name="description" content="Guias de builds de Path of Exile 2 em português: leveling, árvore passiva, equipamentos e endgame.">
   <meta name="theme-color" content="#0b0c0f">
   <link rel="icon" href="assets/img/favicon-eb.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-eb-32.png" type="image/png" sizes="32x32">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=46">
+  <link rel="stylesheet" href="assets/css/style.css?v=47">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -22,7 +22,6 @@
       <a class="brand" href="index.html"><img src="assets/img/logo-eb.svg" alt="Exile Builds" width="46" height="26"></a>
       <nav class="site-nav" aria-label="Principal">
         <a href="poe2/index.html">Path of Exile 2</a>
-        <a href="poe1/index.html">Path of Exile 1 <span class="soon">em breve</span></a>
       </nav>
     </div>
   </header>
@@ -34,26 +33,8 @@
         <p class="home-hero-lead">Leveling etapa por etapa, árvore passiva interativa, equipamentos e rotações de chefe. Tudo em um lugar só.</p>
         <div class="actions">
           <a class="button button--primary button--large" href="poe2/index.html">Ver builds de PoE 2</a>
+          <span class="hero-count" id="poe2-count"></span>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap home-games" aria-label="Jogos">
-      <a class="game-tile" href="poe2/index.html">
-        <span class="game-tile-num" aria-hidden="true">2</span>
-        <div>
-          <h2>Path of Exile 2</h2>
-          <p>Guias para as classes e ascendências do PoE 2.</p>
-        </div>
-        <span class="game-tile-meta" id="poe2-count"></span>
-      </a>
-      <div class="game-tile game-tile--soon" aria-disabled="true">
-        <span class="game-tile-num" aria-hidden="true">1</span>
-        <div>
-          <h2>Path of Exile 1</h2>
-          <p>Os guias do PoE 1 chegam em breve.</p>
-        </div>
-        <span class="game-tile-meta">Em breve</span>
       </div>
     </section>
 
@@ -72,10 +53,8 @@
       <nav aria-label="Rodapé"><a href="poe2/index.html">Builds de PoE 2</a></nav>
     </div>
   </footer>
-  <script src="data/poe2/classes.js?v=2"></script>
-  <script src="data/poe2/builds.js?v=18"></script>
-  <script src="data/poe2/cyclone-ronarray.js?v=3"></script>
-  <script src="assets/js/common.js?v=3"></script>
-  <script src="assets/js/home.js?v=1"></script>
+  <script src="data/poe2/manifest.js"></script>
+  <script src="assets/js/common.js?v=4"></script>
+  <script src="assets/js/home.js?v=2"></script>
 </body>
 </html>

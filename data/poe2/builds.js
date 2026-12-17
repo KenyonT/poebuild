@@ -35,6 +35,26 @@ window.POE2_BUILDS = [
     ],
     "leveling": [
       {
+        "range": "1–5",
+        "key": "1-5",
+        "tasks": [
+          "Pegue Shroud na praia, equipe uma adaga no conjunto II e mantenha a arma de armadilhas no I.",
+          "Corte Viper Strike ao chegar à cidade e Ethereal Knives com a gema de Clearfell.",
+          "Use a gema do Devourer para Freezing Trap. Separe uma gema extra para Frost Bomb.",
+          "Passe por Beira e Areagne. No nível 5, melhore uma Clay Trap e enfrente o Rust King."
+        ],
+        "clear": [
+          "Shroud",
+          "Ethereal Knives",
+          "Freezing Trap"
+        ],
+        "boss": [
+          "Shroud",
+          "Ethereal Knives",
+          "Freezing Trap"
+        ],
+        "timing": "Use Ethereal Knives em furtividade para aplicar Impale. Enquanto Freezing Trap recarrega, use Viper Strike no alvo empalado. Se não houver Impales, use Shrapnel Trap.",
+        "changes": "Primeiros suportes, em ordem: Brutality I, Ice Bite I, Concentrated Area e Elemental Armament I. Reserve os dois últimos para Concussive Trap.",
         "title": "Níveis 1–5 · Praia e início do Ato 1",
         "text": "Equipe uma arma de armadilha no conjunto I e mantenha uma adaga no II para Shroud. Shrapnel Trap já vem da arma.",
         "steps": [
@@ -75,6 +95,28 @@ window.POE2_BUILDS = [
         ]
       },
       {
+        "range": "6–14",
+        "key": "6-14",
+        "tasks": [
+          "Com a gema de habilidade de nível 3 do Rust King, corte Concussive Trap e equipe-a no nível 6.",
+          "Transfira Brutality I de Viper Strike para Shrapnel Trap. Use Concentrated Area e Elemental Armament I em Concussive Trap.",
+          "Pegue 30 Spirit no King in the Mists para ativar Herald of Ice. A habilidade fica disponível no nível 10.",
+          "Compre uma Clamping Trap de bom DPS no nível 11. No nível 14, corte Thunderstorm com gema de habilidade de nível 5."
+        ],
+        "clear": [
+          "Shrapnel Trap",
+          "Freezing Trap"
+        ],
+        "boss": [
+          "4× Shrapnel Trap",
+          "Thunderstorm, quando disponível",
+          "Frost Bomb",
+          "Até 2× Freezing Trap",
+          "Congelou? Concussive Trap",
+          "Shroud"
+        ],
+        "timing": "Acione as Shrapnel na posição do chefe para aplicar Impale. Thunderstorm ajuda a acumular gelo, e Frost Bomb aplica Exposure. Gaste as cargas de Concussive enquanto o chefe estiver congelado.",
+        "changes": "Se a vida do chefe cair pouco, priorize dano adicionado a ataques nas luvas e nos anéis e atualize a arma. Antes do nível 14, faça a mesma rotação sem Thunderstorm.",
         "title": "Níveis 6–14 · Concussive Trap e primeira aura",
         "text": "Concussive Trap entra no nível 6. Pegue os 30 de Spirit de King in the Mists para Herald of Ice e troque a arma por Clamping Trap no nível 11.",
         "steps": [
@@ -128,6 +170,29 @@ window.POE2_BUILDS = [
         ]
       },
       {
+        "range": "15–30",
+        "key": "15-30",
+        "tasks": [
+          "No nível 16, priorize uma Urn Trap com dois encaixes. Use as runas e moedas que guardou.",
+          "Faça a primeira ascendência e pegue Expert Planning. Tire Ethereal Knives quando Shrapnel já sustentar os Impales.",
+          "No nível 22, corte Freezing Mark e Elemental Weakness com gemas de habilidade de nível 7. A marca substitui Thunderstorm.",
+          "Use Potent Exposure em Frost Bomb. Reserve a Lesser Jeweller’s Orb de Buried Shrines para o terceiro suporte de Concussive Trap."
+        ],
+        "clear": [
+          "Shrapnel Trap",
+          "Freezing Trap ou Fire Trap"
+        ],
+        "boss": [
+          "4× Shrapnel Trap",
+          "Frost Bomb",
+          "Freezing Mark",
+          "Elemental Weakness",
+          "Até 2× Freezing Trap",
+          "Congelou? Até 3× Concussive Trap",
+          "Shroud"
+        ],
+        "timing": "Espere o acerto das Shrapnel antes da primeira Freezing. Se o gelo subir pouco, acrescente 2 Shrapnel, deixe que acertem e jogue a segunda Freezing. Se ainda faltar gelo, repita Impale e Freezing. Use Shroud depois da janela de dano para devolver uma carga.",
+        "changes": "O planner inclui suportes de chegada posterior. Magnified Area II e Elemental Focus são de tier 3. Rapid Attacks II é de tier 4. Continue com os suportes anteriores até obter as gemas brutas correspondentes.",
         "title": "Níveis 15–30 · Rotação de chefe com Freezing Mark",
         "text": "Prepare uma Urn Trap de seis mods e dois encaixes no nível 16. A primeira ascendência, Expert Planning, é o momento de tirar Ethereal Knives. Até a marca entrar no nível 22, continue com Thunderstorm.",
         "steps": [
@@ -203,6 +268,30 @@ window.POE2_BUILDS = [
         ]
       },
       {
+        "range": "31–51",
+        "key": "31-51",
+        "tasks": [
+          "Olhe a Spike Trap no nível 33 e compare o dano físico com sua Urn Trap. Compare novamente as bases no nível 46.",
+          "Na segunda ascendência, pegue Target: The Lord’s Labyrinth. Dart Traps entram como habilidade concedida.",
+          "Tenha dano de raio adicionado a ataques para ativar Living Lightning II em Dart Traps.",
+          "Com 60 Spirit, mantenha Herald of Ice e Scrap Collector. Adicione Deep Freeze à Freezing Trap para alongar a janela de gelo."
+        ],
+        "clear": [
+          "Shrapnel Trap",
+          "Freezing Trap ou Fire Trap"
+        ],
+        "boss": [
+          "4× Shrapnel Trap",
+          "Frost Bomb",
+          "Freezing Mark",
+          "Elemental Weakness",
+          "Freezing Trap até congelar",
+          "Shroud",
+          "Até 4× Concussive Trap",
+          "Detonate, se equipada"
+        ],
+        "timing": "Use Detonate somente se conseguiu manter a furtividade e acumular as armadilhas. Se a janela estiver acabando, solte as Concussive disponíveis assim que congelar.",
+        "changes": "Ice Bite II usa suporte de tier 3. Adicione os demais suportes à medida que aparecerem. Detonate é a opção da rotação avançada e não entra na lista de gemas exportada.",
         "title": "Níveis 31–51 · Dart Traps e janela de Detonate",
         "text": "Pegue Target: The Lord’s Labyrinth na segunda ascendência para liberar Dart Traps. Com 60 Spirit, mantenha Herald of Ice e Scrap Collector.",
         "steps": [
@@ -294,6 +383,28 @@ window.POE2_BUILDS = [
         ]
       },
       {
+        "range": "52+",
+        "key": "52",
+        "tasks": [
+          "Substitua Fire Trap por Null Trap. A gema já pode ser cortada no nível 41.",
+          "Marque o conjunto I para as armadilhas, Freezing Mark e Elemental Weakness. Marque II para Frost Bomb e Shroud.",
+          "Adicione Cold Attunement em Concussive Trap. Use Efficiency I e Prolonged Duration I em Elemental Weakness.",
+          "Continue de Concussive até ter seis pontos de ascendência e Target: Maligaro’s Workshop para jogar de Cluster Trap."
+        ],
+        "clear": [
+          "Shrapnel Trap",
+          "Null Trap"
+        ],
+        "boss": [
+          "4× Shrapnel Trap",
+          "Frost Bomb",
+          "Freezing Mark",
+          "Elemental Weakness",
+          "Freezing Trap até congelar",
+          "Concussive Trap"
+        ],
+        "timing": "Use Shroud para recuperar uma carga. Se a furtividade e a duração do congelamento permitirem, acumule Concussive antes de Detonate.",
+        "changes": "A aba 52+ mostra o snapshot de Concussive. Se estiver migrando para Cluster Trap, confira a alocação de Mapas na árvore.",
         "title": "Nível 52+ · Concussive até a troca para os mapas",
         "text": "Null Trap ocupa o lugar da Fire Trap para limpar grupos. Mantenha Freezing Trap e Concussive Trap para chefes até liberar a configuração de endgame.",
         "steps": [
@@ -385,6 +496,84 @@ window.POE2_BUILDS = [
         ]
       }
     ],
+    "levelingFacts": {
+      "Shrapnel Trap": [
+        "Aplicar Impale",
+        "Concedida pela arma",
+        "Abra o combate. As outras armadilhas aproveitam os Impales que acertaram o alvo."
+      ],
+      "Viper Strike": [
+        "Preencher recarga",
+        "Primeira cidade",
+        "Use no alvo já empalado enquanto sua armadilha de gelo recarrega."
+      ],
+      "Freezing Trap": [
+        "Congelar",
+        "Início · gema do Devourer na rota",
+        "Aumente a gema ao longo da campanha. Dê prioridade a ela quando demorar para congelar."
+      ],
+      "Ethereal Knives": [
+        "Aplicar Impale",
+        "Clearfell na rota",
+        "Use enquanto está furtivo pelo Shroud. Sai após Expert Planning."
+      ],
+      "Frost Bomb": [
+        "Exposure de frio",
+        "Início · gema extra",
+        "Mantenha a gema atualizada e use antes de congelar o chefe."
+      ],
+      "Shroud": [
+        "Mobilidade e recarga",
+        "Praia · precisa de adaga",
+        "Ao usar, devolve uma carga das armadilhas. Abates renovam a recarga de Shroud."
+      ],
+      "Concussive Trap": [
+        "Dano no chefe congelado",
+        "Nível 6 · gema de habilidade 3",
+        "Solte as cargas na janela de gelo. Antes de Elemental Focus, use os dois primeiros suportes."
+      ],
+      "Thunderstorm": [
+        "Acelerar congelamento",
+        "Nível 14 · gema de habilidade 5",
+        "Drenched ajuda a encher a barra de gelo. Retire ao liberar Freezing Mark."
+      ],
+      "Herald of Ice": [
+        "Limpeza",
+        "Nível 10 · 30 Spirit",
+        "Pegue Spirit no King in the Mists."
+      ],
+      "Freezing Mark": [
+        "Acelerar congelamento",
+        "Nível 22 · gema de habilidade 7",
+        "Marque o chefe ou raro antes de jogar Freezing Trap."
+      ],
+      "Elemental Weakness": [
+        "Maldição elemental",
+        "Nível 22 · gema de habilidade 7",
+        "Use antes da Freezing Trap no chefe."
+      ],
+      "Fire Trap": [
+        "Limpeza",
+        "Nível 14 · gema de habilidade 5",
+        "Use após Shrapnel nos grupos. A lista do autor passa a usar Fire a partir da etapa 15–30."
+      ],
+      "Scrap Collector": [
+        "Remanescentes",
+        "Gema de Spirit · reserva 30",
+        "A etapa 31–51 começa a usá-la junto de Herald of Ice quando há 60 Spirit."
+      ],
+      "Dart Traps": [
+        "Dano automático",
+        "Segunda ascendência",
+        "Ganhe a habilidade por Target: The Lord’s Labyrinth. Inclua dano de raio para Living Lightning II."
+      ],
+      "Null Trap": [
+        "Limpeza tardia",
+        "Nível 41 · gema de habilidade 11",
+        "O setup 52+ usa Null Trap no lugar de Fire Trap."
+      ]
+    },
+    "checklistKey": "poebuild:shadow-fubgun-1.0:checklist",
     "passiveTrees": [
       {
         "label": "Árvore de campanha · 5 variantes",
@@ -489,7 +678,11 @@ window.POE2_BUILDS = [
           "detail": "Depois da maldição, volte ao conjunto de armadilhas. Alterne Cluster e Shrapnel e use os remanescentes de Scrap Collector para lançar mais Cluster Trap."
         }
       ],
-      "lightning": "Dart Traps precisa causar dano de raio para acionar Living Lightning II. Coloque dano de raio adicionado a ataques em um anel, use uma runa de raio na arma ou troque um dos cinco suportes de Dart Traps por Lightning Attunement.",
+      "alert": {
+        "title": "Living Lightning II",
+        "text": "Dart Traps precisa causar dano de raio para acionar Living Lightning II. Coloque dano de raio adicionado a ataques em um anel, use uma runa de raio na arma ou troque um dos cinco suportes de Dart Traps por Lightning Attunement."
+      },
+      "gearIntro": "Use runas de resistência nas peças defensivas e Iron Runes na armadilha. Se faltar dano de raio adicionado, resolva isso antes de depender de Living Lightning II.",
       "gear": [
         {
           "slot": "Conjunto I",
@@ -1024,6 +1217,7 @@ window.POE2_BUILDS = [
         "label": "Ver a variante separada de Gas Arrow",
         "url": "https://mobalytics.gg/poe-2/builds/gas-arrow-shadow"
       },
+      "laterTitle": "Depois de farmar: variante de arco",
       "laterNotes": "Com mais moeda, o Fubgun sugere uma transição opcional para Gas Arrow, com equipamento e respec próprios. The Flame of Hope é a peça central da variante de arco."
     },
     "skills": [

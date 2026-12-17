@@ -2,6 +2,47 @@
   const imageRoot = "https://cdn.poe2db.tw/image/";
   // Arte dos itens e das habilidades referenciada no PoE2DB.
   const images = new Map(Object.entries({
+  "Bloodied Blade": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistBloodyChannelledDash.webp",
+  "Rage I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/RageSupportGem.webp",
+  "Rapid Attacks I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.webp",
+  "Charged Slash": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistLightningAssault.webp",
+  "Lightning Attunement": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/AddedLightningDamageSupportGem.webp",
+  "Intimidate": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistInsultingCry.webp",
+  "Tireless": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/TirelessSupportGem.webp",
+  "Sword Slash": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/OneHandSwordDefaultSkill.webp",
+  "Parry": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistParry.webp",
+  "Herald of Ash": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/HeraldOfAshSkill.webp",
+  "Defensive Stance": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/GuardonReadyStanceSupportGem.webp",
+  "Ancestral Advantage": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/ConsumeParryEmpowerSupportGem.webp",
+  "Cyclone": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistSwordCyclone.webp",
+  "Burgeon I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/ChannellingDamageSupportGem.webp",
+  "Ancestral Call I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/AncestralCallSupportGem.webp",
+  "Close Combat I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/CloseCombatSupportGem.webp",
+  "Blade Conduit": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistShockedGroundSwordCall.webp",
+  "Herald of Blood": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/HeraldOfBloodSkill.webp",
+  "Echoing Strikes": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistEchoingStrikes.webp",
+  "Gladiator's Prowess": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistDualWildReadyStanceGlory.webp",
+  "Living Lightning": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/LivingLightningSupportGem.webp",
+  "Attrition": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/AttritionSkill.webp",
+  "Engage": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/DuelistEngage.webp",
+  "Rageforged II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/RageforgedSupportGem.webp",
+  "Burgeon II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/ChannellingDamageSupportGem.webp",
+  "Momentum": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/MomentumSupportGem.webp",
+  "Execute II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/ExecuteSupportGem.webp",
+  "Armour Demolisher II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/IncreasedArmourBreakSupportGem.webp",
+  "Eroding Sands": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/SandDisksBreakArmourSupportGem.webp",
+  "Berserk": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DArt/SkillIcons/BeserkSkill.webp",
+  "Vitality II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/VitalitySupportGem.webp",
+  "Medved's Felling": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/Lineage/MedvedsFelling.webp",
+  "Uruk's Smelting": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/Lineage/LineageArmourBreak.webp",
+  "Rage II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/RageSupportGem.webp",
+  "Ancestral Call II": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/AncestralCallSupportGem.webp",
+  "Cannibalism I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/CannibalismSupportGem.webp",
+  "Sevira's Devotion": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/Lineage/SevirasDevotion.webp",
+  "Life Leech III": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/LifeLeechSupportGem.webp",
+  "Impaling Blade I": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/FowardSwordSupportGem.webp",
+  "Wind Blades": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/WindBladesOnHitSupportGem.webp",
+  "Mobility": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Gems/New/NewSupport/MobilitySupportGem.webp",
   "Lightning Arrow": "Art/2DItems/Gems/New/LightningArrowSkillGem.webp",
   "Innervate": "Art/2DItems/Gems/New/NewSupport/InnervateSupportGem.webp",
   "Lightning Rod": "Art/2DItems/Gems/New/RangerLightningRodRainSkillGem.webp",
@@ -102,7 +143,7 @@
     const image = images.get(key);
     const label = escapeHtml(name);
     const size = isSupport ? 25 : 36;
-    const icon = image ? `<img src="${escapeHtml(imageRoot + image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : "";
+    const icon = image ? `<img src="${escapeHtml(image.startsWith("https://") ? image : imageRoot + image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : "";
     if (!Object.hasOwn(details, key)) return image ? `<span class="gem-label">${icon}<span>${label}</span></span>` : label;
     return `<button type="button" class="gem-label gem-info-trigger" data-gem="${escapeHtml(key)}" data-gem-type="${isSupport ? "Suporte" : "Habilidade"}">
       ${icon}<span>${label}</span>

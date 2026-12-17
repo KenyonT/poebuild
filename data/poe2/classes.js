@@ -1,6 +1,7 @@
 // Classes e ascendências do Path of Exile 2.
 // Revise esta lista a cada patch/liga: novas classes e ascendências entram aqui.
 window.POE2_CLASSES = [
+  { id: "duelist",   name: "Duelist",   ascendancies: ["Master at Arms", "Knight"] },
   { id: "warrior",   name: "Warrior",   ascendancies: ["Titan", "Warbringer", "Smith of Kitava"] },
   { id: "ranger",    name: "Ranger",    ascendancies: ["Deadeye", "Pathfinder"] },
   { id: "huntress",  name: "Huntress",  ascendancies: ["Amazon", "Ritualist"] },

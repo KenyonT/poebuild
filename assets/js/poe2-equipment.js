@@ -24,11 +24,11 @@
   }
 
   function renderItemStats(item) {
-    if (!item?.requires) return "";
+    if (!item?.requires && !item?.mods?.length && !item?.implicit?.length && !item?.stats?.length) return "";
     return `<div class="equipment-item-stats">
-      ${item.stats.length ? `<dl>${item.stats.map(([label, value]) =>
+      ${item.stats?.length ? `<dl>${item.stats.map(([label, value]) =>
         `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>` : ""}
-      <p class="equipment-requirement"><strong>Requisitos</strong> ${escapeHtml(item.requires)}</p>
+      ${item.requires ? `<p class="equipment-requirement"><strong>Requisitos</strong> ${escapeHtml(item.requires)}</p>` : ""}
       ${[item.implicit, item.mods].filter(lines => lines?.length).map(lines => `<ul>
         ${lines.map(line => `<li>${escapeHtml(line)}</li>`).join("")}
       </ul>`).join("")}
@@ -158,7 +158,7 @@
       board.innerHTML = Object.keys(armorSlots).map(renderSlot).join("");
       utility.innerHTML = Object.keys(utilitySlots).map(renderSlot).join("");
       const url = new URL(plannerUrl);
-      if (index === 1) url.searchParams.set("weaponSet", "set2");
+      if (index > 0) url.searchParams.set("weaponSet", `set${index + 1}`);
       url.hash = sourceSection;
       source.href = url.href;
     }

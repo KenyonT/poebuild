@@ -302,7 +302,11 @@
   );
   const leveling = levelingRoot && window.mountPoe2Leveling(levelingRoot, build.leveling, (index) => ({
     official: window.getPoe2OfficialTreeUrl?.(treeConfig, index),
-    interactive: treeConfig?.viewerUrl,
+    interactive: treeConfig?.viewerUrl && (() => {
+      const url = new URL(treeConfig.viewerUrl, document.baseURI);
+      url.searchParams.set("variante", index);
+      return url.href;
+    })(),
   }), build.levelingFacts ? { stages: build.leveling, facts: build.levelingFacts, storageKey: `poebuild:${build.id}:checklist` } : undefined);
   const tree = treeRoot && window.mountPoe2PassiveTree(treeRoot, treeConfig);
 

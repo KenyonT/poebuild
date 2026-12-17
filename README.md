@@ -4,8 +4,8 @@ Site de guias de builds de **Path of Exile 2** em português.
 A página `poe1/index.html` existe, mas fica fora do menu até haver conteúdo de PoE 1.
 
 O site é de uso próprio e fica fora das buscas: toda página HTML leva
-`<meta name="robots" content="noindex, nofollow">`, inclusive as árvores novas
-em `poe2/<nome>-tree/index.html`.
+`<meta name="robots" content="noindex, nofollow">`, inclusive o visualizador
+da árvore (`poe2/tree/index.html`).
 
 Site estático (HTML + CSS + JavaScript puro), sem etapa de build: basta abrir o
 `index.html` no navegador ou publicar a pasta no GitHub Pages / Netlify / Vercel.
@@ -18,7 +18,8 @@ poe1/index.html            "Em breve", fora do menu
 poe2/index.html            Lista de builds do PoE 2 com filtros
 poe2/build.html            Modelo da página de uma build (build.html?id=<id>)
 poe2/<id>.html             Página gerada de cada build, com prévia de link própria
-poe2/<nome>-tree/          Árvore interativa de cada build (iframe)
+poe2/tree/                 Visualizador único da árvore (tree/index.html?build=<id>)
+poe2/tree/builds/<id>.js   Alocações de cada build para o visualizador
 assets/css/style.css       Estilos globais
 assets/js/common.js        Utilitários e carregamento dos dados
 assets/js/home.js          Página inicial
@@ -32,7 +33,7 @@ data/poe2/manifest.js      Lista dos arquivos de dados que as páginas carregam
 data/poe2/classes.js       Classes e ascendências
 data/poe2/builds.js        Builds (Shadow e Ice Shot)
 data/poe2/<build>.js       Builds em arquivo próprio (ex.: cyclone-ronarray.js)
-data/poe2/<build>-tree.js  Árvore de cada build
+data/poe2/<build>-tree.js  Etapas da árvore e links (planner, Mobalytics)
 data/poe2/gem-info.js      Descrições das gemas para os tooltips
 data/poe2/pages.js         Gerado: builds que têm página própria
 assets/img/og/<id>.jpg     Gerado: imagem de prévia de cada build
@@ -45,8 +46,8 @@ Uma build nova é só dados: não é preciso mexer em JavaScript nem em HTML.
 
 1. Crie `data/poe2/<build>.js` com `window.POE2_BUILDS.push({ ... })`, copiando
    o formato de `cyclone-ronarray.js`. O `id` vira a URL (`poe2/meu-id.html`).
-2. Se houver árvore interativa, crie `data/poe2/<build>-tree.js`
-   (veja "Árvore passiva" abaixo) e a pasta `poe2/<nome>-tree/`.
+2. Se houver árvore interativa, crie `data/poe2/<build>-tree.js` e
+   `poe2/tree/builds/<id>.js` (veja "Árvore passiva" abaixo).
 3. Acrescente os dois arquivos em `data/poe2/manifest.js`. Pronto: a página
    inicial, a lista e a página da build passam a mostrar a build.
 4. Gemas novas: ícone em `assets/js/poe2-gem-icons.js` e descrição em
@@ -97,24 +98,51 @@ python3 -m http.server 8000
 
 ## Árvore passiva de uma build
 
-O modelo base para novas builds é a [árvore da Ice Shot Deadeye](poe2/ice-shot-tree/index.html).
-Use a [versão aprovada](https://github.com/KenyonT/poebuild/blob/8b72e87577a07be6f095b23e9a23fa87c05280a4/poe2/ice-shot-tree/index.html)
-como referência para o mapa interativo, o desenho dos ícones e o tamanho dos nós
-alocados conforme o zoom. A ascendência faz parte do mapa principal.
-Para cada build, atualize os nós alocados, as variantes por etapa e a arte da
-ascendência com os dados correspondentes do planner.
+Todas as builds usam o mesmo visualizador, `poe2/tree/index.html`. Não crie
+página nem copie dados da árvore: uma build nova precisa só de dois arquivos.
 
-Cadastre a configuração em `window.POE2_PASSIVE_BUILDS[idDaBuild]` e inclua o
-arquivo em `data/poe2/manifest.js` (lista `trees`). Use `classIndex` e `ascendancyIndex` do planner da
-GGG. Cada item de `stages` tem um `label` e uma lista `nodes`, onde cada nó é
-descrito como `[id, tipo, varianteOpcional]`. Os tipos são `0` para a árvore
-principal, `1` para ascendência, `2` para arma I e `3` para arma II. Se o
-mesmo nó for principal e aparecer em um conjunto, cadastre-o como principal.
+**1. `poe2/tree/builds/<id>.js`**: as alocações, copiando o formato de
+`cyclone-duelist-ronarray-1-0.js`:
 
-O visualizador do site oficial abre com essas alocações no link de cada etapa.
-O campo opcional `mobalyticsUrl` aponta para a aba Passive Tree da variante.
-O campo `viewerUrl` indica a página local a incorporar. A página e a árvore
-conversam pelas mensagens `poebuild-tree-select`, `poebuild-tree-changed` e
-`poebuild-tree-height`; mantenha esses nomes ao criar uma árvore nova.
-A build Shadow usa os IDs dos exports .build do Fubgun em
-`data/poe2/shadow-fubgun-tree.js`.
+```js
+window.POE2_TREE_BUILD = {
+  title: "Cyclone Duelist",
+  subtitle: "Build do Ronarray · Leveling e endgame",
+  author: "Ronarray",
+  class: "Duelist",               // ativa os nós próprios da classe, se houver
+  root: "duelist597",             // nó inicial da classe
+  ascRoot: "AscendancyDuelist1Start",
+  ascendancy: "Duelist1",         // id do painel (veja asc.panels em tree-data.js)
+  groups: ["Geral", "Set 1 · Dano", "", "Ascendência"], // "" esconde o Set 2
+  nodeSuffix: { /* id: { text, phase opcional } acrescenta texto ao nome */ },
+  variants: [
+    { name, url, phase: "Leveling" | "Endgame",
+      sets: [[geral], [set 1], [set 2]], ascendancy: [...],
+      unconnected: { grupo: [ids] }, note: "opcional" },
+  ],
+};
+```
+
+As variantes seguem a mesma ordem das `stages` do arquivo abaixo. A arte do
+disco de cada ascendência fica em `art`, em `poe2/tree/visual-assets.js`. Se a
+ascendência ainda não tiver arte, acrescente uma linha ali (imagem redonda e
+recorte `[x, y, largura, altura]`). Sem arte, o disco aparece só com a cor.
+
+**2. `data/poe2/<build>-tree.js`**: a configuração da página da build, em
+`window.POE2_PASSIVE_BUILDS[id]`, incluída em `data/poe2/manifest.js` (lista
+`trees`):
+
+- `viewerUrl`: `"tree/index.html?build=<id>&v=1"`. Aumente o `v` ao alterar
+  `poe2/tree/builds/<id>.js`.
+- `stages`: um item por variante, com `label` e `mobalyticsUrl` opcional.
+  Para o link do planner da GGG, use `classIndex`, `ascendancyIndex` e
+  `nodes` por etapa, como em `data/poe2/shadow-fubgun-tree.js`. Cada nó é
+  `[id, tipo]`: `0` árvore principal, `1` ascendência, `2` arma I e `3` arma II.
+
+A página e a árvore conversam pelas mensagens `poebuild-tree-select`,
+`poebuild-tree-changed` e `poebuild-tree-height`.
+
+`poe2/tree/tree-data.js` e `visual-assets.js` vêm do
+[export oficial da GGG](https://github.com/grindinggear/poe2-skilltree-export)
+e valem para todas as builds. Em `classNodes` ficam os nós que mudam conforme a
+classe (hoje, os da Shadow).

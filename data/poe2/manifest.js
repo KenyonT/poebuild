@@ -13,8 +13,8 @@ window.POE2_DATA = {
   ],
   // Só a página da build carrega as árvores.
   trees: [
-    "shadow-fubgun-tree.js?v=16",
-    "ice-shot-fubgun-tree.js?v=4",
-    "cyclone-ronarray-tree.js?v=2",
+    "shadow-fubgun-tree.js?v=17",
+    "ice-shot-fubgun-tree.js?v=5",
+    "cyclone-ronarray-tree.js?v=3",
   ],
 };

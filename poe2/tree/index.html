@@ -1,55 +1,71 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>if(parent!==window)document.documentElement.classList.add('embedded');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-<title>Ice Shot Deadeye — Árvore interativa</title>
+<link rel="icon" href="../../assets/img/favicon-eb.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-eb-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon-eb.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#0b0c0f">
+<title>Árvore interativa · Exile Builds</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--base:#0b0c0f;--panel:#14171c;--panel-2:#1a1e24;--line:#262b33;--line-2:#333a44;--ink:#eceef1;--muted:#a3abb7;--faint:#6c7480;--accent:#f2a33a;--accent-hi:#ffc062;--control:#14171c;--control-hover:#222730;--general:#fceaa0;--one:#ec3688;--two:#48f855;--asc:var(--general);--tree-floor:#000000;--tree-inactive:#484a39;--tree-node:#0d0d09}
 *{box-sizing:border-box}
-body{margin:0;background:var(--base);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1440px;margin:auto;padding:clamp(14px,3vw,38px)}
-h1{margin:0;font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.045em}
+h1{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:800;line-height:1.1;letter-spacing:-.03em}
 header p{margin:.45rem 0 1.2rem;color:var(--muted)}
-button,input,select{font:inherit;color:inherit;background:#202d30;border:1px solid var(--line);border-radius:7px;padding:.52rem .65rem}
-button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#35524e} :focus-visible{outline:2px solid var(--general);outline-offset:2px}
-.tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 .8rem}
+button,input,select{font:inherit;font-size:.9rem;color:inherit;background:var(--control);border:1px solid var(--line-2);border-radius:0;padding:.5rem .7rem;min-height:40px}
+select{appearance:none;padding-right:2.1rem;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+input::placeholder{color:var(--faint)}
+button{cursor:pointer;font-weight:600}button:hover,select:hover,input:hover{background-color:var(--control-hover);border-color:#4a5260}
+button[aria-pressed=true]{background:rgba(242,163,58,.12);border-color:rgba(242,163,58,.5);color:var(--accent-hi)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,163,58,.12)}
+.tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 12px}
 [hidden]{display:none!important}
-label{display:flex;flex-direction:column;gap:.2rem;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px}
-.frame,.side{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
-.frame{position:relative;overflow:hidden}
-canvas{display:block;width:100%;height:clamp(360px,64vh,760px);touch-action:none;background:radial-gradient(ellipse at center,#213535,#111b20 76%);cursor:grab}
+label{display:flex;flex-direction:column;gap:6px;color:var(--faint);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+label select,label input{font-size:.9rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:12px;align-items:start}
+.frame,.side{background:var(--panel);border:1px solid var(--line);min-width:0}
+.frame{position:relative;overflow:hidden;border-color:var(--line)}
+canvas{display:block;width:100%;height:clamp(360px,64vh,760px);touch-action:none;background:var(--tree-floor);cursor:grab}
 canvas.drag{cursor:grabbing}
-.floating{display:flex;gap:5px;position:absolute;bottom:9px;left:9px}
-.floating button{background:#18282a;min-width:38px}
-.side{padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.floating{display:flex;gap:4px;position:absolute;bottom:10px;left:10px}
+.floating button{min-width:40px;background:rgba(20,23,28,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.side{padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .side input{width:100%}
-#detail{min-height:78px;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#121e21;overflow-wrap:anywhere}
+#detail{min-height:78px;padding:10px 12px;border-left:2px solid var(--accent);background:var(--panel-2);overflow-wrap:anywhere;font-size:.9rem}
 #detail p{margin:.28rem 0;color:var(--muted)}
 #detail ul{margin:.3rem 0;padding-left:1.15rem}
-#list{list-style:none;padding:0;margin:0;overflow:auto;max-height:clamp(180px,38vh,425px);overscroll-behavior:contain}
-#list button{width:100%;text-align:left;border-color:transparent;background:none;padding:.35rem;font-size:.88rem}
-#list button:hover,#list button[aria-current=true]{background:#304745}
-.badge{display:inline-block;min-width:3.75em;margin-right:6px;font:700 .79rem ui-monospace,monospace;color:var(--group)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:.65rem;color:var(--muted);font-size:.88rem}
-.legend span::before{content:"";display:inline-block;width:.58em;height:.58em;margin-right:.34em;border-radius:50%;background:var(--group);vertical-align:.09em}
-#variantNote{margin:.65rem 0 0;color:var(--muted);font-size:.88rem}
-footer{font-size:.8rem;color:var(--muted);margin-top:12px}
-footer a{color:var(--general)}
-@media(max-width:720px){.layout{grid-template-columns:1fr}canvas{height:clamp(300px,56vh,490px)}.side{display:grid;grid-template-columns:1fr}.tools label{width:100%}.tools select{width:100%}#list{max-height:160px}}
+#list{list-style:none;padding:0;margin:0;overflow:auto;max-height:clamp(180px,38vh,425px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+#list button{width:100%;min-height:0;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:.42rem .3rem;font-size:.88rem;font-weight:400}
+#list li:last-child button{border-bottom:0}
+#list button:hover,#list button[aria-current=true]{background:var(--control-hover)}
+#list button[aria-current=true]{box-shadow:inset 2px 0 var(--accent)}
+.badge{display:inline-block;min-width:3.75em;margin-right:6px;font:700 .76rem ui-monospace,monospace;color:var(--group)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.84rem}
+.legend span::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.4em;background:var(--group);transform:rotate(45deg);vertical-align:.1em}
+#variantNote{margin:10px 0 0;padding:10px 14px;border-left:2px solid var(--line-2);color:var(--muted);font-size:.86rem}
+footer{font-size:.78rem;color:var(--faint);margin-top:12px}
+footer a{color:var(--accent-hi)}
+.embedded body{background:var(--base)}.embedded main{padding:16px}.embedded main>header{display:none}.embedded canvas{height:620px}.embedded #list{max-height:400px}
+.embedded #variantLabel{display:none}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.floating{right:10px;flex-wrap:wrap}.floating button{padding:.4rem .55rem;font-size:.84rem}canvas{height:clamp(300px,56vh,490px)}.embedded canvas{height:400px}.tools label{flex:1 1 100%}.tools select{width:100%}#list,.embedded #list{max-height:190px}.embedded main{padding:12px}.side{padding:12px}}
 </style>
-<link rel="icon" href="../../assets/img/favicon-eb.svg" type="image/svg+xml">
 </head>
 <body>
 <main>
-<header><h1>Ice Shot Deadeye</h1><p>Build do Fubgun · Leveling e endgame</p></header>
+<header><h1 id="title">Árvore interativa</h1><p id="subtitle"></p></header>
 <div class="tools">
-<label>Variante<select id="variant"></select></label>
-<label>Pontos exibidos<select id="scope">
+<label id="variantLabel">Variante<select id="variant"></select></label>
+<label id="scopeLabel">Pontos exibidos<select id="scope">
 <option value="all">Todos</option><option value="0">Geral</option>
-<option value="1">Geral + Set 1</option><option value="2">Geral + Set 2</option>
+<option value="1">Geral + Set 1</option><option value="2" id="scopeTwo">Geral + Set 2</option>
 </select></label>
 </div>
 <div class="layout">
@@ -63,30 +79,73 @@ footer a{color:var(--general)}
 </div>
 </div>
 <aside class="side">
-<label>Buscar nós da variante<input id="query" type="search" placeholder="Nome ou ID do nó"></label>
+<label>Ascendência exibida<select id="ascClass"></select></label>
+<label><span id="searchLabel">Buscar nós da variante</span><input id="query" type="search" placeholder="Nome ou ID do nó"></label>
 <div id="detail" aria-live="polite">Selecione um nó para ver seus detalhes.</div>
 <ol id="list" aria-label="Pontos em ordem sugerida"></ol>
 </aside>
 </div>
 <div class="legend" id="legend"></div>
 <p id="variantNote" role="status" hidden></p>
-<footer>Alocações da build <a id="source" target="_blank" rel="noopener">de Fubgun no Mobalytics</a> · Árvore, arte e ícones <a href="https://github.com/grindinggear/poe2-skilltree-export" target="_blank" rel="noopener">do export oficial da GGG</a> · Numeração por ordem sugerida</footer>
+<footer>Alocações da build <a id="source" target="_blank" rel="noopener">no Mobalytics</a> · Árvore, arte e ícones <a href="https://github.com/grindinggear/poe2-skilltree-export" target="_blank" rel="noopener">do export oficial da GGG</a> · Numeração por ordem sugerida</footer>
 </main>
-<script src="tree-data.js"></script>
-<script src="visual-assets.js"></script>
+<p id="missing" hidden>Árvore não encontrada. <a href="../index.html">Ver as builds</a></p>
+<script src="tree-data.js?v=1"></script>
+<script src="visual-assets.js?v=1"></script>
 <script>
 'use strict';
-const data = window.POE2_ICE_TREE_DATA;
+// Um só visualizador para todas as builds: ?build=<id> carrega poe2/tree/builds/<id>.js.
+(function loadBuild() {
+  const id = new URLSearchParams(location.search).get('build') || '';
+  const fail = () => { document.querySelector('main').hidden = true; document.getElementById('missing').hidden = false; };
+  if (!/^[a-z0-9-]+$/.test(id)) return fail();
+  const script = document.createElement('script');
+  script.src = 'builds/' + id + '.js?v=' + (new URLSearchParams(location.search).get('v') || '1');
+  script.onload = () => window.POE2_TREE_BUILD ? startViewer(window.POE2_TREE_BUILD) : fail();
+  script.onerror = fail;
+  document.head.append(script);
+})();
+function startViewer(build) {
+const shared = window.POE2_TREE_DATA;
+const classNodes = shared.classNodes[build.class] || {};
+const data = {
+  root: build.root,
+  ascRoot: build.ascRoot,
+  variants: build.variants,
+  map: { nodes: { ...shared.map.nodes, ...classNodes }, edges: shared.map.edges },
+  asc: shared.asc,
+};
+const buildAsc = build.ascendancy;
 const get = id => document.getElementById(id);
 const canvas = get('canvas');
 const context = canvas.getContext('2d');
-const visual = window.POE2_ICE_TREE_VISUAL;
-const atlases = Object.fromEntries(Object.entries(visual.images).map(([kind,source])=>{
+const sharedVisual = window.POE2_TREE_VISUAL;
+const classIcons = sharedVisual.classIcons[build.class] || {};
+const visual = {
+  images: sharedVisual.images,
+  icon: id => classIcons[id] || sharedVisual.rects[sharedVisual.references[id]],
+  art: sharedVisual.art,
+};
+document.title = build.title + ' — Árvore interativa · Exile Builds';
+get('title').textContent = build.title;
+get('subtitle').textContent = build.subtitle || '';
+get('source').textContent = (build.author ? 'de ' + build.author + ' ' : '') + 'no Mobalytics';
+if (!build.groups[2]) get('scopeTwo').remove();
+const loadImage = source => {
   const image=new Image();
   image.addEventListener('load',()=>{if(graph)draw();});
   image.src=source;
-  return [kind,image];
-}));
+  return image;
+};
+const atlases = Object.fromEntries(Object.entries(visual.images).map(([kind,source])=>[kind,loadImage(source)]));
+// A arte do disco só é baixada quando a ascendência aparece.
+const artImages = new Map();
+const artFor = panelId => {
+  const art = visual.art[panelId];
+  if (!art) return null;
+  if (!artImages.has(art[0])) artImages.set(art[0], loadImage(art[0]));
+  return [artImages.get(art[0]), art[1]];
+};
 const variantSelect = get('variant');
 const scopeSelect = get('scope');
 const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -108,13 +167,22 @@ function centeredGraph(panel) {
   ascByClass.set(panel.id,joined);
   return joined;
 }
-const deadeye = panels.get('Ranger1');
-const palette=getComputedStyle(document.documentElement);
+const ascClass = get('ascClass');
+for (const kind of new Set(data.asc.panels.map(panel=>panel.kind))) {
+  const group=document.createElement('optgroup');
+  group.label=kind;
+  for(const panel of data.asc.panels.filter(panel=>panel.kind===kind)) {
+    group.append(new Option(panel.name,panel.id));
+  }
+  ascClass.append(group);
+}
+const palette = getComputedStyle(document.documentElement);
+const colors = ['--general','--one','--two','--asc'].map(key=>palette.getPropertyValue(key).trim());
 const inactiveColor=palette.getPropertyValue('--tree-inactive').trim();
 const nodeBackground=palette.getPropertyValue('--tree-node').trim();
-const canvasBackground=palette.getPropertyValue('--tree-floor').trim();
-const colors = ['#7bdcce','#f3bf71','#d3adfa','#f5b985'];
-const groups = ['Geral','Set 1 · Dano','Set 2 · Freezing Mark','Ascendência'];
+const treeBackground=palette.getPropertyValue('--tree-floor').trim();
+const groups = build.groups;
+let mode = 'map';
 let graph, root, entries, active;
 let selected = null;
 let scale=1, offsetX=0, offsetY=0, width=0, height=0, ratio=1;
@@ -137,23 +205,31 @@ if (params.has('variante')) {
   const index = Number(params.get('variante'));
   if (Number.isInteger(index) && data.variants[index]) variantSelect.value = String(index);
 }
+// Passivas e ascendência ficam no mesmo mapa; ?aba=ascendencia só enquadra o disco.
+if (params.get('aba') === 'ascendencia') framing = 'asc';
+ascClass.value=panels.has(params.get('asc')) ? params.get('asc') : buildAsc;
 
 function displayNode(id) {
   const name = graph.nodes[id][2];
-  return id === 'AscendancyRanger1Notable2_Choice' ? name + ' · Point Blank' : name;
+  const variant = data.variants[Number(variantSelect.value)];
+  const suffix = build.nodeSuffix?.[id];
+  return suffix && (!suffix.phase || suffix.phase === variant.phase) ? name + ' · ' + suffix.text : name;
 }
 function update() {
   const variant = data.variants[Number(variantSelect.value)];
-  graph = centeredGraph(deadeye);
+  const asc = mode === 'asc';
+  graph = centeredGraph(panels.get(ascClass.value));
   root = data.root;
   const scope = scopeSelect.value;
   const sets = [...variant.sets.map((ids,group)=>[group,ids])
-    .filter(([group])=>group===0 || scope==='all' || scope===String(group)),[3,variant.ascendancy]];
+    .filter(([group])=>group===0 || scope==='all' || scope===String(group)),[3,ascClass.value===buildAsc ? variant.ascendancy : []]];
   entries = sets.flatMap(([group,ids])=>ids.map((id,index)=>({
     id,group,isolated:false,code:(group===0?'G':group===3?'A':String(group)+'.')+String(index+1).padStart(2,'0')
   })));
-  for (const [group] of sets) {
-    entries.push(...(variant.unconnected[group]||[]).map(id=>({id,group,isolated:true,code:'—'})));
+  if (!asc) {
+    for (const [group] of sets) {
+      entries.push(...(variant.unconnected?.[group]||[]).map(id=>({id,group,isolated:true,code:'—'})));
+    }
   }
   active = new Map();
   for (const entry of entries) {
@@ -161,12 +237,16 @@ function update() {
     active.get(entry.id).push(entry);
   }
   const note = [variant.note, entries.some(entry=>entry.isolated)
-    ? 'O export inclui um nó de atributo sem ligação com o caminho desta etapa. Ele aparece com — na lista.'
+    ? 'Pontos do planner sem ligação com o caminho desta etapa aparecem com — na lista.'
     : ''].filter(Boolean).join(' ');
   get('variantNote').textContent=note;
   get('variantNote').hidden=!note;
   selected = null;
   get('query').value='';
+  get('searchLabel').textContent=asc?'Buscar nas ascendências':'Buscar nós da variante';
+  get('scopeLabel').hidden = asc;
+  scopeSelect.disabled = asc;
+  get('scopeLabel').style.display = asc ? 'none' : '';
   get('source').href = variant.url;
   get('legend').replaceChildren(...sets.filter(([,ids])=>ids.length).map(([group])=>{
     const element=document.createElement('span');
@@ -180,11 +260,27 @@ function update() {
 }
 function updateList() {
   const query = normalize(get('query').value.trim());
-  const filtered=entries.filter(({id})=>{
+  const byAsc = mode==='asc';
+  const currentAsc=ascClass.value;
+  let candidates=entries.filter(entry=>byAsc ? entry.group===3 : true);
+  // Ao explorar outra ascendência no disco, a lista inclui os nós dela.
+  if(!byAsc && currentAsc!==buildAsc) {
+    candidates=candidates.concat(Object.entries(graph.nodes)
+      .filter(([,node])=>node[6]===currentAsc)
+      .map(([id])=>({id,group:3,code:'',color:panels.get(currentAsc).color})));
+  }
+  if(byAsc && (currentAsc!==buildAsc || query)) {
+    candidates=Object.entries(graph.nodes).flatMap(([id,node])=>{
+      if(currentAsc && node[6]!==currentAsc)return [];
+      const entry=active.get(id)?.[0];
+      return [entry||{id,group:3,code:'',color:panels.get(node[6]).color}];
+    });
+  }
+  const filtered=candidates.filter(({id})=>{
     const group=panels.get(graph.nodes[id][6]);
     return normalize(displayNode(id)+' '+id+' '+(group?.name||'')).includes(query);
   });
-  const items = filtered.map(({id,group,code})=>{
+  const items = filtered.map(({id,group,code,color})=>{
     const li=document.createElement('li');
     const button=document.createElement('button');
     button.type='button';
@@ -193,7 +289,7 @@ function updateList() {
     const badge=document.createElement('span');
     badge.className='badge';
     const panel=panels.get(graph.nodes[id][6]);
-    badge.style.setProperty('--group',colors[group]);
+    badge.style.setProperty('--group',color||colors[group]);
     badge.textContent=code||panel?.name||'';
     button.append(badge,displayNode(id));
     li.append(button);
@@ -261,9 +357,13 @@ function fitScale([left,right,top,bottom]) {
   return Math.max(.005,Math.min((width-2*margin)/Math.max(80,right-left),(height-2*margin)/Math.max(80,bottom-top)));
 }
 function fit() {
-  const bounds=framing==='whole'
-    ? mainBounds
-    : boundsOf([root,...active.keys()].filter(id=>!graph.nodes[id][6]).map(id=>graph.nodes[id]));
+  const full=mode==='map' && framing==='whole';
+  let bounds=mainBounds;
+  if(mode==='asc' || framing==='asc') {
+    bounds=[-1420,1420,-1420,1420];
+  } else if(!full) {
+    bounds=boundsOf([root,...active.keys()].filter(id=>!graph.nodes[id][6]).map(id=>graph.nodes[id]));
+  }
   const [left,right,top,bottom]=bounds;
   wholeScale=fitScale(mainBounds);
   scale=fitScale(bounds);
@@ -273,7 +373,8 @@ function fit() {
   draw();
 }
 function zoom(factor,x=width/2,y=height/2) {
-  const next=Math.max(wholeScale*.4,Math.min(Math.max(initialScale*15,wholeScale*32),scale*factor));
+  const reference = mode==='map' ? wholeScale : initialScale;
+  const next=Math.max(reference*.4,Math.min(Math.max(initialScale*15,reference*32),scale*factor));
   offsetX=x-(x-offsetX)*next/scale;
   offsetY=y-(y-offsetY)*next/scale;
   scale=next;
@@ -284,14 +385,13 @@ function screen(id) {
   return [x*scale+offsetX,y*scale+offsetY];
 }
 function drawAscendancyDisc() {
-  const panel=deadeye;
+  const panel=panels.get(ascClass.value);
   const radius=centerRadius*scale;
   context.beginPath();
   context.arc(offsetX,offsetY,radius,0,Math.PI*2);
   context.fillStyle='#162023';
   context.fill();
-  const portrait=visual.portraits[panel.id];
-  const artwork=panel.kind==='Ranger' ? atlases.ranger : atlases.shadow;
+  const [artwork,portrait]=artFor(panel.id)||[];
   if(portrait && artwork.naturalWidth) {
     context.save();
     context.clip();
@@ -312,7 +412,7 @@ function drawAscendancyDisc() {
 function drawAscendancyTitle() {
   const radius=centerRadius*scale;
   if(radius<45)return;
-  const panel=deadeye;
+  const panel=panels.get(ascClass.value);
   context.textAlign='center';
   context.font='700 '+Math.max(11,Math.min(18,radius*.095))+'px system-ui';
   const titleY=offsetY-radius*.79;
@@ -331,7 +431,7 @@ function nodeRing(x,y,radius,color,thickness) {
   context.stroke();
 }
 function drawNodeIcon(id,x,y,radius,allocated,accent,notable) {
-  const coordinates=visual.rects[visual.references[id]];
+  const coordinates=visual.icon(id);
   const image=allocated?atlases.on:atlases.off;
   if(!coordinates||!image.naturalWidth)return false;
   const inset=Math.max(.8,Math.min(radius*.17,2.1));
@@ -345,52 +445,80 @@ function drawNodeIcon(id,x,y,radius,allocated,accent,notable) {
   context.globalAlpha=allocated?1:.73;
   context.drawImage(image,...coordinates[allocated?0:1],x-artRadius,y-artRadius,artRadius*2,artRadius*2);
   context.restore();
-  nodeRing(x,y,radius,canvasBackground,inset*2.8);
+  nodeRing(x,y,radius,treeBackground,inset*2.8);
   nodeRing(x,y,radius,allocated?accent+'cf':inactiveColor,inset*.86);
   if(notable || radius>=5.6) {
     nodeRing(x,y,radius-inset*1.4,allocated?accent+'86':inactiveColor,inset*.43);
   }
   return true;
 }
+function traceConnection([x,y,u,v,bend]) {
+  context.moveTo(x,y);
+  if(!bend || (x===u && y===v)) {
+    context.lineTo(u,v);
+    return;
+  }
+  // A tangente de um quarto do ângulo mantém o mesmo arco após mover ou ampliar o mapa.
+  const factor=(1-bend*bend)/(4*bend);
+  const cx=(x+u)/2-(v-y)*factor;
+  const cy=(y+v)/2+(u-x)*factor;
+  const start=Math.atan2(y-cy,x-cx);
+  context.arc(cx,cy,Math.hypot(x-cx,y-cy),start,start+4*Math.atan(bend),bend<0);
+}
+function connectionGroups(a,b) {
+  const allocatedTo = id => id===root ? [0] : id===data.ascRoot ? [3] :
+    (active.get(id)||[]).filter(entry=>!entry.isolated).map(entry=>entry.group);
+  const first=allocatedTo(a),second=allocatedTo(b);
+  const sharedA=first.includes(0),sharedB=second.includes(0);
+  if(sharedA && sharedB) return [0];
+  if(first.includes(3) && second.includes(3)) return [3];
+  return [1,2].filter(group=>(sharedA||first.includes(group)) && (sharedB||second.includes(group)));
+}
 function draw() {
   context.setTransform(ratio,0,0,ratio,0,0);
   context.clearRect(0,0,width,height);
   const zoomRatio=scale/wholeScale;
-  context.lineWidth=.7;
-  context.strokeStyle='#3b4c50';
+  const routeWidth=Math.max(1.35,Math.min(6.4,zoomRatio*.45));
+  context.lineCap='round';
+  context.lineJoin='round';
+  context.lineWidth=Math.max(.55,Math.min(1.75,routeWidth*.30));
+  context.strokeStyle=inactiveColor;
   context.beginPath();
   const paths=[[],[],[],[]];
   const ascEdges=new Map();
-  for(const [a,b] of graph.edges) {
+  for(const [a,b,bend] of graph.edges) {
     const [x,y]=screen(a),[u,v]=screen(b);
-    if(Math.max(x,u)<0||Math.min(x,u)>width||Math.max(y,v)<0||Math.min(y,v)>height) continue;
+    const sagitta=Math.abs(bend||0)*Math.hypot(u-x,v-y)/2;
+    if(Math.max(x,u)+sagitta<0||Math.min(x,u)-sagitta>width||
+      Math.max(y,v)+sagitta<0||Math.min(y,v)-sagitta>height) continue;
+    const segment=[x,y,u,v,bend];
     const aPanel=panels.get(graph.nodes[a][6]);
     if(aPanel) {
       if(!ascEdges.has(aPanel.id))ascEdges.set(aPanel.id,[]);
-      ascEdges.get(aPanel.id).push([x,y,u,v]);
+      ascEdges.get(aPanel.id).push(segment);
     } else {
-      context.moveTo(x,y);context.lineTo(u,v);
+      traceConnection(segment);
     }
-    const first=active.get(a)||[];
-    const second=active.get(b)||[];
-    for (let group=0;group<colors.length;group++) {
-      const canUse = (entries,id) => id===root || (group===3 && id===data.ascRoot) || entries.some(entry=>entry.group===0 || entry.group===group);
-      const usesGroup = [...first,...second].some(entry=>entry.group===group);
-      if (usesGroup && canUse(first,a) && canUse(second,b)) paths[group].push([x,y,u,v]);
-    }
+    for (const group of connectionGroups(a,b)) paths[group].push(segment);
   }
   context.stroke();
   drawAscendancyDisc();
   for(const [id,lines] of ascEdges) {
-    context.strokeStyle=visual.portraits[id]?'#747c8360':panels.get(id).color+'60';
-    context.lineWidth=scale>.10?1.1:.55;
+    context.strokeStyle=visual.art[id]?'#747c836f':panels.get(id).color+'60';
+    context.lineWidth=scale>.10?1.2:.65;
     context.beginPath();
-    for(const [x,y,u,v] of lines){context.moveTo(x,y);context.lineTo(u,v);}
+    lines.forEach(traceConnection);
     context.stroke();
   }
   paths.forEach((path,group)=>{
-    context.beginPath();context.strokeStyle=colors[group];context.lineWidth=1.6;
-    for(const [x,y,u,v] of path){context.moveTo(x,y);context.lineTo(u,v);}
+    if(!path.length)return;
+    context.beginPath();
+    path.forEach(traceConnection);
+    context.strokeStyle=treeBackground;
+    context.lineWidth=routeWidth+Math.min(3,routeWidth*.65);
+    context.stroke();
+    context.strokeStyle=colors[group];
+    context.lineWidth=routeWidth;
     context.stroke();
   });
   for(const [id,node] of Object.entries(graph.nodes)) {
@@ -398,14 +526,13 @@ function draw() {
     if(x < -18 || x > width+18 || y < -18 || y > height+18) continue;
     const memberships=active.get(id)||[];
     const entry=memberships[0],isRoot=id===root;
-    const broad=zoomRatio<1.7;
+    const broad=mode==='map' && scale<wholeScale*1.7;
     const panel=panels.get(node[6]);
     const notable=Boolean(node[3]);
     const allocated=Boolean(entry&&!entry.isolated);
     const useIcon=!isRoot && (panel ? scale>=.075 : zoomRatio >= (allocated ? 3.5 : 5.6));
-    const minimumIconSize=allocated ? (notable?9:5.5) : (notable?4.4:2.7);
     const iconSize=panel ? (notable?63:38)*scale :
-      Math.max(minimumIconSize,zoomRatio*(notable?.93:.53)*(allocated?1:.83));
+      Math.max(notable?4.4:2.7,zoomRatio*(notable?.93:.53))*(allocated?1:.83);
     const iconRadius=Math.max(2.7,Math.min(notable?16:10,iconSize));
     const renderedIcon=useIcon && drawNodeIcon(id,x,y,iconRadius,allocated,colors[entry?.group],notable);
     const outer=entry?(notable?broad?3.7:5.6:broad?2.2:3.6):isRoot?5.8:node[5]?3.2:(notable?broad?1.55:2.8:broad?.85:1.4);
@@ -428,7 +555,7 @@ function draw() {
       context.strokeStyle='#ffffff';context.lineWidth=2;
       context.beginPath();context.arc(x,y,radius+4,0,Math.PI*2);context.stroke();
     }
-    if(isRoot||selected===id||(!panel && entry && node[3] && scale>Math.max(initialScale*1.4,wholeScale*3.5))) {
+    if(isRoot||selected===id||(!panel && mode==='map' && entry && node[3] && scale>Math.max(initialScale*1.4,wholeScale*3.5))) {
       const text=displayNode(id);
       context.font='600 12px system-ui';
       const xLabel=Math.max(3,Math.min(width-context.measureText(text).width-5,x+9));
@@ -467,21 +594,18 @@ canvas.addEventListener('pointerup',event=>{
   if(pointer?.id!==event.pointerId)return;
   if(!pointer.moved){
     const [x,y]=point(event);
+    let distance=12,closest=null;
+    for(const id of Object.keys(graph.nodes)){
+      const [a,b]=screen(id), length=Math.hypot(a-x,b-y);
+      if(length<distance){closest=id;distance=length;}
+    }
     const inDisc=Math.hypot(x-offsetX,y-offsetY)<=centerRadius*scale;
-    const discScale=fitScale([-1420,1420,-1420,1420]);
-    if(inDisc && scale<discScale*.8) {
-      scale=discScale;
-      offsetX=width/2;
-      offsetY=height/2;
-      draw();
-    } else {
-      let distance=12,closest=null;
-      for(const [id,node] of Object.entries(graph.nodes)){
-        if(inDisc && !node[6]) continue;
-        const [a,b]=screen(id), length=Math.hypot(a-x,b-y);
-        if(length<distance){closest=id;distance=length;}
-      }
-      if(closest) choose(closest);
+    if(closest && (!inDisc || graph.nodes[closest][6])) {
+      choose(closest);
+    } else if(inDisc && framing!=='asc') {
+      // Clique no disco: aproxima a ascendência sem trocar de visão.
+      framing='asc';
+      fit();
     }
   }
   pointer=null;
@@ -495,9 +619,10 @@ get('list').addEventListener('click',event=>{
 get('query').addEventListener('input',updateList);
 get('minus').addEventListener('click',()=>zoom(.78));
 get('plus').addEventListener('click',()=>zoom(1.28));
-get('fit').addEventListener('click',()=>{framing='whole';update();});
-get('focusBuild').addEventListener('click',()=>{framing='build';update();});
-variantSelect.addEventListener('change',()=> {
+get('fit').addEventListener('click',()=>{framing='whole';mode='map';update();});
+get('focusBuild').addEventListener('click',()=>{framing='build';mode='map';update();});
+ascClass.addEventListener('change',()=>{framing='asc';update();});
+variantSelect.addEventListener('change',()=>{
   update();
   if(parent!==window) parent.postMessage({type:'poebuild-tree-changed',index:Number(variantSelect.value)},location.origin);
 });
@@ -508,15 +633,17 @@ window.addEventListener('message',event=>{
   variantSelect.value=String(index);
   update();
 });
-if(parent!==window) {
-  const container=document.querySelector('main') ?? document.body;
-  new ResizeObserver(()=>parent.postMessage({type:'poebuild-tree-height',height:Math.ceil(container.getBoundingClientRect().height)},location.origin)).observe(container);
-}
 scopeSelect.addEventListener('change',update);
 width=canvas.clientWidth;
 height=canvas.clientHeight;
 update();
 new ResizeObserver(resize).observe(canvas);
+if(parent!==window){
+  // Incorporada no guia: informa a altura real para a página não cortar o conteúdo.
+  const page=document.querySelector('main');
+  new ResizeObserver(()=>parent.postMessage({type:'poebuild-tree-height',height:Math.ceil(page.getBoundingClientRect().height)},location.origin)).observe(page);
+}
+}
 </script>
 </body>
 </html>

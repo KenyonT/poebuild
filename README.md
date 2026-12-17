@@ -16,7 +16,8 @@ Site estático (HTML + CSS + JavaScript puro), sem etapa de build: basta abrir o
 index.html                 Página inicial (builds mais recentes)
 poe1/index.html            "Em breve", fora do menu
 poe2/index.html            Lista de builds do PoE 2 com filtros
-poe2/build.html            Página de uma build (build.html?id=<id>)
+poe2/build.html            Modelo da página de uma build (build.html?id=<id>)
+poe2/<id>.html             Página gerada de cada build, com prévia de link própria
 poe2/<nome>-tree/          Árvore interativa de cada build (iframe)
 assets/css/style.css       Estilos globais
 assets/js/common.js        Utilitários e carregamento dos dados
@@ -33,6 +34,9 @@ data/poe2/builds.js        Builds (Shadow e Ice Shot)
 data/poe2/<build>.js       Builds em arquivo próprio (ex.: cyclone-ronarray.js)
 data/poe2/<build>-tree.js  Árvore de cada build
 data/poe2/gem-info.js      Descrições das gemas para os tooltips
+data/poe2/pages.js         Gerado: builds que têm página própria
+assets/img/og/<id>.jpg     Gerado: imagem de prévia de cada build
+tools/                     Scripts que geram páginas e imagens de prévia
 ```
 
 ## Adicionando uma build
@@ -40,8 +44,7 @@ data/poe2/gem-info.js      Descrições das gemas para os tooltips
 Uma build nova é só dados: não é preciso mexer em JavaScript nem em HTML.
 
 1. Crie `data/poe2/<build>.js` com `window.POE2_BUILDS.push({ ... })`, copiando
-   o formato de `cyclone-ronarray.js`. O `id` vira a URL
-   (`poe2/build.html?id=meu-id`).
+   o formato de `cyclone-ronarray.js`. O `id` vira a URL (`poe2/meu-id.html`).
 2. Se houver árvore interativa, crie `data/poe2/<build>-tree.js`
    (veja "Árvore passiva" abaixo) e a pasta `poe2/<nome>-tree/`.
 3. Acrescente os dois arquivos em `data/poe2/manifest.js`. Pronto: a página
@@ -67,6 +70,22 @@ Campos da build que ativam cada parte da página:
   versão redonda.
 
 Ao alterar um arquivo de dados, aumente o `?v=` dele no `manifest.js`.
+
+## Prévia de link (WhatsApp, Discord)
+
+Cada build tem uma página própria, `poe2/<id>.html`, com título, descrição e
+imagem de prévia dela. Essas páginas são cópias geradas de `poe2/build.html`:
+não as edite à mão. Depois de adicionar uma build, mudar nome, descrição ou
+arte de uma, ou mexer em `poe2/build.html`, rode:
+
+```bash
+node tools/gerar-imagens-og.js   # imagens 1200×630 (usa Playwright)
+node tools/gerar-paginas.js      # páginas poe2/<id>.html e data/poe2/pages.js
+```
+
+Sem rodar, a build nova funciona do mesmo jeito em `build.html?id=<id>`, só
+que com a prévia genérica do site. Links antigos `build.html?id=<id>` trocam
+o endereço para a página própria sozinhos.
 
 ## Rodando localmente
 

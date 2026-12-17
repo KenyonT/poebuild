@@ -8,6 +8,8 @@ window.POE2_DATA = {
     "classes.js?v=2",
     "builds.js?v=19",
     "cyclone-ronarray.js?v=4",
+    // Gerado por tools/gerar-paginas.js: builds com página própria.
+    "pages.js?v=1",
   ],
   // Só a página da build carrega as árvores.
   trees: [

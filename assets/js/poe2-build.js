@@ -2,7 +2,14 @@
 // Monta o cabeçalho, a barra de capítulos e as seções a partir de data/poe2/builds.js.
 
 loadPoe2Data({ trees: true }).then(function () {
-  const id = new URLSearchParams(location.search).get("id");
+  // A build vem de build.html?id=<id> ou da página própria poe2/<id>.html.
+  const id = new URLSearchParams(location.search).get("id")
+    ?? document.querySelector('meta[name="poe2-build"]')?.content;
+  // Em build.html?id=, troca o endereço pelo da página própria, que tem a prévia
+  // de link da build (assim o link copiado da barra já sai certo).
+  if (location.search.includes("id=") && (window.POE2_STATIC_PAGES || []).includes(id)) {
+    history.replaceState(null, "", `${id}.html${location.hash}`);
+  }
   const build = (window.POE2_BUILDS || []).find((b) => b.id === id);
   const root = document.getElementById("build-root");
 

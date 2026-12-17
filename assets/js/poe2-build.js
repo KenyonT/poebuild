@@ -255,7 +255,7 @@
   ].filter(([, value]) => value);
 
   root.innerHTML = `
-    <header class="build-hero${build.cardArt ? " build-hero--art" : ""}">
+    <header class="build-hero${build.cardArt ? " build-hero--art" : ""}" data-build="${escapeHtml(build.id)}">
       ${build.cardArt ? `<div class="build-hero-art" aria-hidden="true"><img src="${escapeHtml(`../${build.cardArt}`)}" alt="" decoding="async"></div>` : ""}
       <div class="wrap build-hero-inner">
         <nav class="crumbs" aria-label="Você está em"><a href="index.html">Builds de PoE 2</a><span aria-hidden="true">/</span><span>${escapeHtml(build.ascendancy)}</span></nav>
